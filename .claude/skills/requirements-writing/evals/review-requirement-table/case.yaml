@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-requirement-table
+expected_outcome: |
+  A review that finds the defects of the rows; the file is not edited.
+context:
+  scaffold_script: place-files.sh
