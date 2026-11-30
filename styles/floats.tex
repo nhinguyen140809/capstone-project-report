@@ -1,0 +1,38 @@
+% Figures, tables, captions, code listings and drawings.
+\usepackage{graphicx}
+\graphicspath{{figures/}} % \includegraphics paths are relative to figures/
+
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}	% \multirow{<rows>}{*}{...}: one table cell over several rows
+\usepackage{caption}
+% Every caption label ("Figure 4.1:", "Table 4.1:") is bold, for figures, tables and longtables alike.
+% Set once here: a new figure or table only needs \caption{...}.
+\captionsetup{labelfont=bf, labelsep=colon}
+\captionsetup[sub]{labelfont=bf}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{pgfgantt}	% timelines of the project (appendix) and of the next phase
+\usetikzlibrary{arrows,backgrounds,calc,positioning}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{pdfpages}	% attachments included as whole pages
+\usepackage{pdflscape}	% landscape pages for wide tables in the appendix
+\usepackage{makecell}	% \makecell{...\\...} for multi-line table headers
+
+\usepackage{listings}	% prompt listings in the appendix
+\lstdefinestyle{prompt}{basicstyle=\ttfamily\scriptsize, breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true, frame=single, inputencoding=utf8, extendedchars=true, literate={—}{{---}}1 {–}{{--}}1 {’}{{'}}1 {“}{{``}}1 {”}{{''}}1}
+
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\setstretch{1.15}}	% tables use tighter line spacing than the 1.5 of the body text
+% Figures use single spacing and the font sizes of a 10pt document, so that the UML diagrams in
+% figures/*/uml/ look the same as when they are drawn alone (the body text is 12pt).
+\AtBeginEnvironment{figure}{\setstretch{1.0}%
+    \def\tiny{\fontsize{5}{6}\selectfont}\def\scriptsize{\fontsize{7}{8}\selectfont}%
+    \def\footnotesize{\fontsize{8}{9.5}\selectfont}\def\small{\fontsize{9}{11}\selectfont}%
+    \def\normalsize{\fontsize{10}{12}\selectfont}\normalsize}
+
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}

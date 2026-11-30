@@ -7,7 +7,7 @@ from pathlib import Path
 import project
 import report_text
 
-PREAMBLE = r"""
+LAYOUT = r"""
 \def\thesislayout{
     \newgeometry{
         % total={210mm,297mm},
@@ -26,7 +26,7 @@ def make_report(folder: Path, one: str, two: str) -> Path:
         "main.tex": MAIN,
         "chapters/one.tex": one,
         "chapters/two.tex": two,
-        "styles/preamble.tex": PREAMBLE,
+        "styles/layout.tex": LAYOUT,
         "styles/report-macros.tex": (project.ROOT / report_text.MACROS).read_text(encoding="utf-8"),
     }
     for name, text in files.items():
