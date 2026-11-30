@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: justify-event-updates
+expected_outcome: |
+  Runs on the report with its draft chapters. The decision is written with drivers, options, evaluation, cost and confirmation, using only recorded reasons.

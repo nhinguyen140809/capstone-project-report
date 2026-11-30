@@ -1,0 +1,8 @@
+{
+  "name": "report-dbml-tools",
+  "private": true,
+  "description": "DBML renderer for the database diagrams, installed into .tools/ by scripts/setup_tools.py",
+  "dependencies": {
+    "@softwaretechnik/dbml-renderer": "1.0.31"
+  }
+}

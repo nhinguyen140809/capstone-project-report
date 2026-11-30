@@ -1,0 +1,4 @@
+# Python packages of the report scripts, installed into .venv/ by scripts/setup_tools.py
+codespell==2.4.3
+PyMuPDF==1.26.5
+ruff==0.17.6

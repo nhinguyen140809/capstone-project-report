@@ -1,8 +1,11 @@
 % Report metadata. The title page, the declaration and the PDF properties (title, author) all read from this file.
 % When moving to a new phase or changing any of this information, edit it here only.
 
+\input{styles/people} % \newstudent, \newperson and the commands that print a name
+
 \newcommand{\reporttitle}{Development of a Large Language Model-Based Multi-Agent System for Software Requirements Engineering}
 \newcommand{\reportkind}{Specialized Project}
+\newcommand{\reportkindintext}{\MakeLowercase{\reportkind}} % the same inside a sentence
 
 % Submission phase, shown below \reportkind on the title page. Leave it empty {} to hide that line.
 % Example: \newcommand{\reportphase}{Phase 1}
@@ -11,27 +14,34 @@
 \newcommand{\reportmajor}{Software Engineering}
 \newcommand{\reportcommittee}{COMPUTER ENGINEERING - 3L}
 
-% Members of the committee, shown on the title page. Leave one empty {} to hide its line.
-\newcommand{\reportchairman}{Mr. NGUYEN LE DUY LAI, Ph.D}
-\newcommand{\reportsecretary}{Mr. HOANG LE HAI THANH, MEng}
-\newcommand{\reportmember}{Mr. NGUYEN HUU HIEU, MEng}
+% Lecturers: key, title before the name, name, degree. The title is the academic rank; without
+% one it is Dr. for a doctorate and Mr. for a master's degree.
+\newperson{tho}{Assoc.\ Prof.}{Quan Thanh Tho}{Ph.D}
+\newperson{ducanh}{Prof.}{Nguyen Duc Anh}{Ph.D}
+\newperson{lai}{Dr.}{Nguyen Le Duy Lai}{Ph.D}
+\newperson{thanh}{Mr.}{Hoang Le Hai Thanh}{MEng}
+\newperson{hieu}{Mr.}{Nguyen Huu Hieu}{MEng}
 
-% People listed on the title page: one person per line, separated by \\
-\newcommand{\reportsupervisors}{%
-  Assoc. Prof. QUAN THANH THO, Ph.D \\
-  Assoc. Prof. NGUYEN DUC ANH, Ph.D
-}
-% Not assigned yet: leave empty until the faculty assigns a reviewer; the title page then hides the line.
+% Printed under a supervisor's signature line. Faculty and university names are in glossary.tex.
+\setposition{tho}{Associate Professor}{\glsentrylong{cse}}
+\setposition{ducanh}{Professor}{\glsentrylong{usn}, Norway}
+
+% Roles on the title page, one person per line, separated by \\. Leave a role empty {} to hide its
+% line.
+\newcommand{\reportsupervisors}{\covername{tho} \\ \covername{ducanh}}
+% Not assigned yet: leave empty until the faculty assigns a reviewer.
 \newcommand{\reportreviewers}{}
-\newcommand{\reportstudents}{PHAM KHANH DUY - 2310510 \\
-  NGUYEN TRAN YEN NHI - 2312506 \\
-  TANG HONG AI - 2310167}
+\newcommand{\reportchairman}{\covername{lai}}
+\newcommand{\reportsecretary}{\covername{thanh}}
+\newcommand{\reportmember}{\covername{hieu}}
 
-% Name signed at the end of the declaration, also used as the author in the PDF properties
-\newcommand{\reportauthor}{PHAM KHANH DUY, NGUYEN TRAN YEN NHI, TANG HONG AI}
+% Students, in the printed order.
+\newstudent{PHAM KHANH DUY}{2310510}
+\newstudent{NGUYEN TRAN YEN NHI}{2312506}
+\newstudent{TANG HONG AI}{2310167}
 
 \newcommand{\reportplace}{Ho Chi Minh City}
 \newcommand{\reportdate}{December 2026}
 
-% Name of the proposed system, used throughout the report. Replace the placeholder once the name is chosen.
-\newcommand{\sysname}{KHOAILangGraph}
+% Name of the proposed system, used throughout the report.
+\newcommand{\sysname}{KhoaiLangGraph}

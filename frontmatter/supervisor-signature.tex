@@ -3,14 +3,16 @@
 \section*{\Huge Supervisors' Signature}
 \addcontentsline{toc}{chapter}{Supervisors' Signature}
 
+% A line to sign, then who signs it, as declared in metadata.tex.
+\newcommand{\signatureblock}[1]{%
+    \noindent\blank{8cm}Date\blank{4cm}\\
+    \fullname{#1} (Supervisor)\\
+    \personposition{#1}\\
+    \personaffiliation{#1}\par
+}
+
 \vspace{2cm}
-\noindent\blank{8cm}Date\blank{4cm}\\
-Assoc. Prof. Quan Thanh Tho, Ph.D (Supervisor)\\
-Associate Professor\\
-Faculty of Computer Science and Engineering
+\signatureblock{tho}
 
 \vspace{5cm}
-\noindent\blank{8cm}Date\blank{4cm}\\
-Assoc. Prof. Nguyen Duc Anh, Ph.D (Supervisor)\\
-Associate Professor\\
-University of South-Eastern Norway, Norway
+\signatureblock{ducanh}

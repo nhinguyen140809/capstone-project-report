@@ -1,0 +1,22 @@
+# The same line ending on every machine, so that switching between Windows and macOS changes
+# no file.
+* text=auto eol=lf
+
+# Not text: never converted and never compared line by line.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+
+# A diff names the section, entry or function that a change belongs to.
+*.tex diff=tex
+*.sty diff=tex
+*.bib diff=bibtex
+*.py diff=python
+*.md diff=markdown
+
+# draw.io files are XML.
+*.drawio linguist-language=XML
+
+# Written by npm, so a pull request shows it collapsed.
+scripts/dbml/package-lock.json linguist-generated=true

@@ -10,13 +10,21 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 
 ```text
 .
+├── CLAUDE.md                 # quy tắc viết report và danh sách lệnh dành cho agent
+├── .claude/skills/           # phương pháp cho từng loại việc của agent, kèm eval
 ├── main.tex                  # file gốc, ghép các phần của report theo thứ tự
 ├── metadata.tex              # tên đề tài, giai đoạn, thông tin người thực hiện, ngày tháng
+├── glossary.tex              # chữ viết tắt và term (xem mục Glossary)
 ├── refs.bib                  # tài liệu tham khảo (biblatex + biber, style IEEE)
 ├── styles/
 │   ├── preamble.tex          # khai báo package, layout trang, định dạng heading
-│   └── usecase.tex           # environment cho use case detail
-├── frontmatter/              # trang bìa, lời cam đoan, lời cảm ơn, tóm tắt
+│   ├── report-macros.tex     # macro \term, \defid và \diagram
+│   ├── people.tex            # lệnh khai báo và in tên sinh viên, giảng viên
+│   ├── glossary.tex          # định dạng bảng glossary
+│   ├── sequence.puml         # style chung của sequence diagram
+│   ├── usecase.tex           # environment cho use case detail
+│   └── uml.tex               # ký hiệu UML cho diagram vẽ bằng TikZ
+├── frontmatter/              # trang bìa, lời cam đoan, lời cảm ơn, tóm tắt, glossary
 │   └── attachments/          # các file PDF được include nguyên trang (phiếu giao đề tài, trang chữ ký)
 ├── chapters/
 │   ├── 1-introduction/
@@ -27,8 +35,11 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 │   └── ...
 ├── backmatter/appendix.tex
 ├── figures/                  # hình minh họa, chia folder theo chapter; file source nằm trong folder src/ của từng chapter
-├── scripts/build.py          # script compile
+├── scripts/                  # build, cài công cụ, render diagram, format và check report
 ├── .latexmkrc                # cấu hình build dùng chung cho local, VS Code và CI
+├── tex-fmt.toml              # cấu hình format file LaTeX
+├── .codespellrc              # cấu hình check spelling
+├── .editorconfig             # cùng .gitattributes và .vscode/, xem mục Cấu hình editor và Git
 ├── CONTRIBUTING.md           # quy ước commit
 └── .github/workflows/build.yml
 ```
@@ -39,7 +50,9 @@ Convention:
 - Diagram theo chuẩn UML (use case, activity, state machine, sequence, class, component, package, deployment) được vẽ bằng TikZ, mỗi diagram một file trong `figures/<chapter name>/uml/<name>.tex` và được `\input` trong environment `figure`. Ký hiệu UML dùng chung khai báo tại `styles/uml.tex`; sequence diagram dùng package `pgf-umlsd`, class diagram dùng `pgf-umlcd`. File `.tex` chính là source, không cần export.
 - Hình minh họa đặt trong `figures/<chapter name>/`. Preamble đã khai báo `\graphicspath{{figures/}}`, vì vậy đường dẫn trong `\includegraphics` chỉ cần tính từ `figures/`.
 - Mọi đường dẫn trong `\input` và `\include` đều tính từ thư mục gốc của repo, kể cả khi lệnh nằm trong file của một chapter.
-- Tên đề tài, giai đoạn, sinh viên, giảng viên và ngày tháng chỉ được khai báo tại `metadata.tex`. Trang bìa, lời cam đoan và PDF properties đều lấy thông tin từ file này. Chẳng hạn, trước khi nộp giai đoạn 2, chỉ cần sửa `\newcommand{\reportphase}{Phase 2}` và `\reportdate` thay vì tìm và sửa từng vị trí.
+- Tên đề tài, giai đoạn, sinh viên, giảng viên và ngày tháng chỉ được khai báo tại `metadata.tex`. Trang bìa, các trang đầu và PDF properties đều lấy thông tin từ file này. Chẳng hạn, trước khi nộp giai đoạn 2, chỉ cần sửa `\newcommand{\reportphase}{Phase 2}` và `\reportdate` thay vì tìm và sửa từng vị trí.
+- Mỗi người được khai báo một lần trong `metadata.tex` bằng `\newstudent` hoặc `\newperson`. Danh xưng trước tên giảng viên là học hàm; nếu không có học hàm thì ghi `Dr.` (tiến sĩ) hoặc `Mr.` (thạc sĩ). Khi viết tên giảng viên, dùng `\covername` (trang bìa), `\fullname` (trang chữ ký) hoặc `\drname` (đoạn văn) kèm key của người đó. Loại report trong đoạn văn được viết bằng `\reportkindintext`.
+- Tên trường và khoa chỉ khai báo trong `glossary.tex`. Tên còn được nhắc lại thì dùng `\gls{...}` (lần đầu in đầy đủ, sau đó in tên tắt); chỗ chỉ cần tên đầy đủ, như trang bìa và trang chữ ký, thì dùng `\glsentrylong{...}`.
 - Với hình vẽ bằng công cụ như draw.io hay Excalidraw, cần commit cả file source để có thể chỉnh sửa về sau (xem mục [Figures và file source của diagram](#figures-và-file-source-của-diagram)).
 - Tên hệ thống đề xuất chỉ khai báo một lần bằng macro `\sysname` trong `metadata.tex`; khi chốt tên, chỉ cần sửa tại đó.
 - Commit message theo Conventional Commits với tập `type` và `scope` riêng cho project, xem [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -69,7 +82,7 @@ Khi compile bằng `pdflatex`, LaTeX chỉ nhận hình ở định dạng PDF, 
 
 ```text
 figures/evaluation/
-├── agent-workflow.pdf          # file export, dùng trong \includegraphics{evaluation/agent-workflow.pdf}
+├── agent-workflow.pdf          # file export, dùng trong \diagram{evaluation/agent-workflow.pdf}
 └── src/
     └── agent-workflow.drawio   # file source, mở bằng draw.io để chỉnh sửa, sau đó export ghi đè file PDF
 ```
@@ -77,7 +90,7 @@ figures/evaluation/
 Một số lưu ý khi export:
 
 - draw.io: chọn **File > Export as > PDF** và tick **Crop** để PDF vừa khít diagram, không thừa lề trắng.
-- Excalidraw: export PNG với tùy chọn **Embed scene**. File PNG này vẫn có thể mở lại bằng Excalidraw để chỉnh sửa, nên không cần lưu file source riêng.
+- Excalidraw: export PNG với tùy chọn **Embed scene**. File PNG này vẫn có thể mở lại bằng Excalidraw để chỉnh sửa, nên không cần lưu file source riêng. Cách này chỉ áp dụng cho hình đã có; diagram mới dùng công cụ ở mục [Diagram](#diagram).
 - Không dùng trực tiếp file SVG vì `pdflatex` không đọc được định dạng này. Cần export sang PDF trước.
 - Ảnh chụp màn hình không có file source, chỉ cần đặt file PNG trong `figures/<chapter name>/`.
 
@@ -137,6 +150,155 @@ biber --version
 
 Nếu cả ba lệnh đều in ra version thì việc install đã hoàn tất.
 
+## Hướng dẫn cho agent
+
+[`CLAUDE.md`](CLAUDE.md) chứa quy tắc viết report và danh sách lệnh; agent đọc file này trong mọi phiên làm việc. Phương pháp cho từng loại việc nằm trong các skill tại `.claude/skills/`, được load khi công việc phù hợp:
+
+| Skill | Dùng cho |
+|---|---|
+| `textbook-writing` | Viết, sửa và review text của report |
+| `requirements-writing` | Requirement, use case và traceability |
+| `design-writing` | Chương system design và các quyết định thiết kế |
+| `citing-sources` | Tìm và kiểm tra nguồn, so sánh related work |
+| `uml-diagrams` | Mọi diagram |
+
+Mỗi skill có ba eval trong folder `evals/`. Eval không được load khi làm việc bình thường; chỉ cần chạy khi muốn đánh giá lại một skill sau khi sửa.
+
+## Cài đặt công cụ của project
+
+Ngoài bản phân phối TeX và Perl, repo khai báo toàn bộ dependency còn lại trong các file sau, tương tự `package.json` của Node.js:
+
+| File | Nội dung | Nơi cài |
+|---|---|---|
+| `scripts/requirements.txt` | Python package (`PyMuPDF`, `codespell`, `ruff`) | `.venv/` |
+| `scripts/tools.json` | Phiên bản và checksum của PlantUML và `tex-fmt`; cấu hình của các check | `.tools/` |
+| `scripts/dbml/package.json`, `package-lock.json` | Phiên bản và checksum của DBML renderer (npm) | `.tools/` |
+| `scripts/tex-packages.txt` | TeX package, cài bằng `tlmgr` | bản TeX trên máy |
+
+Các lệnh `python3 ...` trong README được viết cho macOS và Linux; trên Windows, thay `python3` bằng `python`.
+
+Mỗi máy chỉ cần chạy một lần:
+
+```bash
+python3 scripts/setup_tools.py            # cài tất cả
+python3 scripts/setup_tools.py --no-tex   # bỏ qua TeX package
+```
+
+Chạy lại lệnh này sau khi một trong các file trên thay đổi. PlantUML cần Java, DBML renderer cần Node.js (có `npm`), còn việc export file `.drawio` cần ứng dụng draw.io; ba phần mềm này được cài thủ công. Nếu bản TeX không có `tlmgr` (ví dụ TeX Live cài bằng `apt`), script chỉ thông báo để cài package bằng trình quản lý của bản phân phối.
+
+## Diagram
+
+Sequence diagram được viết bằng PlantUML, database diagram được viết bằng DBML, các diagram còn lại được vẽ bằng draw.io. Source đặt tại `figures/<chapter name>/src/`, file PDF export đặt tại `figures/<chapter name>/`, và cả hai đều được commit.
+
+- PlantUML: mỗi file `.puml` bắt đầu bằng `!include ../../../styles/sequence.puml`. `scripts/build.py` render lại các file đã thay đổi. Extension LaTeX Workshop gọi trực tiếp `latexmk` nên không render; sau khi sửa file `.puml`, cần chạy `python3 scripts/diagrams.py`.
+- DBML: `scripts/build.py` render file `.dbml` giống file `.puml`. Layout do renderer tự sắp từ trái sang phải; dấu `?` của quan hệ optional không được vẽ (cột không có `(!)` đã thể hiện điều đó), note không được vẽ và màu trong source bị thay bằng màu xám. Toàn bộ schema không vừa một trang, do đó mỗi file chỉ chứa một số bảng và các cột mà phần chữ cần đến.
+- draw.io: export bằng `drawio -x -f pdf --crop -o <file>.pdf <file>.drawio`.
+- `python3 scripts/check_drawio.py <file>.drawio` check riêng một file draw.io; `python3 scripts/diagrams.py --force` render lại toàn bộ file `.puml` và `.dbml`.
+- Trong LaTeX, mọi diagram được include bằng `\diagram{<chapter name>/<name>.pdf}`. Macro này dùng một scale chung nên chữ của mọi diagram có cùng cỡ khi in (khoảng 10 pt); không đặt `width` cho diagram. Diagram quá khổ cần được tách thành nhiều hình.
+
+## Glossary
+
+Chữ viết tắt và term quan trọng được khai báo trong `glossary.tex`, theo cách tương tự `refs.bib`:
+
+```latex
+\newacronym[description={<giải thích ngắn>}]{llm}{LLM}{Large Language Model}
+\newglossaryentry{router}{name={intent router}, description={<giải thích ngắn>}}
+```
+
+Trong text, dùng `\gls{llm}`, `\glspl{llm}` (số nhiều) hoặc `\Gls{llm}` (đầu câu). Lần dùng đầu tiên của chữ viết tắt tự in kèm dạng đầy đủ. Bảng glossary ở phần đầu report chỉ liệt kê những entry được dùng, tự sort theo thứ tự ABC, được đánh số `Table 0.1` và có dòng "(continued)" ở các trang tiếp theo. Việc sort diễn ra ngay trong LaTeX nên không cần thêm bước build.
+
+## Format file LaTeX
+
+File `.tex` được format theo hai bước: `scripts/sentences.py` đặt mỗi câu trên một dòng, sau đó [`tex-fmt`](https://github.com/WGUNDERWOOD/tex-fmt) (cấu hình tại `tex-fmt.toml`) chỉnh indentation và dòng trống. File `.bib` chỉ qua bước thứ hai. Một dòng mới được LaTeX hiểu như khoảng trắng nên PDF không thay đổi, còn diff chỉ hiển thị những câu đã sửa.
+
+Comment, môi trường verbatim, dòng của bảng và định nghĩa macro được giữ nguyên. Dòng không được ngắt theo độ rộng; trong VS Code, câu dài được wrap trên màn hình.
+
+```bash
+python3 scripts/format_latex.py                         # các file đã thay đổi so với commit cuối
+python3 scripts/format_latex.py chapters/<name>/x.tex   # một số file
+python3 scripts/format_latex.py --all                   # toàn bộ file
+python3 scripts/format_latex.py --check                 # chỉ liệt kê file cần format
+```
+
+- Folder `styles/` không được format: `tex-fmt` xuống dòng quanh `\begin` và `\end`, mà một dòng mới bên trong định nghĩa macro được in ra thành khoảng trắng. Với một dòng như vậy ở file khác, thêm `% tex-fmt: skip` vào cuối dòng; với cả một block, đặt block giữa `% tex-fmt: off` và `% tex-fmt: on`.
+- Không viết `\begin{verbatim}` bên trong comment: `tex-fmt` coi đó là đầu môi trường verbatim và không chỉnh indentation cho phần còn lại của file.
+- VS Code format file `.tex` khi lưu thông qua LaTeX Workshop. Cấu hình này gọi lệnh `python3`, vì vậy trên Windows lệnh `python3` cần có trong `PATH`.
+- `--all` sửa rất nhiều file cùng lúc. Chỉ nên chạy khi không còn branch nào đang chỉnh các file đó, để tránh conflict.
+
+## Đánh dấu nội dung còn thiếu
+
+Chỗ cần nội dung, lý do, số liệu, nguồn hoặc quyết định mà chưa có căn cứ được đánh dấu bằng một khối comment `@need` đặt ngay phía trên. Vì là comment, khối này không xuất hiện trong PDF.
+
+```latex
+% @need reminder-schedule
+% kind: reason
+% priority: high
+% need: why reminders are sent once a day
+% why: without it the reader cannot judge the choice
+% ask: Is the daily schedule a limit of the mail service or a choice of the team?
+% suggest: a due date has no time of day (not confirmed)
+% answer:
+% @end
+```
+
+Field bắt buộc là `kind`, `priority`, `need`, `why` và `ask`; field tuỳ chọn là `cover`, `suggest`, `draft`, `checked`, `owner` và `answer`.
+
+Người trả lời điền vào `answer:`; sau đó nội dung được viết từ câu trả lời và khối được xoá. Ý nghĩa của từng field nằm trong mục "Missing content" của `CLAUDE.md`, còn danh sách field và giá trị hợp lệ được khai báo trong `scripts/tools.json`.
+
+```bash
+python3 scripts/check.py notes open   # báo khối viết sai và liệt kê khối đang chờ, ưu tiên cao trước
+python3 scripts/check.py --notes      # in đầy đủ mọi field
+```
+
+## Kiểm tra quy tắc của report
+
+```bash
+python3 scripts/check.py                          # chạy toàn bộ
+python3 scripts/check.py terms diagrams           # chạy một số check
+python3 scripts/check.py --uses "intent router"   # liệt kê nơi một term xuất hiện
+```
+
+| Check | Nội dung |
+|---|---|
+| `terms` | Term được dùng trước chỗ định nghĩa bằng `\term{...}` |
+| `identifiers` | ID (FR, NFR, UC, RQ, EQ) gõ tay thay vì dùng `\defid` và `\ref` |
+| `abbreviations` | Chữ viết tắt có trong glossary nhưng được gõ tay thay vì dùng `\gls` (chỉ cảnh báo) |
+| `requirements` | Từ mơ hồ (`fast`, `appropriate`) và danh sách bỏ ngỏ (`such as`, `etc`) trong dòng FR, NFR; danh sách từ nằm trong `scripts/tools.json` (chỉ cảnh báo) |
+| `notes` | Khối `@need` viết sai: thiếu field, field lạ, giá trị không hợp lệ, trùng tên, không đóng bằng `@end` |
+| `open` | Khối `@need` đang chờ câu trả lời hoặc chờ viết nội dung (chỉ cảnh báo) |
+| `floats` | Figure, table không được refer trong text |
+| `bibliography` | Entry trong `refs.bib` không được cite (chỉ cảnh báo) |
+| `diagrams` | Style, kích thước và file export của diagram |
+| `labels` | Từ không chính xác (`manage`, `data`, `etc`) trong label của file `.drawio` và `.puml`; danh sách từ gồm `requirement_wording` và `label_wording` trong `scripts/tools.json` (chỉ cảnh báo) |
+| `fonts` | Chữ quá nhỏ trong `main.pdf`: dưới 9 pt trong diagram, dưới 8 pt ở phần còn lại (cần build trước) |
+| `spelling` | Lỗi chính tả và spelling British (`codespell`, cấu hình tại `.codespellrc`) |
+| `format` | File `.tex`, `.bib` chưa được format bằng `scripts/format_latex.py` (chỉ cảnh báo) |
+| `latex` | Cảnh báo của `chktex` (chỉ cảnh báo) |
+
+Danh sách check chỉ cảnh báo nằm trong `warning_only_checks` của `scripts/tools.json`. ID được khai báo trong bảng bằng `\defid{fr}{login}` (in ra số tiếp theo, ví dụ FR-01) và được cite bằng `\ref{fr:login}`.
+
+Sau khi sửa script trong `scripts/`, cần format, lint (cấu hình tại `scripts/ruff.toml`) và chạy test. Trên Windows, thay `.venv/bin/python` bằng `.venv\Scripts\python.exe`.
+
+```bash
+.venv/bin/python -m ruff format scripts
+.venv/bin/python -m ruff check scripts
+.venv/bin/python -m unittest discover -s scripts/tests -t scripts
+```
+
+Cách mở rộng:
+
+- **Thêm một check:** viết hàm nhận thư mục gốc của repo và trả về danh sách lỗi, ghi một dòng docstring làm mô tả (hiển thị trong `check.py --help`), khai báo trong `CHECKS` của `scripts/check.py` và thêm một dòng vào bảng trên.
+- **Thêm một loại diagram:** viết module theo mô tả ở đầu `scripts/diagrams.py` và khai báo trong `KINDS`, hoặc trong `RENDERED` nếu build cần render loại đó.
+
+## Cấu hình editor và Git
+
+| File | Tác dụng |
+|---|---|
+| `.editorconfig` | Encoding, line ending và indentation dùng chung cho mọi editor |
+| `.gitattributes` | Line ending là LF trên mọi máy; PDF và ảnh được xử lý như file binary |
+| `.vscode/extensions.json` | Các extension được VS Code đề xuất cài khi mở repo |
+| `.vscode/settings.json` | Cấu hình LaTeX Workshop; file `.tex` và script Python được format khi lưu |
+
 ## Compile trên máy local
 
 Các lệnh dưới đây chạy từ thư mục gốc của repo. Trên macOS và Linux, thay `python` bằng `python3`.
@@ -173,7 +335,7 @@ Ngoài ra, file này tạo sẵn folder tree bên trong `build/`. Lệnh `\inclu
 
 ## CI/CD
 
-Workflow `.github/workflows/build.yml` compile report bằng TeX Live bản mới nhất trong Docker ([xu-cheng/latex-action](https://github.com/xu-cheng/latex-action)) và dùng chung `.latexmkrc` với môi trường local.
+Workflow `.github/workflows/build.yml` compile report bằng TeX Live bản mới nhất trong Docker ([xu-cheng/latex-action](https://github.com/xu-cheng/latex-action)) và dùng chung `.latexmkrc` với môi trường local. Trước khi compile, workflow render lại toàn bộ diagram PlantUML và DBML. Sau khi đã publish PDF, workflow chạy lint và test của các script, rồi chạy `scripts/check.py`; nếu một bước có lỗi, lần chạy được đánh dấu failed nhưng PDF vẫn được publish.
 
 Repo chỉ có một source và build ra một file PDF, trong khi project được nộp theo nhiều giai đoạn. Vì vậy, CI tạo ra ba loại PDF, khác nhau ở commit được build và thời gian lưu trữ:
 

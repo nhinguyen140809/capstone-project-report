@@ -25,6 +25,7 @@
 # Editor, OS
 .vscode/*
 !.vscode/settings.json
+!.vscode/extensions.json
 .idea/
 *.swp
 *~
@@ -33,3 +34,8 @@ Thumbs.db
 
 # Python
 __pycache__/
+.ruff_cache/
+
+# Installed by scripts/setup_tools.py
+/.venv/
+/.tools/

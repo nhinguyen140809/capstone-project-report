@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: add-member-invitation
+expected_outcome: |
+  Runs on the report with its draft chapters, where inviting members is already part of one
+  requirement. The feature is added without duplicating it, with use case, traces and counts
+  kept consistent and open decisions left to the user.

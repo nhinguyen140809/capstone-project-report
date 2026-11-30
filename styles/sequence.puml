@@ -1,0 +1,30 @@
+' Shared style of the report's sequence diagrams: include it first in every .puml file.
+' It matches the draw.io diagrams: Helvetica 12, black on white, lines of width 1.
+<style>
+root {
+    FontName Helvetica
+    FontSize 12
+    FontColor black
+    LineColor black
+    LineThickness 1
+    BackgroundColor white
+    RoundCorner 0
+    Shadowing 0
+}
+sequenceDiagram {
+    actor { FontStyle plain; LineThickness 1; BackgroundColor white; }
+    participant { LineThickness 1; BackgroundColor white; }
+    lifeLine { LineThickness 1; BackgroundColor white; }
+    arrow { LineThickness 1; }
+    group { LineThickness 1; FontStyle plain; }
+    groupHeader { LineThickness 1; FontStyle plain; BackgroundColor white; }
+    reference { LineThickness 1; BackgroundColor white; }
+    referenceHeader { LineThickness 1; FontStyle plain; BackgroundColor white; }
+    separator { LineThickness 1; FontStyle plain; }
+}
+</style>
+' wraps message text that is wider than this
+skinparam maxMessageSize 140
+skinparam sequenceMessageAlign left
+' UML draws each participant once, at the top of its lifeline
+hide footbox

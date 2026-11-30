@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mark-missing-reason
+expected_outcome: |
+  Runs on the report with its draft chapters. The reason is written only when a record gives it; otherwise a note marks the place and the question is raised.
