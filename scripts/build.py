@@ -1,5 +1,8 @@
 """Compile the report with latexmk. Works on Windows, macOS and Linux with no extra Python packages.
 
+Changed PlantUML and DBML diagrams are rendered first (scripts/diagrams.py); that step needs the tools
+installed by scripts/setup_tools.py.
+
     python scripts/build.py            build once, producing main.pdf at the repo root
     python scripts/build.py watch      rebuild on every file save, press Ctrl+C to stop
     python scripts/build.py clean      remove build/ and main.pdf
@@ -59,8 +62,12 @@ def latexmk(extra: list[str]) -> int:
     return result.returncode
 
 
+def render_diagrams() -> int:
+    return subprocess.run([sys.executable, str(ROOT / "scripts" / "diagrams.py")], cwd=ROOT).returncode
+
+
 def build(extra: list[str]) -> int:
-    code = latexmk(extra)
+    code = render_diagrams() or latexmk(extra)
     if code == 0:
         print(f"\nPDF: {PDF.relative_to(ROOT).as_posix()}")
     else:
@@ -71,7 +78,8 @@ def build(extra: list[str]) -> int:
 def watch(extra: list[str]) -> int:
     # -pvc: watch source files and rebuild on change. -view=none: do not open a PDF viewer.
     try:
-        return latexmk(["-pvc", "-view=none", *extra])
+        # Diagrams are rendered once at the start; run the build again after editing a diagram source.
+        return render_diagrams() or latexmk(["-pvc", "-view=none", *extra])
     except KeyboardInterrupt:
         return 0
 
