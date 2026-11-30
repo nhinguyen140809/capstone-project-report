@@ -1,0 +1,11 @@
+{
+  // VS Code offers to install these when the folder is opened
+  "recommendations": [
+    "james-yu.latex-workshop",
+    "editorconfig.editorconfig",
+    "hediet.vscode-drawio",
+    "jebbs.plantuml",
+    "matt-meyers.vscode-dbml",
+    "charliermarsh.ruff"
+  ]
+}
