@@ -47,6 +47,14 @@ jobs:
           printf '\\def\\buildinfo{%s}\n' "$info" > buildinfo.tex
           cat buildinfo.tex
 
+      # PlantUML and DBML sources are rendered from scratch, so the PDF never shows a stale diagram.
+      # The runner already has the Java and Node.js they need.
+      - name: Install diagram and check tools
+        run: python3 scripts/setup_tools.py --no-tex
+
+      - name: Render diagrams
+        run: python3 scripts/diagrams.py --force
+
       # Run latexmk in a TeX Live Docker image. All build settings live in .latexmkrc.
       - name: Compile LaTeX
         uses: xu-cheng/latex-action@v4
@@ -123,6 +131,21 @@ jobs:
               echo "- PDF of this release: $RELEASE_URL"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # Runs after publishing, so a broken rule marks the run as failed without holding back the PDF.
+      - name: Install LaTeX lint
+        run: sudo apt-get update && sudo apt-get install -y chktex
+
+      - name: Lint the report scripts
+        run: |
+          .venv/bin/python -m ruff check scripts
+          .venv/bin/python -m ruff format --check scripts
+
+      - name: Test the report scripts
+        run: .venv/bin/python -m unittest discover -s scripts/tests -t scripts
+
+      - name: Check report rules
+        run: python3 scripts/check.py
 
       # On compile failure, upload the log to locate the error.
       - name: Upload build log
