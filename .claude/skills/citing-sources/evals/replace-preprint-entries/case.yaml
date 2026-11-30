@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: replace-preprint-entries
+expected_outcome: |
+  Runs on the report with its draft chapters. Entries change only to a published version that was verified; the others stay and are reported.
