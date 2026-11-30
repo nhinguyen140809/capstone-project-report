@@ -1,0 +1,45 @@
+% People named in the report. metadata.tex declares each of them once and the pages print them
+% with the commands below, so a name or a title is changed in one place.
+\usepackage{etoolbox}
+
+% Students, in the order of the \newstudent lines: \newstudent{<NAME>}{<student ID>}
+\newcommand{\reportstudents}{} % title page: name and ID, one student per line
+\newcommand{\reportsignatures}{} % declaration: name, one student per line
+\newcommand{\reportauthor}{} % PDF properties: names separated by commas
+\newcommand{\newstudent}[2]{%
+    \ifdefempty{\reportauthor}{}{%
+        \appto\reportstudents{\\}%
+        \appto\reportsignatures{\\}%
+        \appto\reportauthor{, }%
+    }%
+    \appto\reportstudents{#1 - #2}%
+    \appto\reportsignatures{#1}%
+    \appto\reportauthor{#1}%
+}
+
+% Lecturers: \newperson{<key>}{<title before the name>}{<Name>}{<degree after the name>}
+\newcommand{\newperson}[4]{%
+    \csdef{person@#1@title}{#2}%
+    \csdef{person@#1@name}{#3}%
+    \csdef{person@#1@degree}{#4}%
+}
+% \setposition{<key>}{<position>}{<affiliation>}, for a lecturer who signs the report
+\newcommand{\setposition}[3]{%
+    \csdef{person@#1@position}{#2}%
+    \csdef{person@#1@affiliation}{#3}%
+}
+% A mistyped key stops the build instead of printing nothing.
+\newcommand{\requireperson}[1]{%
+    \ifcsdef{person@#1@name}{}{\errmessage{Unknown person '#1': declare it with \string\newperson}}%
+}
+
+% Title page: Prof. NGUYEN VAN A, Ph.D
+\newcommand{\covername}[1]{%
+    \requireperson{#1}\csuse{person@#1@title}\ \MakeUppercase{\csuse{person@#1@name}}, \csuse{person@#1@degree}}
+% Signature block: Prof. Nguyen Van A, Ph.D
+\newcommand{\fullname}[1]{%
+    \requireperson{#1}\csuse{person@#1@title}\ \csuse{person@#1@name}, \csuse{person@#1@degree}}
+% Running text, only for a holder of a doctorate: Dr. Nguyen Van A
+\newcommand{\drname}[1]{\requireperson{#1}Dr.~\csuse{person@#1@name}}
+\newcommand{\personposition}[1]{\requireperson{#1}\csuse{person@#1@position}}
+\newcommand{\personaffiliation}[1]{\requireperson{#1}\csuse{person@#1@affiliation}}

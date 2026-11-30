@@ -21,6 +21,7 @@ csquotes
 datatool
 dvips
 ellipse
+enumitem
 epstopdf-pkg
 eso-pic
 etoolbox

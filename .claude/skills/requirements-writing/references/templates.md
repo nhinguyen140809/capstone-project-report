@@ -72,7 +72,7 @@ instead of inventing another environment.
 
 ```latex
 \begin{usecase}{Import books}{uc-import}
-    \addrow{Use case ID}{\defid{uc}{import}}
+    \addrow{Use-case ID}{\defid{uc}{import}}
     \addrow{Actor}{Librarian}
     \addrow{Description}{The librarian adds many books to the catalog from one file.}
     \addrow{Related requirements}{\ref{fr:import}}

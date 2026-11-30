@@ -19,9 +19,11 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 ├── styles/
 │   ├── preamble.tex          # khai báo package, layout trang, định dạng heading
 │   ├── report-macros.tex     # macro \term, \defid và \diagram
+│   ├── people.tex            # lệnh khai báo và in tên sinh viên, giảng viên
 │   ├── glossary.tex          # định dạng bảng glossary
 │   ├── sequence.puml         # style chung của sequence diagram
-│   └── usecase.tex           # environment cho use case detail
+│   ├── usecase.tex           # environment cho use case detail
+│   └── uml.tex               # ký hiệu UML cho diagram vẽ bằng TikZ
 ├── frontmatter/              # trang bìa, lời cam đoan, lời cảm ơn, tóm tắt, glossary
 │   └── attachments/          # các file PDF được include nguyên trang (phiếu giao đề tài, trang chữ ký)
 ├── chapters/
@@ -47,7 +49,9 @@ Convention:
 - Mỗi chương là một thư mục `chapters/<order>-<name>/`. File `main.tex` của chapter chứa lệnh `\chapter{}` và `\input` các section, mỗi section nằm trong một file riêng.
 - Hình minh họa đặt trong `figures/<chapter name>/`. Preamble đã khai báo `\graphicspath{{figures/}}`, vì vậy đường dẫn trong `\includegraphics` chỉ cần tính từ `figures/`.
 - Mọi đường dẫn trong `\input` và `\include` đều tính từ thư mục gốc của repo, kể cả khi lệnh nằm trong file của một chapter.
-- Tên đề tài, giai đoạn, sinh viên, giảng viên và ngày tháng chỉ được khai báo tại `metadata.tex`. Trang bìa, lời cam đoan và PDF properties đều lấy thông tin từ file này. Chẳng hạn, trước khi nộp giai đoạn 2, chỉ cần sửa `\newcommand{\reportphase}{Phase 2}` và `\reportdate` thay vì tìm và sửa từng vị trí.
+- Tên đề tài, giai đoạn, sinh viên, giảng viên và ngày tháng chỉ được khai báo tại `metadata.tex`. Trang bìa, các trang đầu và PDF properties đều lấy thông tin từ file này. Chẳng hạn, trước khi nộp giai đoạn 2, chỉ cần sửa `\newcommand{\reportphase}{Phase 2}` và `\reportdate` thay vì tìm và sửa từng vị trí.
+- Mỗi người được khai báo một lần trong `metadata.tex` bằng `\newstudent` hoặc `\newperson`. Danh xưng trước tên giảng viên là học hàm; nếu không có học hàm thì ghi `Dr.` (tiến sĩ) hoặc `Mr.` (thạc sĩ). Khi viết tên giảng viên, dùng `\covername` (trang bìa), `\fullname` (trang chữ ký) hoặc `\drname` (đoạn văn) kèm key của người đó. Loại report trong đoạn văn được viết bằng `\reportkindintext`.
+- Tên trường và khoa chỉ khai báo trong `glossary.tex`. Tên còn được nhắc lại thì dùng `\gls{...}` (lần đầu in đầy đủ, sau đó in tên tắt); chỗ chỉ cần tên đầy đủ, như trang bìa và trang chữ ký, thì dùng `\glsentrylong{...}`.
 - Với hình vẽ bằng công cụ như draw.io hay Excalidraw, cần commit cả file source để có thể chỉnh sửa về sau (xem mục [Figures và file source của diagram](#figures-và-file-source-của-diagram)).
 - Commit message theo Conventional Commits với tập `type` và `scope` riêng cho project, xem [CONTRIBUTING.md](CONTRIBUTING.md).
 
