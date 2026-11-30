@@ -1,0 +1,39 @@
+% Glossary of abbreviations and terms. The entries are declared in glossary.tex, the way
+% references are in refs.bib: the table lists only the entries the text uses with \gls, sorted
+% alphabetically. Sorting happens inside LaTeX, so no extra tool runs during the build.
+\usepackage[nonumberlist]{glossaries}	% load after hyperref
+\usepackage{ifthen}
+\makenoidxglossaries
+\setacronymstyle{long-short}	% the first \gls of an abbreviation prints the long form too
+\loadglsentries{glossary}
+
+% \ifglossaryprinted{<text>} shows the text only when the table exists, that is, when the report
+% uses at least one entry. Without it a report that uses none would refer to a missing table.
+\makeatletter
+\newcommand{\ifglossaryprinted}[1]{\@ifundefined{r@tab:glossary}{}{#1}}
+\makeatother
+
+% Numbered table "0.x" with a "(continued)" mark on the following pages.
+\newglossarystyle{report}{%
+    \renewenvironment{theglossary}{%
+        \begin{longtable}{|>{\raggedright\arraybackslash}p{0.25\linewidth}|p{0.65\linewidth}|}%
+            \caption{Abbreviations and terms used in the report.}\label{tab:glossary}\\
+            \hline \textbf{Term} & \textbf{Meaning} \\ \hline
+            \endfirsthead
+            \multicolumn{2}{l}{\textit{Table~\thetable{} (continued)}} \\
+            \hline \textbf{Term} & \textbf{Meaning} \\ \hline
+            \endhead
+            \multicolumn{2}{r}{\textit{Continued on the next page}} \\
+            \endfoot
+            \endlastfoot
+    }{\end{longtable}}%
+    \renewcommand*{\glossaryheader}{}%
+    \renewcommand*{\glsgroupheading}[1]{}%
+    \renewcommand*{\glsgroupskip}{}%
+    % An abbreviation shows its long form, then its meaning when one differs from it.
+    \renewcommand{\glossentry}[2]{%
+        \glsentryitem{##1}\glstarget{##1}{\glossentryname{##1}} &
+        \ifglshaslong{##1}{\glsentrylong{##1}%
+            \ifthenelse{\equal{\glsentrydesc{##1}}{\glsentrylong{##1}}}{}{; \glossentrydesc{##1}}%
+        }{\glossentrydesc{##1}} \\ \hline}%
+}
