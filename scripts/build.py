@@ -25,14 +25,14 @@ LOG = BUILD_DIR / "main.log"
 def check_tools() -> None:
     missing = [tool for tool in ("latexmk", "perl") if shutil.which(tool) is None]
     if missing:
-        sys.exit(
-            f"Could not find {', '.join(missing)} in PATH. "
-            "See the 'Install compiler' section in README.md."
-        )
+        sys.exit(f"Could not find {', '.join(missing)} in PATH. See the 'Install compiler' section in README.md.")
 
 
 def print_errors() -> None:
-    """Print error lines such as `chapters/x/goals.tex:12: ...` with the offending code, faster than reading the full log."""
+    """Print error lines such as `chapters/x/goals.tex:12: ...` with the offending code.
+
+    That is faster than reading the full log.
+    """
     if not LOG.exists():
         return
     lines = LOG.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -85,7 +85,8 @@ def clean(_: list[str]) -> int:
 
 
 def main() -> int:
-    # Windows consoles fall back to cp1252 when output is piped; force UTF-8 so non-ASCII text in the log prints correctly.
+    # Windows consoles fall back to cp1252 when output is piped; force UTF-8 so non-ASCII text in
+    # the log prints correctly.
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
     commands = {"build": build, "watch": watch, "clean": clean}

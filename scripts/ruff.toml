@@ -1,0 +1,7 @@
+# Lint rules of the report scripts: .venv/bin/python -m ruff check scripts
+line-length = 120
+target-version = "py39"
+
+[lint]
+# Style errors, unused or undefined names, import order, likely bugs, old syntax, needless complexity
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
