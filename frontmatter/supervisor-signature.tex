@@ -1,15 +1,18 @@
 \newpage
 
-\section*{\Huge Supervisor's Signature}
+\section*{\Huge Supervisors' Signature}
+\addcontentsline{toc}{chapter}{Supervisors' Signature}
+
+% A line to sign, then who signs it, as declared in metadata.tex.
+\newcommand{\signatureblock}[1]{%
+    \noindent\blank{8cm}Date\blank{4cm}\\
+    \fullname{#1} (Supervisor)\\
+    \personposition{#1}\\
+    \personaffiliation{#1}\par
+}
 
 \vspace{2cm}
-\noindent\blank{10cm}Date\blank{5cm}\\
-Assoc. Prof. Quan Thanh Tho, PhD (Supervisor)\\
-Associate Professor\\
-Faculty of Computer Science and Engineering
+\signatureblock{tho}
 
 \vspace{5cm}
-\noindent\blank{10cm}Date\blank{5cm}\\
-Mr. Nguyen Quang Duc, BEng (Supervisor)\\
-Bachelor of Engineering\\
-Faculty of Computer Science and Engineering
+\signatureblock{ducanh}
