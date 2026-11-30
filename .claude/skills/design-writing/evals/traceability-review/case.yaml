@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: traceability-review
+expected_outcome: |
+  Runs on the report with its draft chapters. A read-only review of the traces between requirements and design in both directions.

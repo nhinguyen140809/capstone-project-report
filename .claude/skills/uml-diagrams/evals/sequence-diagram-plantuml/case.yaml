@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sequence-diagram-plantuml
+expected_outcome: |
+  Runs on the report with its draft chapters. The TikZ sequence diagram is replaced by a PlantUML diagram that follows the repository rules and keeps the content.

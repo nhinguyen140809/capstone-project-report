@@ -1,5 +1,24 @@
 {
   // LaTeX Workshop: build with latexmk using only the options in .latexmkrc; the PDF is at the repo root
   "latex-workshop.latex.recipe.default": "latexmk (latexmkrc)",
-  "latex-workshop.latex.outDir": "%DIR%"
+  "latex-workshop.latex.outDir": "%DIR%",
+  // .tex files are formatted on save. The script runs the tex-fmt that scripts/setup_tools.py
+  // installs, with the settings of the repository, and leaves styles/ alone.
+  "latex-workshop.formatting.latex": "tex-fmt",
+  "latex-workshop.formatting.tex-fmt.path": "python3",
+  "latex-workshop.formatting.tex-fmt.args": ["%WORKSPACE_FOLDER%/scripts/format_latex.py"],
+  // A line of a .tex file holds one sentence and may be long, so wrap it on screen only
+  "[latex]": {
+    "editor.defaultFormatter": "James-Yu.latex-workshop",
+    "editor.formatOnSave": true,
+    "editor.wordWrap": "on"
+  },
+  // Ruff formats the scripts on save, with scripts/ruff.toml
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  }
 }

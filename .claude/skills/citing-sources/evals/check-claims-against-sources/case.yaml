@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: check-claims-against-sources
+expected_outcome: |
+  Each claim gets a verdict backed by a place in its source; the files are not edited.
+context:
+  scaffold_script: place-files.sh

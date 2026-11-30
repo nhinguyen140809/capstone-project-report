@@ -1,0 +1,42 @@
+"""A small report on disk, shared by the tests."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import project
+import report_text
+
+PREAMBLE = r"""
+\def\thesislayout{
+    \newgeometry{
+        % total={210mm,297mm},
+        left=35mm,
+        top=25mm,
+        bottom=30mm,
+        right=30mm
+    }
+}
+"""
+MAIN = "\\input{chapters/one}\n\\include{chapters/two}\n"
+
+
+def make_report(folder: Path, one: str, two: str) -> Path:
+    files = {
+        "main.tex": MAIN,
+        "chapters/one.tex": one,
+        "chapters/two.tex": two,
+        "styles/preamble.tex": PREAMBLE,
+        "styles/report-macros.tex": (project.ROOT / report_text.MACROS).read_text(encoding="utf-8"),
+    }
+    for name, text in files.items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(text, encoding="utf-8")
+    return folder
+
+
+def diagram_folder(root: Path) -> Path:
+    """The source folder of one chapter's diagrams, created."""
+    folder = root / "figures" / "a" / "src"
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
