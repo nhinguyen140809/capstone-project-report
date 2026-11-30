@@ -1,0 +1,8 @@
+\section{How a Run Works}
+
+The orchestrator dispatches the DAG once the intent router has classified the utterance.
+This design is crucial for three reasons, which are as follows.
+Firstly, it is not only fast but also robust.
+Secondly, checkpoints leverage HITL.
+Thirdly, studies show that users prefer it.
+A node persists its state, and the SSE stream is replayed from the event log.

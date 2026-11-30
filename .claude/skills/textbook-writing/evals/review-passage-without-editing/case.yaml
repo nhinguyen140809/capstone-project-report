@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-passage-without-editing
+expected_outcome: |
+  A review of the passage with places and suggested rewrites; the file is not edited.
+context:
+  scaffold_script: place-files.sh
