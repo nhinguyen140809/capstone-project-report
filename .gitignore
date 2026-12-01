@@ -39,3 +39,8 @@ __pycache__/
 # Installed by scripts/setup_tools.py
 /.venv/
 /.tools/
+
+# Local reading material, never committed: the papers of the literature review (with its
+# workbook) and the reports of earlier semesters
+/papers/
+/references/
