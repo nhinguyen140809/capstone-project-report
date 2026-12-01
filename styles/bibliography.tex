@@ -1,0 +1,11 @@
+% References: IEEE style, numbered in the order of citation.
+\usepackage[style=ieee,sorting=none]{biblatex}
+\AtEveryBibitem{%
+  \clearfield{issn} % Remove issn
+  \clearfield{doi} % Remove doi
+
+  \ifentrytype{online}{}{% Remove url except for @online
+    \clearfield{url}
+  }
+}
+\addbibresource{refs.bib}

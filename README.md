@@ -17,7 +17,11 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 ├── glossary.tex              # chữ viết tắt và term (xem mục Glossary)
 ├── refs.bib                  # tài liệu tham khảo (biblatex + biber, style IEEE)
 ├── styles/
-│   ├── preamble.tex          # khai báo package, layout trang, định dạng heading
+│   ├── preamble.tex          # nạp các file bên dưới theo đúng thứ tự, link và PDF properties
+│   ├── language.tex          # font, encoding, ngôn ngữ, công thức, tên các mục tự sinh
+│   ├── bibliography.tex      # biblatex
+│   ├── floats.tex            # hình, bảng, caption, listing, TikZ
+│   ├── layout.tex            # lề trang, giãn dòng, heading, mục lục
 │   ├── report-macros.tex     # macro \term, \defid và \diagram
 │   ├── people.tex            # lệnh khai báo và in tên sinh viên, giảng viên
 │   ├── glossary.tex          # định dạng bảng glossary

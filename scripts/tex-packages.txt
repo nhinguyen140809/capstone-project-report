@@ -1,7 +1,5 @@
 # TeX Live packages the report build reads, installed with tlmgr by scripts/setup_tools.py
 # Derived from the file list of a full build (build/main.fls), plus the build and lint tools
-a4wide
-algorithms
 amsfonts
 amsmath
 appendix
@@ -12,20 +10,16 @@ biblatex
 biblatex-ieee
 bigintcalc
 bitset
-blindtext
 caption
 chktex
 cm
-comment
 csquotes
 datatool
 dvips
-ellipse
 enumitem
 epstopdf-pkg
 eso-pic
 etoolbox
-fancyhdr
 float
 geometry
 gettitlestring
@@ -45,21 +39,16 @@ kvoptions
 kvsetkeys
 l3kernel
 l3packages
-lastpage
 latex
 latex-fonts
 latexconfig
 latexmk
 listings
 logreq
-longfbox
 ltxcmds
 makecell
-mdwtools
 mfirstuc
 multirow
-ntgclass
-options
 pdfescape
 pdflscape
 pdfpages
@@ -68,9 +57,7 @@ pgf
 pgf-umlcd
 pgf-umlsd
 pgfgantt
-pict2e
 psnfss
-ragged2e
 refcount
 rerunfilecheck
 rsfs
@@ -83,7 +70,6 @@ tocloft
 tools
 tracklang
 translator
-ulem
 uniquecounter
 url
 vntex
