@@ -45,7 +45,7 @@ The output of the workflow has two levels: \emph{artifacts}, the work products, 
     \end{tabularx}
 \end{table}
 
-Figure~\ref{fig:pa-trace-model} shows the same model as a UML class diagram: every item kind is a class, which specializes the generic artifact item of the database (Figure~\ref{fig:sd-domain-model}), and every link type is a navigable association.
+Figure~\ref{fig:pa-trace-model} shows the same model as a \gls{uml} class diagram: every item kind is a class, which specializes the generic artifact item of the database (Figure~\ref{fig:sd-domain-model}), and every link type is a navigable association.
 
 \begin{figure}[H]
     \centering
@@ -66,7 +66,7 @@ Since agents write the output, the system cannot trust it: every write of an art
     \item \textbf{Exact quotes}: the quote of a link is copied exactly from the item it quotes, as one run of words of at most 300 characters.
     \item \textbf{Supersedes}: creating a \emph{supersedes} link marks its target as superseded. An agent may change only the lifecycle fields of an existing item (the status of an issue, the disposition of a latent need); any other change is a new item.
 \end{itemize}
-The checks are pure functions over data, used both by the workflow and by the API, so that an item created by an agent and an item edited by the user cannot follow different rules. An agent output that fails a check is rejected, and the step fails instead of saving an inconsistent artifact.
+The checks are pure functions over data, used both by the workflow and by the \gls{api}, so that an item created by an agent and an item edited by the user cannot follow different rules. An agent output that fails a check is rejected, and the step fails instead of saving an inconsistent artifact.
 
 \subsection{Versioning}
 \label{sec:pa-versioning}

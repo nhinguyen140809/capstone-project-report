@@ -1,7 +1,7 @@
 \section{Evaluation of Generated Requirements}
 \label{sec:bg-metrics}
 
-Generated requirements are evaluated from three complementary angles: against reference requirements, by the coverage and diversity of the requirement set, and by their quality as judged against a rubric. Cost and latency complete the picture for an LLM-based system.
+Generated requirements are evaluated from three complementary angles: against reference requirements, by the coverage and diversity of the requirement set, and by their quality as judged against a rubric. Cost and latency complete the picture for an \gls{llm}-based system.
 
 \subsection{Reference-Based Metrics}
 \label{sec:bg-metrics-reference}
@@ -24,11 +24,11 @@ with $F_{\mathrm{BERT}}$ their harmonic mean.
 
 Reference requirements are rarely complete, and a good elicitation may find valid requirements that the reference lacks. Coverage and diversity metrics therefore measure how much of the requirement space a set explores, without a reference. Each requirement $i$ of a set of $n$ requirements is embedded as a vector $\mathbf{e}_i$ by a sentence encoder.
 \begin{itemize}
-    \item \textbf{Mean Distance to Centroid (MDC)}~\cite{ataei2025elicitron, jin2025iredev} is the average distance of the requirements to their mean $\bar{\mathbf{e}} = \frac{1}{n}\sum_i \mathbf{e}_i$:
+    \item \textbf{\gls{mdc}}~\cite{ataei2025elicitron, jin2025iredev} is the average distance of the requirements to their mean $\bar{\mathbf{e}} = \frac{1}{n}\sum_i \mathbf{e}_i$:
     \begin{equation}
-        \mathrm{MDC} = \frac{1}{n}\sum_{i=1}^{n} \left\lVert \mathbf{e}_i - \bar{\mathbf{e}} \right\rVert .
+        \mathrm{\acrshort{mdc}} = \frac{1}{n}\sum_{i=1}^{n} \left\lVert \mathbf{e}_i - \bar{\mathbf{e}} \right\rVert .
     \end{equation}
-    \item \textbf{Convex Hull Volume (CHV)}~\cite{ataei2025elicitron, jin2025iredev} is the volume of the smallest convex set that contains all embeddings, after a reduction to a few dimensions (for example by principal component analysis), since a convex hull in the original high-dimensional space is degenerate. A larger volume means the requirements spread over a larger region of the space.
+    \item \textbf{\gls{chv}}~\cite{ataei2025elicitron, jin2025iredev} is the volume of the smallest convex set that contains all embeddings, after a reduction to a few dimensions (for example by principal component analysis), since a convex hull in the original high-dimensional space is degenerate. A larger volume means the requirements spread over a larger region of the space.
     \item \textbf{Vendi Score}~\cite{friedman2023vendi} is the effective number of distinct requirements. With the similarity matrix $K_{ij} = \mathrm{sim}(\mathbf{e}_i, \mathbf{e}_j)$ and $\lambda_1, \dots, \lambda_n$ the eigenvalues of $K/n$,
     \begin{equation}
         \mathrm{VS} = \exp\!\left(-\sum_{i=1}^{n} \lambda_i \log \lambda_i\right),
@@ -39,9 +39,9 @@ Reference requirements are rarely complete, and a good elicitation may find vali
 \subsection{Rubric-Based Evaluation and LLM-as-a-Judge}
 \label{sec:bg-metrics-judge}
 
-Quality characteristics such as unambiguity, verifiability or the INVEST criteria cannot be computed from text statistics. They are scored on a rubric, for example on a scale from 1 to 5 for each ISO/IEC/IEEE 29148 characteristic~\cite{iso29148} of a requirement and each INVEST criterion of a user story. Human raters are the reference, but they are slow and expensive; an \emph{LLM-as-a-judge} scores the artifacts with a strong model and a detailed rubric~\cite{zheng2023judging}. G-Eval asks the judge for step-by-step evaluation steps before the score and improves agreement with humans~\cite{liu2023geval}. Known biases of LLM judges, such as a preference for longer answers and for outputs of their own model family~\cite{zheng2023judging}, require that the judge model differ from the generating models and that a sample of judgments be checked against human raters, for example by the intraclass correlation coefficient.
+Quality characteristics such as unambiguity, verifiability or the \acrshort{invest} criteria cannot be computed from text statistics. They are scored on a rubric, for example on a scale from 1 to 5 for each \gls{iso}/\gls{iec}/\gls{ieee} 29148 characteristic~\cite{iso29148} of a requirement and each \acrshort{invest} criterion of a user story. Human raters are the reference, but they are slow and expensive; an \emph{\gls{llm}-as-a-judge} scores the artifacts with a strong model and a detailed rubric~\cite{zheng2023judging}. G-Eval asks the judge for step-by-step evaluation steps before the score and improves agreement with humans~\cite{liu2023geval}. Known biases of \gls{llm} judges, such as a preference for longer answers and for outputs of their own model family~\cite{zheng2023judging}, require that the judge model differ from the generating models and that a sample of judgments be checked against human raters, for example by the intraclass correlation coefficient.
 
 \subsection{Cost and Latency}
 \label{sec:bg-metrics-cost}
 
-For an LLM-based system, the number of input, output and cached tokens, the cost in US dollars and the duration of a run are measured per run and per agent role. They show the price of the quality gained by more agents, more personas or more loops.
+For an \gls{llm}-based system, the number of input, output and cached tokens, the cost in US dollars and the duration of a run are measured per run and per agent role. They show the price of the quality gained by more agents, more personas or more loops.

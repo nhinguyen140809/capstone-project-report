@@ -12,13 +12,13 @@ The evaluation addresses RQ1 (Section~\ref{sec:research-questions}): \emph{to wh
 \begin{itemize}
     \item \textbf{EQ1 (coverage and diversity).} Do multiple persona agents expand the explored requirement space compared with eliciting from a single perspective, or with generating the requirements directly from the idea?
     \item \textbf{EQ2 (grounding).} Do personas grounded in evidence lead to more relevant and more diverse requirements than personas generated from the idea alone?
-    \item \textbf{EQ3 (quality).} Is the quality of the specification and of the backlog, with respect to ISO/IEC/IEEE 29148 and the INVEST criteria, higher than that of the baselines?
+    \item \textbf{EQ3 (quality).} Is the quality of the specification and of the backlog, with respect to \gls{iso}/\gls{iec}/\gls{ieee} 29148 and the \acrshort{invest} criteria, higher than that of the baselines?
     \item \textbf{EQ4 (cost).} What does each method cost in tokens, money and time, per run and per agent role?
 \end{itemize}
 
 \subsection{Scenarios}
 \label{sec:eval-datasets}
-The study will use product scenarios written by the authors, chosen to vary the factors expected to affect elicitation: the domain, the number of stakeholder types, the ambiguity of the idea and the risks involved, such as privacy, safety or financial integrity (Table~\ref{tab:eval-scenarios}). Each scenario is a short idea with its context, constraints and goals, so that every method receives exactly the same input. Benchmark cases of prior multi-agent frameworks, such as MARE~\cite{mare2024} and iReDev~\cite{jin2025iredev}, may be added so that the results can be related to published ones.
+The study will use product scenarios written by the authors, chosen to vary the factors expected to affect elicitation: the domain, the number of stakeholder types, the ambiguity of the idea and the risks involved, such as privacy, safety or financial integrity (Table~\ref{tab:eval-scenarios}). Each scenario is a short idea with its context, constraints and goals, so that every method receives exactly the same input. Benchmark cases of prior multi-agent frameworks, such as \gls{mare}~\cite{mare2024} and iReDev~\cite{jin2025iredev}, may be added so that the results can be related to published ones.
 
 \begin{table}[H]
     \centering
@@ -28,7 +28,7 @@ The study will use product scenarios written by the authors, chosen to vary the 
         \hline
         \textbf{Scenario} & \textbf{Domain} & \textbf{Stakeholder types} & \textbf{Ambiguity} \\
         \hline
-        Shared IT incident response hub & Information technology & 5 & Medium \\
+        Shared \acrshort{it} incident response hub & Information technology & 5 & Medium \\
         Outpatient care coordination & Healthcare & 5 & Medium \\
         Small-business bookkeeping assistant & Finance & 4 & Medium \\
         Course assignment feedback platform & Education & 4 & Low \\
@@ -44,7 +44,7 @@ The study will use product scenarios written by the authors, chosen to vary the 
 \label{sec:eval-baselines}
 Each compared method isolates one factor of the proposed framework:
 \begin{itemize}
-    \item \textbf{Direct prompting}: one LLM call writes the requirements and the backlog from the idea; it shows what elicitation adds at all.
+    \item \textbf{Direct prompting}: one \gls{llm} call writes the requirements and the backlog from the idea; it shows what elicitation adds at all.
     \item \textbf{Single agent}: one agent elicits from one generic user; it isolates the effect of multiple perspectives.
     \item \textbf{Multi-agent, ungrounded}: the full workflow with personas generated from the idea alone; it isolates the effect of grounding.
     \item \textbf{Multi-agent, grounded}: the proposed method.
@@ -53,7 +53,7 @@ Variants of the proposed method that change the number of personas or turn off t
 
 \subsection{Metrics}
 \label{sec:eval-metrics}
-The metrics of Section~\ref{sec:bg-metrics} are mapped to the questions: coverage and diversity measures, such as the number of distinct requirements, the spread of their embeddings and the stakeholder types they cover, answer EQ1 and EQ2; the quality characteristics of ISO/IEC/IEEE 29148 and the INVEST criteria, scored by an LLM judge and checked on a sample by human raters, answer EQ3; and the tokens, cost and duration recorded for every step answer EQ4.
+The metrics of Section~\ref{sec:bg-metrics} are mapped to the questions: coverage and diversity measures, such as the number of distinct requirements, the spread of their embeddings and the stakeholder types they cover, answer EQ1 and EQ2; the quality characteristics of \gls{iso}/\gls{iec}/\gls{ieee} 29148 and the \acrshort{invest} criteria, scored by an \gls{llm} judge and checked on a sample by human raters, answer EQ3; and the tokens, cost and duration recorded for every step answer EQ4.
 
 \subsection{Setup and Analysis}
 \label{sec:eval-details}
@@ -68,17 +68,17 @@ All methods will run through the same evaluation harness with the same models, s
 
 \subsection{Threats to Validity}
 \label{sec:eval-discussion}
-The plan already takes the main threats into account: an LLM judge may favor longer outputs or outputs of its own model family~\cite{zheng2023judging}, so the judge uses a different model and is checked against human raters; the models may know published scenarios, so the study relies mainly on new ones; outputs vary between runs, so runs are repeated; and the documents found by search change over time, so the corpus of every run is stored with its record.
+The plan already takes the main threats into account: an \gls{llm} judge may favor longer outputs or outputs of its own model family~\cite{zheng2023judging}, so the judge uses a different model and is checked against human raters; the models may know published scenarios, so the study relies mainly on new ones; outputs vary between runs, so runs are repeated; and the documents found by search change over time, so the corpus of every run is stored with its record.
 
 \section{Development Plan}
 \label{sec:dev-plan}
 \label{sec:conc-future}
 Besides the evaluation, the next phase will continue the system and the research in the following directions:
 \begin{itemize}
-    \item \textbf{RQ2: the value of human involvement.} Study at which stages of elicitation and refinement human involvement is most valuable, by comparing runs with different sets of review checkpoints turned on, and with scripted, LLM-simulated and real human reviewers.
+    \item \textbf{RQ2: the value of human involvement.} Study at which stages of elicitation and refinement human involvement is most valuable, by comparing runs with different sets of review checkpoints turned on, and with scripted, \gls{llm}-simulated and real human reviewers.
     \item \textbf{Evaluation harness.} Build the harness designed in Section~\ref{sec:eval-details} as a feature of the system (FR-17), with the review policies and the computation of the metrics.
     \item \textbf{Deliberation.} Strengthen the negotiation of conflicts between personas, for example with explicit debate rounds between the personas involved in a conflict.
-    \item \textbf{Product features.} Complete the requirements that are only partly met or planned (Tables~\ref{tab:sd-fr} and~\ref{tab:sd-nfr}): stored provider credentials (FR-02, NFR-05), project members (FR-03), comments and notifications (FR-14), the connection to a tracing tool (NFR-09), and the exports in PDF and DOCX formats, which the export templates declare but which are not rendered yet.
+    \item \textbf{Product features.} Complete the requirements that are only partly met or planned (Tables~\ref{tab:sd-fr} and~\ref{tab:sd-nfr}): stored provider credentials (FR-02, NFR-05), project members (FR-03), comments and notifications (FR-14), the connection to a tracing tool (NFR-09), and the exports in \gls{pdf} and DOCX formats, which the export templates declare but which are not rendered yet.
     \item \textbf{Deployment and usability.} Deploy the production layout of Section~\ref{sec:sd-deployment} with PostgreSQL, object storage and tracing, and assess the usability of the web app with users (NFR-10).
 \end{itemize}
 

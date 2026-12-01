@@ -16,13 +16,13 @@ Table~\ref{tab:impl-stack} lists the technologies used for each concern of the s
         \textbf{Concern} & \textbf{Choice} \\
         \hline
         Agent orchestration & LangGraph, LangChain Core \\
-        LLM access & LangChain chat models with provider packages (OpenAI, Anthropic, Google, Ollama); OpenAI-compatible gateways \\
+        \gls{llm} access & LangChain chat models with provider packages (OpenAI, Anthropic, Google, Ollama); OpenAI-compatible gateways \\
         Research search & Tavily web search, or a keyless chain of DuckDuckGo and Wikipedia; OpenAlex and arXiv for paper abstracts \\
         Backend & Python 3.12, FastAPI, Uvicorn, Pydantic v2, structlog \\
         Persistence & SQLAlchemy 2 and Alembic migrations on SQLite (aiosqlite). PostgreSQL with pgvector is the production target \\
-        Frontend & Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4, shadcn/ui, TanStack Query, Zustand, React Hook Form with Zod \\
-        API client & Generated from the OpenAPI schema of the backend \\
-        Quality & Ruff, mypy (strict), import-linter, pytest; ESLint, Prettier, Vitest with Testing Library and MSW, Playwright \\
+        Frontend & Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind \acrshort{css} v4, shadcn/ui, TanStack Query, Zustand, React Hook Form with Zod \\
+        \gls{api} client & Generated from the OpenAPI schema of the backend \\
+        Quality & Ruff, mypy (strict), import-linter, pytest; ESLint, Prettier, Vitest with Testing Library and \gls{msw}, Playwright \\
         Tooling & uv, pnpm, Docker Compose, GitHub Actions \\
         \hline
     \end{tabularx}
@@ -30,10 +30,10 @@ Table~\ref{tab:impl-stack} lists the technologies used for each concern of the s
 
 The main choices are motivated as follows:
 \begin{itemize}
-    \item \textbf{LangGraph} represents the workflow as an explicit state graph with conditional edges and a checkpointer (Section~\ref{sec:bg-langgraph}). The conditional edges carry the loops and the graph can be run and tested without the API; the backend saves the state after every step, so pausing, resuming and retrying from a failed step are its own code, not a service of the runtime.
+    \item \textbf{LangGraph} represents the workflow as an explicit state graph with conditional edges and a checkpointer (Section~\ref{sec:bg-langgraph}). The conditional edges carry the loops and the graph can be run and tested without the \gls{api}; the backend saves the state after every step, so pausing, resuming and retrying from a failed step are its own code, not a service of the runtime.
     \item A \textbf{modular monolith} keeps one deployable backend while enforcing module boundaries with import rules. For a team of three, it avoids the operational cost of services while keeping the agents independent of the web layer, which the evaluation harness requires.
     \item A \textbf{relational database} holds the users, runs, events, checkpoints and the trace graph in one store (Section~\ref{sec:sd-database}). SQLite keeps the development setup to one file; the models and migrations do not depend on it.
-    \item \textbf{Generated API types} make the web app and the backend agree on every request and response at compile time.
+    \item \textbf{Generated \gls{api} types} make the web app and the backend agree on every request and response at compile time.
 \end{itemize}
 
 \section{Agent Workflow Implementation}
@@ -65,12 +65,12 @@ The prompt of every agent role is a text document with a version number, kept an
 
 Agents never name a model: they ask for a model by role, and the model access module chooses the provider and the model of the role from a configuration file, the settings of the user and the settings of the run, then fixes this choice for the whole run. Each call asks the model for structured output that must conform to the output schema of the role. A usage gate around every call checks the cost limit of the run and the budget of the user before the call and records the token usage, including prompt cache reads and writes, after it. A response that cannot be parsed, for example a streamed generation that degenerates into a truncated tool call, is retried twice before the step fails.
 
-After the call, the step turns the output into items and links and saves them; the integrity checks of the domain rules reject an inconsistent output. Some nodes add checks of their own, such as the corpus builder, which rejects a document whose URL the search did not return.
+After the call, the step turns the output into items and links and saves them; the integrity checks of the domain rules reject an inconsistent output. Some nodes add checks of their own, such as the corpus builder, which rejects a document whose \gls{url} the search did not return.
 
 \section{Backend Implementation}
 \label{sec:impl-backend}
 
-The backend follows the modules of Section~\ref{sec:sd-backend-modules}. Each feature module (accounts, projects, conversations, runs, artifacts, documents, exports and the assistant) contains its API endpoints, the formats of its requests and responses, its business logic and its database tables, built with FastAPI, Pydantic and SQLAlchemy; the database schema is created by versioned migrations.
+The backend follows the modules of Section~\ref{sec:sd-backend-modules}. Each feature module (accounts, projects, conversations, runs, artifacts, documents, exports and the assistant) contains its \gls{api} endpoints, the formats of its requests and responses, its business logic and its database tables, built with FastAPI, Pydantic and SQLAlchemy; the database schema is created by versioned migrations.
 
 \paragraph{Run execution.} Posting the first message of a thread creates a run with the status \emph{queued} and returns at once. The run is then executed in the background: the backend fixes the settings of the run, gives the workflow access to the database, the document search, the project documents and the cost control, and runs the workflow from its last saved state. For every step it records which step ran, the model used, the tokens and cost, and the items produced. On startup, the backend recovers the runs left by a stopped process as described in Section~\ref{sec:sd-failures}.
 
@@ -83,12 +83,12 @@ The backend follows the modules of Section~\ref{sec:sd-backend-modules}. Each fe
 \section{Web Application}
 \label{sec:impl-frontend}
 
-The web app follows the layers of Section~\ref{sec:sd-frontend}. Its main screens are the project list, the project page with its threads and documents, and the thread page, which combines the chat, the workflow graph with the progress of the current run, the review of a pending checkpoint, and an artifact panel. The graph, its stages and the review forms are generated from the workflow definition: a checkpoint's options become buttons and its questions become form fields, with the validation rules of the definition. The artifact panel renders each artifact kind from its content schema, with editors for the items and the links. Every agent is shown with a small animated face. Its mood follows the state of the work: working while the run runs, waiting at a review, glad when the run succeeds, worried when it fails and asleep when it is cancelled, among eight moods in all. Beside the face, an \emph{act} shows what the agent is doing, such as searching, reading, interviewing or writing; the seventeen acts form a catalog, and every stage and tool of the workflow definition names the acts it performs, so that a new stage needs no change of the web app. The prompt input also accepts dictation, and answers can be read aloud. In mock mode, simulated responses replace the API inside the browser, which is used both for development and for the end-to-end tests. Screenshots of the main screens are shown in Section~\ref{sec:sd-ui}.
+The web app follows the layers of Section~\ref{sec:sd-frontend}. Its main screens are the project list, the project page with its threads and documents, and the thread page, which combines the chat, the workflow graph with the progress of the current run, the review of a pending checkpoint, and an artifact panel. The graph, its stages and the review forms are generated from the workflow definition: a checkpoint's options become buttons and its questions become form fields, with the validation rules of the definition. The artifact panel renders each artifact kind from its content schema, with editors for the items and the links. Every agent is shown with a small animated face. Its mood follows the state of the work: working while the run runs, waiting at a review, glad when the run succeeds, worried when it fails and asleep when it is cancelled, among eight moods in all. Beside the face, an \emph{act} shows what the agent is doing, such as searching, reading, interviewing or writing; the seventeen acts form a catalog, and every stage and tool of the workflow definition names the acts it performs, so that a new stage needs no change of the web app. The prompt input also accepts dictation, and answers can be read aloud. In mock mode, simulated responses replace the \gls{api} inside the browser, which is used both for development and for the end-to-end tests. Screenshots of the main screens are shown in Section~\ref{sec:sd-ui}.
 
 \section{Testing and Continuous Integration}
 \label{sec:impl-testing}
 
-\paragraph{Backend.} The backend has 759 automated tests, of which 10 are currently skipped; all the others pass. They cover the domain rules without a database; the consistency of the workflow description, the item formats and the prompts; the workflow itself, run with simulated language models; the document search; the automatic decisions; and the API end to end, including authentication, editing, exports, the event stream with review requests, and the execution of runs. Static checks verify code style and types, and enforce the allowed dependencies between the modules.
+\paragraph{Backend.} The backend has 759 automated tests, of which 10 are currently skipped; all the others pass. They cover the domain rules without a database; the consistency of the workflow description, the item formats and the prompts; the workflow itself, run with simulated language models; the document search; the automatic decisions; and the \gls{api} end to end, including authentication, editing, exports, the event stream with review requests, and the execution of runs. Static checks verify code style and types, and enforce the allowed dependencies between the modules.
 
 \paragraph{Frontend.} The web app has 615 files of unit and component tests, and 22 suites of end-to-end tests that drive the application in a browser. On every change, the continuous integration of the web app checks types and code style, runs the unit tests and reports their coverage, builds the application and runs the end-to-end tests; a second job captures screenshots of the screens.
 
@@ -97,13 +97,13 @@ The continuous integration of the backend runs on every change as well: it check
 \section{Deployment}
 \label{sec:impl-deployment}
 
-For development, the API and the web app run in containers that reload when their source changes, with the database stored in a single file. Secrets, such as the keys of the model providers, are supplied by the operator and are never stored with the source. The models available to the agents are listed in a configuration that can point to the public providers or to a compatible gateway, and a script creates a demo user with sample projects. The production layout of Section~\ref{sec:sd-deployment} is the target of the next phase.
+For development, the \gls{api} and the web app run in containers that reload when their source changes, with the database stored in a single file. Secrets, such as the keys of the model providers, are supplied by the operator and are never stored with the source. The models available to the agents are listed in a configuration that can point to the public providers or to a compatible gateway, and a script creates a demo user with sample projects. The production layout of Section~\ref{sec:sd-deployment} is the target of the next phase.
 
 \section{Prototype Demonstration}
 \label{sec:impl-demo}
 \label{sec:eval-case-study}
 
-To check that the prototype works end to end outside the tests, the system was run once through its API, with real LLM calls and real search, on the idea ``\textit{Build a platform that helps university students find career mentors}''. The project was created with Vietnamese as output language, and the members uploaded one short document of notes collected at a university. The run took about 33 minutes and went from the idea to the interviews. It shows that the first half of the workflow, from planning to persona-based interviews, runs on real models and real documents and keeps its evidence chain; it is a demonstration of the prototype, not a measurement of the quality of the requirements, which the evaluation planned in Chapter~\ref{chap:next-phase} addresses. The paragraphs below give an overview of what each step produced.
+To check that the prototype works end to end outside the tests, the system was run once through its \gls{api}, with real \gls{llm} calls and real search, on the idea ``\textit{Build a platform that helps university students find career mentors}''. The project was created with Vietnamese as output language, and the members uploaded one short document of notes collected at a university. The run took about 33 minutes and went from the idea to the interviews. It shows that the first half of the workflow, from planning to persona-based interviews, runs on real models and real documents and keeps its evidence chain; it is a demonstration of the prototype, not a measurement of the quality of the requirements, which the evaluation planned in Chapter~\ref{chap:next-phase} addresses. The paragraphs below give an overview of what each step produced.
 
 \paragraph{Plan.} The planner listed six stakeholder types: students seeking career guidance, potential mentors, career services staff, university administrators, platform administrators, and employers and industry partners. Its topics include the current channels students use and their frustrations, the outcomes expected from mentoring, matching criteria, interaction formats, and credential verification.
 
@@ -125,7 +125,7 @@ The three personas carry different, partly conflicting priorities: the student w
 
 \paragraph{Interview.} The interviews produced 22 messages. The first question to Linh asked what she did after two internship rejections, whom she turned to, and how long she waited for a useful answer. In her answer, the persona described turning first to her class group chat, where replies came quickly but were ``mostly sympathy'', and later explained that a mentor profile is only credible to her when it shows a specific title and company: ``If it just says `Marketing professional, 8 years experience' with no company --- skip.'' The plan had a topic on profile content and credential verification; the persona turned it into a concrete criterion of credibility, which the uploaded notes did not contain.
 
-\paragraph{Checks of the evidence chain.} On the data of this run, every observation quote was found word for word in its source document (8 of 8), every observation named an existing source (8 of 8), every web source had a real URL (3 of 3), every evidence quote of a persona matched its observation exactly (6 of 6), and every persona used one of the stakeholder types of the plan (3 of 3).
+\paragraph{Checks of the evidence chain.} On the data of this run, every observation quote was found word for word in its source document (8 of 8), every observation named an existing source (8 of 8), every web source had a real \gls{url} (3 of 3), every evidence quote of a persona matched its observation exactly (6 of 6), and every persona used one of the stakeholder types of the plan (3 of 3).
 
 \paragraph{Overview of the output.} Table~\ref{tab:impl-demo-output} summarizes the artifacts of the run. Overall, the prototype turned a one-sentence idea into a plan, a small grounded corpus, three distinct personas with traceable evidence and a first round of interviews, without manual intervention apart from the answers at the checkpoints. The output was coherent with the idea, the personas brought partly conflicting priorities into the interviews, and every link of the evidence chain could be checked. The run also showed the cost of the approach: it took about half an hour for the first half of the workflow, which confirms that cost and latency must be measured in the planned evaluation.
 
@@ -142,7 +142,7 @@ The three personas carry different, partly conflicting priorities: the student w
         Stakeholder observations & Eight observations, each with a verbatim quote from its document \\
         Personas & Three personas (a student, an alumnus mentor and an industry partner), each grounded in two observations \\
         Interview transcripts & Twenty-two messages \\
-        Evidence checks & All checks passed: quotes (8 of 8), sources (8 of 8), URLs (3 of 3), persona evidence (6 of 6), stakeholder types (3 of 3) \\
+        Evidence checks & All checks passed: quotes (8 of 8), sources (8 of 8), \glspl{url} (3 of 3), persona evidence (6 of 6), stakeholder types (3 of 3) \\
         \hline
     \end{tabularx}
 \end{table}
