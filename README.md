@@ -37,7 +37,9 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 │   │   └── ...
 │   ├── 2-theoretical-background/
 │   └── ...
-├── backmatter/appendix.tex
+├── backmatter/
+│   ├── appendix.tex          # mở môi trường appendices và \input từng appendix
+│   └── project-management.tex
 ├── figures/                  # hình minh họa, chia folder theo chapter; file source nằm trong folder src/ của từng chapter
 ├── scripts/                  # build, cài công cụ, render diagram, format và check report
 ├── .latexmkrc                # cấu hình build dùng chung cho local, VS Code và CI

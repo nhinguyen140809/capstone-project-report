@@ -40,7 +40,7 @@ Scope dùng tên chapter (bỏ phần số thứ tự trong tên folder) hoặc 
 |---|---|
 | `introduction`, `theoretical-background`, `related-work`, ... | Chapter tương ứng trong `chapters/<order>-<name>/` và folder `figures/<name>/` |
 | `frontmatter` | Trang bìa, lời cam đoan, lời cảm ơn, abstract, file đính kèm |
-| `appendix` | `backmatter/appendix.tex` |
+| `appendix` | Các file trong `backmatter/` |
 | `metadata` | `metadata.tex` |
 
 Scope có thể bỏ qua khi thay đổi không gắn với một phần cụ thể, ví dụ `ref`, `build`, `ci`, hoặc khi thay đổi trải trên nhiều chapter.
