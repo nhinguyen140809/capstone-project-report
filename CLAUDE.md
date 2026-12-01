@@ -195,6 +195,9 @@ Keep both even though general writing advice treats them as repetition.
   as `\gls{key}` or `\glspl{key}`: the first use prints the long form, and the glossary lists
   the entries the text uses, in alphabetical order, marked "(continued)" on further pages.
   Mark the sentence that defines a glossary term with `\term{\gls{key}}`.
+  `python3 scripts/check.py undeclared` lists the abbreviations that have no entry. A word it
+  reports that needs none, such as a product name in capitals, goes into
+  `undeclared_abbreviations` in `scripts/tools.json`.
 - Keep capitalization consistent across headings, captions, tables and diagrams.
 
 ## Diagrams
@@ -255,9 +258,9 @@ finding is wrong, never just to make a check pass, and tell the user.
 1. Read the neighboring sections: terms are defined before use and named consistently.
 2. Run `python3 scripts/build.py`; it renders changed PlantUML and DBML diagrams and fails on
    unresolved references and citations and on duplicate labels.
-3. Run `python3 scripts/check.py`; it checks terms, identifiers, requirement wording,
-   references, notes about missing content, diagrams and their wording, printed text size and
-   spelling. Fix what the change caused and report
+3. Run `python3 scripts/check.py`; it checks terms, identifiers, abbreviations, requirement
+   wording, references, notes about missing content, diagrams and their wording, printed text
+   size and spelling. Fix what the change caused and report
    what was there before.
 4. Format the `.tex` and `.bib` files you changed:
    `python3 scripts/format_latex.py <files>`. It puts each sentence on its own line.
