@@ -19,10 +19,11 @@ diagram. Load every skill that matches before starting such work.
 2. This file. Most of its rules come from the supervisor's feedback.
 3. README.md and CONTRIBUTING.md.
 
-Reports of earlier semesters may be present as untracked PDF files. Use them only to judge
-structure, level of detail and presentation habits. Where they differ from this file, this
-file wins: some of their diagrams are unreadable. Never copy their text or figures, and never
-commit them or the meeting notes.
+Two folders that git ignores may hold local reading material: `references/` the reports of
+earlier semesters, and `papers/` the papers of the literature review with its workbook. Use
+the reports only to judge structure, level of detail and presentation habits. Where they
+differ from this file, this file wins: some of their diagrams are unreadable. Never copy
+their text or figures, and never commit the contents of either folder or the meeting notes.
 
 ## Reader
 
@@ -198,6 +199,18 @@ Keep both even though general writing advice treats them as repetition.
   `python3 scripts/check.py undeclared` lists the abbreviations that have no entry. A word it
   reports that needs none, such as a product name in capitals, goes into
   `undeclared_abbreviations` in `scripts/tools.json`.
+- `\gls` is the default. `\acrshort{key}` prints only the short form and does not count as the
+  first use, so a later `\gls` still prints the long form. Use it only where that long form
+  would be lost or in the way:
+  - the first use falls in a `tabularx` table, which loses the long form;
+  - a table header cell;
+  - the long form already stands right beside it;
+  - a formula, or a part of a longer name.
+- `\acrfull{key}` writes the long form again, for example in the first chapter when the
+  abstract has used it. Headings and captions take the plain word without a command, because
+  they also appear in the contents and the lists. An entry that is only a name
+  (`\newglossaryentry`) is always written with `\gls`. The plural commands are `\glspl`,
+  `\acrshortpl` and `\acrfullpl`.
 - Keep capitalization consistent across headings, captions, tables and diagrams.
 
 ## Diagrams
