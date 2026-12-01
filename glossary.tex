@@ -9,6 +9,74 @@
 \newacronym[description={a model trained on large amounts of text that reads and writes
 natural language}]{llm}{LLM}{Large Language Model}
 
+\newacronym[description={the volume of the smallest convex set that contains a set of points, used to measure how widely requirements spread}]{chv}{CHV}{Convex Hull Volume}
+\newacronym[description={a prompting method in which a model writes its reasoning steps before its answer}]{cot}{CoT}{Chain-of-Thought}
+\newacronym[description={the average distance of requirements to their center, used to measure how diverse they are}]{mdc}{MDC}{Mean Distance to Centroid}
+\newacronym[description={a statement of what the system must do}]{fr}{FR}{Functional Requirement}
+\newacronym[description={a statement of how well the system must work, such as its speed or security}]{nfr}{NFR}{Non-Functional Requirement}
+\newacronym[description={a method that gives a model documents retrieved from an external source}]{rag}{RAG}{Retrieval-Augmented Generation}
+\newacronym[description={the set of activities that find, analyze, write down and check what a system must do}]{re}{RE}{Requirements Engineering}
+\newacronym[description={the official statement of what the developers should implement}]{srs}{SRS}{Software Requirements Specification}
+\newacronym[description={a machine-based system that produces outputs such as predictions, recommendations or decisions for a given set of objectives}]{ai}{AI}{Artificial Intelligence}
+\newacronym[description={a cash machine of a bank}]{atm}{ATM}{Automated Teller Machine}
+\newacronym[description={a graph of directed links without cycles}]{dag}{DAG}{Directed Acyclic Graph}
+\newacronym[description={the law of the European Union on the protection of personal data}]{gdpr}{GDPR}{General Data Protection Regulation}
+
+% Names of models, metrics, tools and organizations
+\newglossaryentry{bert}{name={BERT}, description={Bidirectional Encoder Representations from Transformers, a language model that reads text in both directions}}
+\newglossaryentry{bleu}{name={BLEU}, description={Bilingual Evaluation Understudy, a metric that compares a generated text with reference texts by shared word sequences}}
+\newglossaryentry{gpt}{name={GPT}, description={Generative Pre-trained Transformer, a family of large language models of OpenAI}}
+\newglossaryentry{fifa}{name={FIFA}, description={F\'ed\'eration Internationale de Football Association, the world governing body of association football}}
+\newglossaryentry{wepgcomp}{name={WEPGCOMP}, description={An academic event management system for the research presentations of doctoral students, one of two systems in a study of requirements generation}}
+\newglossaryentry{gruen}{name={GRUEN}, description={A metric of the grammaticality, non-redundancy, focus, structure and coherence of a generated text that needs no reference text}}
+\newglossaryentry{iec}{name={IEC}, description={International Electrotechnical Commission, which publishes international standards}}
+\newglossaryentry{ieee}{name={IEEE}, description={Institute of Electrical and Electronics Engineers, a professional association that publishes standards and research}}
+\newglossaryentry{iso}{name={ISO}, description={International Organization for Standardization, which publishes international standards}}
+\newglossaryentry{kaos}{name={KAOS}, description={Knowledge Acquisition in Automated Specification, a method that models requirements as goals}}
+\newglossaryentry{llama}{name={LLaMA}, description={Large Language Model Meta AI, a family of large language models of Meta}}
+\newglossaryentry{llmrei}{name={LLMREI}, description={A chatbot built on a large language model that conducts requirements elicitation interviews}}
+\newglossaryentry{majeval}{name={MAJ-EVAL}, description={Multi-Agent-as-Judge evaluation, a framework in which several agents with different perspectives judge an output}}
+\newglossaryentry{mare}{name={MARE}, description={Multi-Agents Collaboration Framework for Requirements Engineering, in which several agents carry out requirements engineering}}
+\newglossaryentry{meteor}{name={METEOR}, description={Metric for Evaluation of Translation with Explicit ORdering, a metric that compares a generated text with a reference text}}
+\newglossaryentry{promise}{name={PROMISE}, description={A public repository of software engineering data sets, one of which holds labeled requirements}}
+\newglossaryentry{quare}{name={QUARE}, description={Quality-Aware Requirements Analysis through Multi-Agent Dialectical Negotiation, a framework in which agents negotiate conflicts between quality requirements}}
+\newglossaryentry{rope}{name={ROPE}, description={Requirement-Oriented Prompt Engineering, an approach that trains people to write prompts as clear and complete requirements}}
+\newglossaryentry{rouge}{name={ROUGE}, description={Recall-Oriented Understudy for Gisting Evaluation, a metric that measures how much of a reference text a generated text covers}}
+\newglossaryentry{xtrareg}{name={XTRAREG}, description={LLM-assisted Extraction of Regulatory Requirements, an approach that extracts regulatory requirements with a large language model and documents retrieved from legal sources}}
+
+% Measures and evaluation terms
+\newglossaryentry{chamfer}{name={Chamfer distance}, description={a measure that compares two sets of points by the distances from each point of one set to the nearest point of the other}}
+\newglossaryentry{f1}{name={F1}, description={a score that combines precision and recall into one value and is high only when both are high}}
+\newglossaryentry{finetuning}{name={fine-tuning}, description={further training of a model on examples of a particular task}}
+\newglossaryentry{llmjudge}{name={LLM judge}, description={a large language model that is asked to rate the output of another model}}
+\newglossaryentry{precision}{name={precision}, description={the number of correct items that a method produces divided by the number of items it produces, judged against a reference of right answers; if a model lists 10 requirements and 8 are correct, precision is 80\%}}
+\newglossaryentry{recall}{name={recall}, description={the number of right answers that a method finds divided by the number of right answers in the reference; if the reference holds 16 requirements and the model finds 8 of them, recall is 50\%}}
+\newglossaryentry{silhouette}{name={silhouette score}, description={a measure of how well groups of items are separated, from the distance of each item to its own group and to the nearest other group}}
+\newglossaryentry{t-test}{name={t-test}, description={a statistical test, which in its two-sample form checks whether two groups have the same average}}
+\newglossaryentry{wasserstein}{name={Wasserstein distance}, description={the least total cost of moving the mass of one distribution of values onto another}}
+
+% Terms of the field and of this project
+\newglossaryentry{agent}{name={agent}, description={a program in which a large language model plays one role and acts on the messages and documents it receives}}
+\newglossaryentry{artifact}{name={artifact}, description={a document or diagram that is produced during requirements engineering, such as a requirements specification}}
+\newglossaryentry{backlog}{name={backlog}, description={the ordered list of the features and tasks still to be done on a product}}
+\newglossaryentry{elicitation}{name={requirements elicitation}, description={the activity in which engineers work with stakeholders to find out what they need}}
+\newglossaryentry{fewshot}{name={few-shot}, description={a way of prompting that gives a model a task together with a few examples}}
+\newglossaryentry{groundedpersona}{name={grounded persona}, description={a persona based on statements found in documents about the domain and linked to the quoted passages that support it}}
+\newglossaryentry{hitl}{name={human-in-the-loop}, description={a design in which people give input or review results at chosen points of an automated run}}
+\newglossaryentry{latentneed}{name={latent need}, description={a need that users have not put into words and others do not expect, although it strongly affects how attractive a product is to them}}
+\newglossaryentry{leasttomost}{name={least-to-most}, description={a way of prompting in which a model solves easier subproblems before harder ones}}
+\newglossaryentry{maframework}{name={multi-agent framework}, description={a framework that divides a task among several agents}}
+\newglossaryentry{persona}{name={persona}, description={a fictional character that represents a group of stakeholders, usually of the target users of a product}}
+\newglossaryentry{personaagent}{name={persona agent}, description={an agent that plays one persona}}
+\newglossaryentry{personaprompting}{name={persona prompting}, description={a way of prompting that tells a model which role to take}}
+\newglossaryentry{prompt}{name={prompt}, description={the text that tells a model what to do}}
+\newglossaryentry{specification}{name={specification}, description={the activity of writing requirements down in a standard form, and the document that results}}
+
+ewglossaryentry{stakeholder}{name={stakeholder}, description={a person or group that a system affects and that therefore has a legitimate interest in it}}
+\newglossaryentry{validation}{name={validation}, description={the activity of checking that requirements define the system that the customer really wants}}
+\newglossaryentry{verification}{name={verification}, description={the activity of checking the quality of drafted requirements and diagrams}}
+\newglossaryentry{zeroshot}{name={zero-shot}, description={a way of prompting that gives a model a task without any example}}
+
 \newacronym{cse}{CSE}{Faculty of Computer Science and Engineering}
 \newacronym{hcmut}{HCMUT}{Ho Chi Minh City University of Technology}
 \newacronym{vnuhcm}{VNU-HCM}{Vietnam National University Ho Chi Minh City}

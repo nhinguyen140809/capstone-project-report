@@ -1,0 +1,21 @@
+\subsection{Multi-Agent Collaboration and Coordination}
+\label{sec:rw-coordination}
+
+When several \glspl{agent} work on one problem, a framework has to decide how their results are combined.
+On the mentor platform, for example, one \gls{agent} may propose that students can message any mentor, while another proposes a limit that protects the time of the mentors.
+The reviewed studies use shared \glspl{artifact}, separate judgments that are combined at the end, or discussion between the \glspl{agent}.
+
+With shared \glspl{artifact}, an \gls{agent} builds on what others have written.
+In \gls{mare}, the \glspl{agent} exchange intermediate results through the shared workspace, and when \gls{verification} finds a problem, earlier \glspl{agent} can revise their output, which starts the later steps again~\cite{mare2024}.
+In iReDev, the \glspl{artifact} are kept in a shared pool that uses Git, a tool that records every version of a file~\cite{jin2026iredev}.
+A change of an \gls{artifact} starts the \glspl{agent} that depend on it, so no \gls{agent} calls another directly~\cite{jin2026iredev}.
+
+% Hidden until the note vibeintent-reference is answered (see rw-llm-re.tex).
+% VibeIntent also coordinates specialized agents through structured intermediate artifacts. Visionary, Agenda, Interviewer, EndUser, Distiller, Sprint Manager, and Analyst agents progressively transform an initial project idea into Agile-ready requirements. In particular, the Distiller extracts requirements from different perspectives, consolidates related items, and adjudicates conflicts before the resulting requirements are transformed into backlog items~\cite{vibeintent2026}.
+
+Social Agents keeps its \glspl{personaagent} apart to preserve independent views, and a moderator combines their judgments~\cite{bhattacharyya2026socialagents}.
+
+Two frameworks let \glspl{agent} discuss.
+In \gls{majeval}, each \gls{personaagent} first evaluates on its own, the \glspl{agent} of one \gls{stakeholder} group then debate under a moderator, and a last \gls{agent} combines the comments and scores of all groups~\cite{chen2026majeval}.
+In \gls{quare}, each \gls{agent} writes requirements for one quality aspect, requirements that overlap or conflict are identified, and the \glspl{agent} resolve the conflicts through several rounds of proposals, criticism and synthesis~\cite{cheng2026quare}.
+These \glspl{agent} stand for aspects of software quality, whereas those of \gls{majeval} stand for groups of people.
