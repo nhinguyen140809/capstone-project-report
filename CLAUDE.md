@@ -199,6 +199,18 @@ Keep both even though general writing advice treats them as repetition.
   `python3 scripts/check.py undeclared` lists the abbreviations that have no entry. A word it
   reports that needs none, such as a product name in capitals, goes into
   `undeclared_abbreviations` in `scripts/tools.json`.
+- `\gls` is the default. `\acrshort{key}` prints only the short form and does not count as the
+  first use, so a later `\gls` still prints the long form. Use it only where that long form
+  would be lost or in the way:
+  - the first use falls in a `tabularx` table, which loses the long form;
+  - a table header cell;
+  - the long form already stands right beside it;
+  - a formula, or a part of a longer name.
+- `\acrfull{key}` writes the long form again, for example in the first chapter when the
+  abstract has used it. Headings and captions take the plain word without a command, because
+  they also appear in the contents and the lists. An entry that is only a name
+  (`\newglossaryentry`) is always written with `\gls`. The plural commands are `\glspl`,
+  `\acrshortpl` and `\acrfullpl`.
 - Keep capitalization consistent across headings, captions, tables and diagrams.
 
 ## Diagrams
