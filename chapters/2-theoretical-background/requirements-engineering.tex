@@ -4,12 +4,12 @@
 \subsection{Requirements and Their Types}
 \label{sec:bg-requirement-types}
 
-A \emph{requirement} is a description of a service that a system should provide or of a constraint on its operation~\cite{sommerville2015software}. Requirements are written at different levels of detail. \emph{User requirements} are statements in natural language, often with diagrams, of what the system is expected to provide to its users and of the constraints under which it must operate. \emph{System requirements} are more detailed descriptions of the functions, services and operational constraints of the system, precise enough to serve as a contract between the client and the developers.
+A \emph{requirement} states a service that a system has to provide or a limit that applies to it. It can be anything from a short, abstract statement to a detailed specification, so two levels of detail are distinguished~\cite[p.~102]{sommerville2016software}. \emph{User requirements} are written for customers: in everyday language, supported by diagrams, they say which services the system offers and within which limits it works. \emph{System requirements} set out these functions, services and limits in detail. Because they fix what has to be built, a contract between the client and the developers can include them.
 
 Requirements are further classified by what they describe:
 \begin{itemize}
-    \item \textbf{\glspl{fr}} state the services the system should provide, how it should react to particular inputs and how it should behave in particular situations, for example ``The system shall release a booking when the student has not checked in within the grace period''.
-    \item \textbf{\glspl{nfr}} state constraints on the services or on the system as a whole, such as performance, security, usability, reliability, maintainability, compatibility or portability. A non-functional requirement is only useful when it is \emph{measurable}, that is, when it carries a fit criterion that a test can check.
+    \item \textbf{\glspl{fr}} describe what the system does, such as which service it offers and how it responds to a given input or situation~\cite[p.~105]{sommerville2016software}, for example ``The system shall release a booking when the student has not checked in within the grace period''.
+    \item \textbf{\glspl{nfr}} limit the services of the system, the system as a whole or the way it is developed~\cite[p.~105]{sommerville2016software}. They concern qualities such as performance, security, usability, reliability, maintainability, compatibility or portability. A non-functional requirement can be tested when it is \emph{measurable}, that is, when it carries a fit criterion that a test can check.
     \item \textbf{Constraints} are limits imposed on the solution from outside, such as a mandated technology, a regulation or an existing system that must remain in use~\cite{iso29148}.
 \end{itemize}
 
@@ -18,33 +18,45 @@ The proposed workflow uses exactly these three types for the requirements of its
 \subsection{The Requirements Engineering Process}
 \label{sec:bg-re-process}
 
-Requirements engineering is the process of discovering, analyzing, documenting and checking the requirements of a system~\cite{sommerville2015software, pohl2010requirements}. It comprises four core activities:
+Requirements engineering establishes the requirements that a system has to meet and maintains them~\cite{iso29148}. It comprises four activities~\cite[pp.~111, 134]{sommerville2016software}:
 \begin{enumerate}
-    \item \textbf{Elicitation and analysis}: discovering requirements by interacting with stakeholders, then classifying and organizing them, prioritizing them, and negotiating the conflicts between them.
-    \item \textbf{Specification}: writing the requirements down in a standard form, as a requirements document or a backlog.
-    \item \textbf{Validation}: checking that the requirements define the system the customer really wants, and that they are consistent, complete, realistic and verifiable.
+    \item \textbf{Elicitation and analysis}: finding out the requirements together with the stakeholders, then sorting and ranking them and settling the conflicts between them.
+    \item \textbf{Specification}: writing the requirements down in an agreed format, as a requirements document or a backlog.
+    \item \textbf{Validation}: checking whether the requirements match what the customer needs. Typical checks ask whether they are valid, consistent, complete, realistic and verifiable~\cite[p.~129]{sommerville2016software}.
     \item \textbf{Management}: keeping track of requirements as they change during development.
 \end{enumerate}
 
-In practice these activities are not performed once in sequence. Sommerville describes the process as a spiral in which each round of elicitation, specification and validation deepens the understanding of the system, and in which the problems found by validation send the process back to elicitation or analysis~\cite{sommerville2015software}. This iterative view is the basis of the non-linear workflow proposed in Chapter~\ref{chap:proposed-approach}, whose loops return from analysis to elicitation and from validation to specification.
+In practice these activities are interleaved and repeated. Sommerville pictures the process as a spiral, in which the requirements documented in one round are the input to the next~\cite[pp.~111--114]{sommerville2016software}. The non-linear workflow proposed in Chapter~\ref{chap:proposed-approach} follows this iterative view with loops that return from analysis to elicitation and from validation to specification.
 
 \subsection{Requirements Elicitation Techniques}
 \label{sec:bg-elicitation}
 
-The most widely used elicitation technique is the \emph{interview}. In a \emph{closed} interview the stakeholder answers a predefined set of questions; in an \emph{open} interview the engineer explores a range of issues with the stakeholder without a fixed agenda. Most interviews mix both: they follow a plan of topics but adapt the next question to the previous answer. Other techniques include scenarios and use cases, observation of the work (ethnography), workshops, questionnaires and prototyping~\cite{pohl2010requirements}.
+The \emph{interview} is one of the most common elicitation techniques~\cite{zowghi2005elicitation}. A \emph{closed} interview works through questions that were fixed in advance. An \emph{open} interview has no fixed agenda, so the engineer follows the issues that come up with the stakeholder. Real interviews usually combine the two~\cite[p.~115]{sommerville2016software}. Other techniques include scenarios and use cases, observation of the work (ethnography), workshops, questionnaires and prototyping~\cite{zowghi2005elicitation}.
 
-Elicitation is difficult for well-known reasons~\cite{sommerville2015software}:
+Elicitation is difficult~\cite[pp.~112--116]{sommerville2016software}~\cite{zowghi2005elicitation}:
 \begin{itemize}
-    \item stakeholders often do not know what they want from a system, or find it hard to articulate;
-    \item they express requirements in their own terms and with implicit knowledge of their work (\emph{tacit knowledge});
-    \item different stakeholders have different, sometimes conflicting requirements.
+    \item stakeholders are not always sure what they want or need;
+    \item they may leave out what is obvious to them, or struggle to explain it;
+    \item they describe requirements in the terms of their own work and assume knowledge of it;
+    \item the requirements of different stakeholders may conflict.
 \end{itemize}
-In addition, some needs are never stated at all, because stakeholders take them for granted or are not aware of them. Such \emph{latent needs} must be inferred from what stakeholders do say or do; uncovering them is a main goal of \gls{llm}-simulated user interviews such as Elicitron~\cite{ataei2025elicitron}.
+Some needs also stay unstated. Ataei et al.\ call a need latent when users have not put it into words and others do not expect it, although it strongly affects how attractive a product is to them; interviews and observation may miss such needs~\cite{ataei2025elicitron}. Their framework Elicitron lets \gls{llm} agents act as users and interviews these agents to bring latent needs to light~\cite{ataei2025elicitron}. In this project, a \emph{latent need} is a need that no persona has stated but that the words of a persona imply.
 The quality of elicitation therefore depends on reaching a diverse set of stakeholders and on asking follow-up questions that expose implicit expectations, which is what the persona-based interviews of the proposed framework aim at.
 
 \subsection{Requirements Specification and Quality}
 \label{sec:bg-specification}
 
+% @need iso29148-characteristics
+% kind: source
+% priority: medium
+% need: the text of clauses 5.2.5 and 5.2.6 of ISO/IEC/IEEE 29148:2018
+% why: the two lists below and their descriptions have not been compared with the standard
+% ask: Can the team get pages 12 and 13 of the standard, for example through the library?
+% cover: the names and meanings of the characteristics of a requirement and of a set
+% checked: the public preview ends in the definitions and only names both clauses in its
+%   contents list; the textbook of Sommerville does not mention the standard
+% owner: team
+% @end
 A \emph{\gls{srs}} is the official statement of what the developers should implement. \gls{iso}/\gls{iec}/\gls{ieee} 29148~\cite{iso29148} defines the characteristics that each individual requirement should have:
 \begin{itemize}
     \item \textbf{Necessary}: it expresses a capability or a constraint that is really needed.
@@ -58,22 +70,22 @@ A \emph{\gls{srs}} is the official statement of what the developers should imple
 \end{itemize}
 The standard also defines characteristics of the \emph{set} of requirements: complete, consistent, feasible, comprehensible and able to be validated. These characteristics are used both by the validator agent of the proposed workflow and as a rubric in the evaluation.
 
-Ambiguity is a frequent defect of natural-language requirements. Berry et al.\ distinguish \emph{lexical} ambiguity (a word with several meanings), \emph{syntactic} ambiguity (a sentence with several parses), \emph{semantic} ambiguity (several interpretations in context) and \emph{vagueness} (a term without a precise boundary, such as ``fast'')~\cite{berry2003ambiguity}. The analyst agent of the proposed workflow uses these four types and adds a fifth, \emph{incomplete}, for a statement that lacks a needed detail.
+Ambiguity is a frequent defect of natural-language requirements. Berry et al.\ distinguish four classes of linguistic ambiguity: \emph{lexical} (a word with several meanings), \emph{syntactic} (a sentence with several grammatical structures), \emph{semantic} (several readings in context although no word or structure is ambiguous) and \emph{pragmatic} (several meanings in the context in which the sentence is used). They discuss \emph{vagueness} as a related phenomenon: a requirement is vague when it is not clear how to measure whether it is met, as with a ``fast'' response time~\cite{berry2003ambiguity}. The analyst agent of the proposed workflow labels an ambiguity as lexical, syntactic, semantic, vagueness or \emph{incomplete}, the last for a statement that lacks a needed detail.
 
 \subsection{User Stories and the Product Backlog}
 \label{sec:bg-user-stories}
 
-In Agile development, requirements are commonly expressed as \emph{user stories}, short descriptions of a feature from the point of view of the person who wants it~\cite{cohn2004userstories}:
+\emph{User stories} are a widely used way to write requirements in Agile development. A user story contains a short text that names who needs something, what they expect from the system and, optionally, why~\cite[p.~383]{lucassen2016userstories}. The most common form of this text, which Cohn made popular, is~\cite[p.~383]{lucassen2016userstories}:
 \begin{center}
     \textit{As a} $\langle$role$\rangle$, \textit{I want} $\langle$goal$\rangle$, \textit{so that} $\langle$benefit$\rangle$.
 \end{center}
-Each story carries \emph{acceptance criteria}, which define when the story is done and are often written in the Given/When/Then form of behaviour-driven development~\cite{north2006bdd}. Large stories that serve one goal are grouped under an \emph{epic}. A good story satisfies the \acrshort{invest} criteria, proposed by Wake~\cite{wake2003invest} and popularized by Cohn~\cite{cohn2004userstories}: Independent, Negotiable, Valuable, Estimable, Small and Testable.
+Besides the text, a story includes the conversations of the stakeholders about it and its \emph{acceptance criteria}~\cite[p.~383]{lucassen2016userstories}. The criteria are often written in the Given/When/Then form of behavior-driven development~\cite{north2006bdd}. An \emph{epic} is a story too large to implement as it is, so it is divided into smaller ones~\cite[p.~384]{lucassen2016userstories}. The proposed workflow groups stories that serve one goal under an epic. A good story satisfies the \acrshort{invest} criteria, proposed by Wake~\cite{wake2003invest} and also used by Cohn~\cite{cohn2004userstories}: Independent, Negotiable, Valuable, Estimable, Small and Testable.
 
-The \emph{product backlog} of Scrum is the ordered list of all the work needed for the product. Its items are ordered by priority, commonly with the \acrshort{moscow} scheme (Must have, Should have, Could have, Won't have this time) that originates in the Dynamic Systems Development Method~\cite{clegg1994moscow}, and estimated in story points. The backlog manager agent of the proposed workflow writes such a backlog from the specification, and uses \acrshort{moscow} for the priorities of both the requirements and the stories.
+The \emph{product backlog} of Scrum is the list of the work that the team has to do on the product~\cite[pp.~85--86]{sommerville2016software}. Its items are ordered by priority, for example with the \acrshort{moscow} scheme (Must have, Should have, Could have, Won't have), and estimated in story points. Miranda traces the scheme to Clegg and Barker, who proposed these four classes in 1994, and finds its current rules in the framework of the Dynamic Systems Development Method~\cite{miranda2022moscow}. The backlog manager agent of the proposed workflow writes such a backlog from the specification, and uses \acrshort{moscow} for the priorities of both the requirements and the stories.
 
 \subsection{Requirements Traceability}
 \label{sec:bg-traceability}
 
-\emph{Traceability} is the ability to follow the life of a requirement in both directions~\cite{pohl2010requirements}. \emph{Backward} traceability links a requirement to its origin: the stakeholder who stated it and the statement or document it comes from. \emph{Forward} traceability links it to the artifacts that realize it: design elements, backlog items, code and tests. Traceability supports impact analysis when a requirement changes, justifies every requirement by a source, and reveals requirements without a source or without an implementation. A \emph{traceability matrix} presents these links as a table.
+\emph{Traceability} means that a requirement can be followed from where it comes from, through its specification and development, to its use, and back again~\cite{gotel1994traceability}. \emph{Backward} traceability links a requirement to its origin: the stakeholder who stated it and the statement or document it comes from. \emph{Forward} traceability links it to the artifacts that realize it: design elements, backlog items, code and tests. Traceability helps to analyze the impact of a changed requirement~\cite{gotel1994traceability}~\cite[p.~134]{sommerville2016software}. The links also show where each requirement comes from, and which requirements lack a source or an implementation. A \emph{traceability matrix} records the links between requirements, the needs or higher-level requirements behind them and their implementation~\cite{iso29148}.
 
 In the proposed framework, traceability is not documented after the fact but produced by the agents themselves: every item they create carries typed links to the items it comes from, so that the output forms a trace graph from source documents to backlog items (Section~\ref{sec:pa-artifacts}).
