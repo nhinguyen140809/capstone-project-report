@@ -17,7 +17,7 @@ This project uses \glspl{llm} as components through provider \glspl{api} and doe
 \subsection{Pre-training, Instruction Tuning and Alignment}
 \label{sec:bg-pretraining}
 
-An \gls{llm} is first \emph{pre-trained} on a very large text corpus with the next-token objective. At sufficient scale, pre-trained models acquire the ability to perform a task from a description and a few examples given in the prompt, without any update of their weights (\emph{in-context learning})~\cite{brown2020fewshot}. The models used as assistants are then \emph{instruction-tuned} on examples of instructions and good responses, and aligned with human preferences by \gls{rlhf}~\cite{ouyang2022instructgpt}. Alignment makes models follow instructions well, but it also makes them agreeable by default: models trained on human preferences tend to tell users what they want to hear (\emph{sycophancy})~\cite{sharma2024sycophancy}, a tendency that the persona agent of the proposed workflow must counter so that simulated stakeholders disagree when their priorities conflict.
+An \gls{llm} is first \emph{pre-trained} on a very large text corpus with the next-token objective. At sufficient scale, pre-trained models acquire the ability to perform a task from a description and a few examples given in the prompt, without any update of their weights (\emph{in-context learning})~\cite{brown2020fewshot}. The models used as assistants are then \emph{instruction-tuned} on examples of instructions and good responses, and aligned with human preferences by \gls{rlhf}~\cite{ouyang2022instructgpt}. Alignment makes models follow instructions well, but training on human preferences can also encourage answers that agree with the user's views rather than answers that are true (\emph{sycophancy})~\cite{sharma2024sycophancy}. The persona agent of the proposed workflow must counter this tendency, so that simulated stakeholders disagree when their priorities conflict.
 
 \subsection{Prompting Techniques}
 \label{sec:bg-prompting}
@@ -27,7 +27,7 @@ The behavior of an \gls{llm} is controlled by its \emph{prompt}. Chat models rec
     \item \textbf{Zero-shot prompting}: the task is described without examples.
     \item \textbf{Few-shot prompting}: a few input-output examples are given before the input~\cite{brown2020fewshot}.
     \item \textbf{Role (persona) prompting}: the model is told to act as a given person or expert, which shapes the content and the style of its answers.
-    \item \textbf{Chain-of-thought prompting}: the model is asked to reason step by step before answering, which improves multi-step reasoning~\cite{wei2022cot}.
+    \item \textbf{Chain-of-thought prompting}: the examples in the prompt write out the reasoning steps that lead to each answer, so that the model also writes its steps before it answers; with large models this improves multi-step reasoning~\cite{wei2022cot}.
 \end{itemize}
 
 When the output of a model is consumed by a program rather than read by a person, it must follow a fixed format. \emph{Structured output} constrains the model to produce \gls{json} that conforms to a given \gls{json} Schema, usually derived from a typed data model. Every agent of the proposed workflow returns structured output, which is validated against the content schema of the items it creates before anything is saved.
@@ -37,7 +37,7 @@ When the output of a model is consumed by a program rather than read by a person
 
 An \gls{llm} can be given \emph{tools}: functions described by a name, a description and a schema of their arguments. The model decides when to call a tool and with which arguments; the application executes the call and returns the result to the model. ReAct interleaves reasoning steps with such actions and observations, so that the model can gather information before it answers~\cite{yao2023react}.
 
-\emph{\gls{rag}} supplies the model with documents retrieved from an external source at inference time and asks it to answer from them~\cite{lewis2020rag}. Grounding generation in retrieved documents reduces unsupported statements and makes the output traceable to its sources. The corpus builder of the proposed workflow follows this principle: it retrieves real documents of the domain through web and academic search, and every later persona is built only from what these documents contain.
+\emph{\gls{rag}} gives a model documents that are retrieved from an external source for the input at hand, so that its output can draw on them. Lewis et al.\ introduced it as a pre-trained retriever and a pre-trained generator that are fine-tuned together~\cite{lewis2020rag}; this project trains neither and passes the retrieved documents to the model as part of its input. Grounding generation in retrieved documents reduces unsupported statements and makes the output traceable to its sources. The corpus builder of the proposed workflow follows this principle: it retrieves real documents of the domain through web and academic search, and every later persona is built only from what these documents contain.
 
 \subsection{Limitations of LLMs}
 \label{sec:bg-llm-limitations}
@@ -45,7 +45,7 @@ An \gls{llm} can be given \emph{tools}: functions described by a name, a descrip
 Several limitations of \glspl{llm} shape the design of the proposed framework:
 \begin{itemize}
     \item \textbf{Hallucination}: models produce fluent statements that are not supported by their input. The workflow therefore requires every requirement to carry evidence and every quote to be copied exactly from its source, which the system checks.
-    \item \textbf{Bias and homogeneity of generated personas}: personas generated without data tend to be stereotypical, overly positive and similar to each other, and adding generated details can increase rather than reduce the bias~\cite{li2025generatedpersonas}.
+    \item \textbf{Bias and homogeneity of generated personas}: the more of a persona an \gls{llm} writes, the more positive and alike the personas become, and the further the opinions simulated with them can drift from real ones~\cite{li2025generatedpersonas}.
     \item \textbf{Limited persona adherence}: models differ in how consistently they stay in character, and larger models are not necessarily better at it~\cite{samuel2025personagym}.
     \item \textbf{Context length and cost}: every call is billed by the number of input and output tokens. Providers cache a repeated prompt prefix and bill the cached part at a lower price, so the workflow places the fixed part of each prompt first and gives each agent only the artifacts it needs, not the whole history of the run.
     \item \textbf{Non-determinism}: the same prompt can produce different outputs, so experiments must be repeated and their results reported with their variance.

@@ -11,7 +11,7 @@ An \emph{\gls{llm}-based agent} is a system that uses an \gls{llm} to decide how
 
 A \emph{multi-agent system} divides a task among several agents with specialized roles. Specialization keeps each prompt short and focused, lets each role use the model best suited to it, and allows agents to check each other's work. Multi-agent systems differ mainly in how agents communicate:
 \begin{itemize}
-    \item \textbf{Sequential (pipeline)}: each agent passes its output to the next, as in the waterfall-like phases of MetaGPT~\cite{hong2024metagpt}.
+    \item \textbf{Sequential (pipeline)}: each agent passes its output to the next, as in the assembly line of MetaGPT, where the roles work in sequence~\cite{hong2024metagpt}.
     \item \textbf{Shared workspace (blackboard)}: agents read and write common artifacts, and react to changes of the artifacts they depend on.
     \item \textbf{Conversation and debate}: agents exchange messages, for example the instructor and assistant pairs of ChatDev~\cite{qian2024chatdev} or the conversable agents of AutoGen~\cite{wu2024autogen}.
     \item \textbf{Orchestrator}: a controller decides which agent acts next.
