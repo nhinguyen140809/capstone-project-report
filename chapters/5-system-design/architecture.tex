@@ -1,7 +1,7 @@
 \section{System Architecture}
 \label{sec:sd-architecture}
 
-The architecture is described with UML diagrams that together cover the views of the 4+1 model~\cite{kruchten1995}: a component diagram of the building blocks and package diagrams of the backend and the web app (logical and development views), the state machine, activity and sequence diagrams of Section~\ref{sec:sd-behavior} (process view), a deployment diagram (physical view), and the use cases of Section~\ref{sec:sd-use-cases} (scenarios).
+The architecture is described with \gls{uml} diagrams that together cover the views of the 4+1 model~\cite{kruchten1995views}: a component diagram of the building blocks and package diagrams of the backend and the web app (logical and development views), the state machine, activity and sequence diagrams of Section~\ref{sec:sd-behavior} (process view), a deployment diagram (physical view), and the use cases of Section~\ref{sec:sd-use-cases} (scenarios).
 
 \subsection{Architectural Style and Alternatives}
 \label{sec:sd-style}
@@ -18,9 +18,9 @@ The architecture follows from the drivers of the requirements more than from the
         \hline
         Layered monolith & One deployable unit; simple to build, test and deploy & Layers cut across features; nothing keeps the agent workflow from depending on the web layer, which the evaluation harness cannot use \\
         \hline
-        Modular monolith (chosen) & One deployable unit, with modules per feature and allowed import directions that are checked automatically; the agent workflow is a module that the harness imports without the web layer & A single API process runs the workflows, so scaling out needs a later step that moves run execution to workers \\
+        Modular monolith (chosen) & One deployable unit, with modules per feature and allowed import directions that are checked automatically; the agent workflow is a module that the harness imports without the web layer & A single \gls{api} process runs the workflows, so scaling out needs a later step that moves run execution to workers \\
         \hline
-        Microservices & Agents, API and exports could scale and be deployed independently & Service discovery, distributed tracing, network failures between services and several deployments, an operational cost out of proportion to a team of three and to the expected load \\
+        Microservices & Agents, \gls{api} and exports could scale and be deployed independently & Service discovery, distributed tracing, network failures between services and several deployments, an operational cost out of proportion to a team of three and to the expected load \\
         \hline
         Hosted agent platform & No orchestration code to write & Checkpoints, typed artifacts, trace links and cost limits are specific to this workflow; the experiments need the same code to run locally and to record every step \\
         \hline
@@ -37,15 +37,15 @@ The modular monolith was chosen because it keeps the deployment of a monolith wh
         \hline
         \textbf{Question} & \textbf{Options considered} & \textbf{Decision} & \textbf{Rationale} \\
         \hline
-        Orchestration of the agents & A hand-written loop; a conversation between agents that share a chat history; an explicit state graph & An explicit state graph with conditional edges, on LangGraph & The loops, checkpoints and bounds are visible in one definition, which the web app draws and the tests check; the graph runs without the API \\
+        Orchestration of the agents & A hand-written loop; a conversation between agents that share a chat history; an explicit state graph & An explicit state graph with conditional edges, on LangGraph & The loops, checkpoints and bounds are visible in one definition, which the web app draws and the tests check; the graph runs without the \gls{api} \\
         \hline
         Shared memory of the agents & The chat history of the run; typed artifacts & Typed artifacts, items and links in the database & Every agent reads only what it needs, the user reviews the same objects, and the trace graph is a by-product \\
         \hline
-        Execution of a run & Inside the HTTP request; background task in the API process; separate workers behind a queue & Background task in the API process & No extra service in this phase; since events already pass through the event log, moving to workers changes neither the API nor the web app \\
+        Execution of a run & Inside the \gls{http} request; background task in the \gls{api} process; separate workers behind a queue & Background task in the \gls{api} process & No extra service in this phase; since events already pass through the event log, moving to workers changes neither the \gls{api} nor the web app \\
         \hline
-        Updates from server to client & Polling; WebSocket; Server-Sent Events & Server-Sent Events read from a durable event log & Data flows mostly from server to client; SSE works over plain HTTP and the browser reconnects with the last event identifier \\
+        Updates from server to client & Polling; WebSocket; Server-Sent Events & Server-Sent Events read from a durable event log & Data flows mostly from server to client; \acrshort{sse} works over plain \gls{http} and the browser reconnects with the last event identifier \\
         \hline
-        Contract between web app and API & Hand-written types; types generated from the OpenAPI schema & Generated types & A change of the API is a compile-time error in the web app \\
+        Contract between web app and \gls{api} & Hand-written types; types generated from the OpenAPI schema & Generated types & A change of the \gls{api} is a compile-time error in the web app \\
         \hline
     \end{tabularx}
 \end{table}
@@ -53,7 +53,7 @@ The modular monolith was chosen because it keeps the deployment of a monolith wh
 \subsection{Building Blocks}
 \label{sec:sd-building-blocks}
 
-Figure~\ref{fig:sd-building-blocks} shows the building blocks of the system and the interfaces between them: the web app uses the REST API and the event stream provided by the API application, which reads and writes the database and the file storage and calls the external LLM providers and the tracing tool.
+Figure~\ref{fig:sd-building-blocks} shows the building blocks of the system and the interfaces between them: the web app uses the \gls{rest} \gls{api} and the event stream provided by the \gls{api} application, which reads and writes the database and the file storage and calls the external \gls{llm} providers and the tracing tool.
 
 \begin{figure}[H]
     \centering
@@ -63,16 +63,16 @@ Figure~\ref{fig:sd-building-blocks} shows the building blocks of the system and 
 \end{figure}
 
 \begin{itemize}
-    \item \textbf{Web app}: chat, workflow graph, artifact panel and settings. It holds no business logic and draws the workflow and the artifacts from data the API provides.
-    \item \textbf{API application}: REST and event stream API, authentication, execution of the agent workflow as background tasks, calls to the LLM providers.
+    \item \textbf{Web app}: chat, workflow graph, artifact panel and settings. It holds no business logic and draws the workflow and the artifacts from data the \gls{api} provides.
+    \item \textbf{\gls{api} application}: \gls{rest} and event stream \gls{api}, authentication, execution of the agent workflow as background tasks, calls to the \gls{llm} providers.
     \item \textbf{Database}: application data, run events, workflow checkpoints and vectors.
     \item \textbf{File storage}: exported documents and uploaded files.
 \end{itemize}
-The workflow writes its events to an event log in the database and the stream endpoint reads the log; the workflow never writes into an HTTP response, so a closed browser does not stop a run and a reconnecting client gets the events it missed.
+The workflow writes its events to an event log in the database and the stream endpoint reads the log; the workflow never writes into an \gls{http} response, so a closed browser does not stop a run and a reconnecting client gets the events it missed.
 
 \subsection{Backend Modules}
 \label{sec:sd-backend-modules}
-The API application is one deployable unit, a modular monolith. Figure~\ref{fig:sd-backend-modules} shows its modules as UML packages, with an \stereo{import} dependency for every allowed import direction.
+The \gls{api} application is one deployable unit, a modular monolith. Figure~\ref{fig:sd-backend-modules} shows its modules as \gls{uml} packages, with an \stereo{import} dependency for every allowed import direction.
 
 \begin{figure}[H]
     \centering
@@ -89,7 +89,7 @@ The API application is one deployable unit, a modular monolith. Figure~\ref{fig:
         \hline
         \textbf{Module} & \textbf{Responsibility} \\
         \hline
-        API layer & Exposes the features as one REST API; turns business errors into HTTP responses \\
+        \gls{api} layer & Exposes the features as one \gls{rest} \gls{api}; turns business errors into \gls{http} responses \\
         Feature modules & One module per business feature (accounts, projects, conversations, runs, artifacts, documents, exports, model settings, assistant), each with its endpoints, data formats, business logic and data access \\
         Agent workflows & The requirements engineering workflow and the assistance workflow, with their agents, prompts and versioned workflow definitions \\
         Model access & The only place that calls language models; chooses the model of each agent role, checks cost limits and records usage \\
@@ -115,11 +115,11 @@ The web app is organized in packages (Figure~\ref{fig:sd-frontend}), following a
 \begin{itemize}
     \item \textbf{Pages} follow the page structure of the web framework, grouped into authentication, home and project pages. A page only assembles modules.
     \item \textbf{Modules} hold one feature each, such as the chat, the workflow graph, the run progress, the reviews, the artifact viewers and editors, the traceability view and the settings.
-    \item \textbf{Shared} code holds the UI components, built on shadcn/ui, and the utilities used by several modules.
-    \item The \textbf{API client} is generated from the OpenAPI schema of the backend, so that a change of the API is a type error in the web app rather than a failure at run time.
+    \item \textbf{Shared} code holds the \gls{ui} components, built on shadcn/ui, and the utilities used by several modules.
+    \item The \textbf{\gls{api} client} is generated from the OpenAPI schema of the backend, so that a change of the \gls{api} is a type error in the web app rather than a failure at run time.
     \item \textbf{Server state}, the data that belongs to the backend, is cached and refreshed by TanStack Query, and updated from the event stream of a run; \textbf{client state}, such as the open panel or the selected item, lives in small Zustand stores.
 \end{itemize}
-The web app holds no business logic of the workflow. It draws the graph, the stages, the review forms and the artifact panels from the workflow definition and the content schemas served by the API, so that a new workflow version needs no change of the web app. In mock mode, the API is replaced by handlers in the browser (MSW), which allows the web app to be developed and tested without a backend.
+The web app holds no business logic of the workflow. It draws the graph, the stages, the review forms and the artifact panels from the workflow definition and the content schemas served by the \gls{api}, so that a new workflow version needs no change of the web app. In mock mode, the \gls{api} is replaced by handlers in the browser (\gls{msw}), which allows the web app to be developed and tested without a backend.
 
 \subsection{Deployment}
 \label{sec:sd-deployment}
@@ -130,12 +130,12 @@ The web app holds no business logic of the workflow. It draws the graph, the sta
     \caption{UML deployment diagram of the production baseline.}
     \label{fig:sd-deployment}
 \end{figure}
-The production baseline runs every service on one Linux host with Docker Compose behind a reverse proxy (Figure~\ref{fig:sd-deployment}). The reverse proxy is the only public entry: it terminates TLS and routes page requests to the web server and API requests to the API. The API runs the agent workflow as background tasks; the database stores the application data, the run events and the workflow checkpoints; object storage keeps exported and uploaded files; and a tracing service stores a trace of every agent step. The layout imposes the following constraints:
+The production baseline runs every service on one Linux host with Docker Compose behind a reverse proxy (Figure~\ref{fig:sd-deployment}). The reverse proxy is the only public entry: it terminates \gls{tls} and routes page requests to the web server and \gls{api} requests to the \gls{api}. The \gls{api} runs the agent workflow as background tasks; the database stores the application data, the run events and the workflow checkpoints; object storage keeps exported and uploaded files; and a tracing service stores a trace of every agent step. The layout imposes the following constraints:
 \begin{itemize}
-    \item \textbf{Same origin}: the browser reaches the web app and the API through one host name, so the session cookie is sent on every request and no cross-origin configuration is needed.
-    \item \textbf{One API process}: runs execute inside the API process, so there is exactly one; scaling out requires moving run execution to separate workers fed by a queue. Since events already pass through the event log, the web app and the API would not change.
-    \item \textbf{Long-lived responses}: the proxy must not buffer the event stream and must keep connections open for minutes; the API sends a heartbeat every 15 seconds while a run waits.
-    \item \textbf{Secrets}: provider API keys and the session secret exist only in the environment of the API service; only outbound HTTPS to the providers is needed.
+    \item \textbf{Same origin}: the browser reaches the web app and the \gls{api} through one host name, so the session cookie is sent on every request and no cross-origin configuration is needed.
+    \item \textbf{One \gls{api} process}: runs execute inside the \gls{api} process, so there is exactly one; scaling out requires moving run execution to separate workers fed by a queue. Since events already pass through the event log, the web app and the \gls{api} would not change.
+    \item \textbf{Long-lived responses}: the proxy must not buffer the event stream and must keep connections open for minutes; the \gls{api} sends a heartbeat every 15 seconds while a run waits.
+    \item \textbf{Secrets}: provider \gls{api} keys and the session secret exist only in the environment of the \gls{api} service; only outbound \gls{https} to the providers is needed.
 \end{itemize}
 
 \subsection{Non-Functional Requirements and the Architecture}
@@ -148,23 +148,23 @@ Table~\ref{tab:sd-nfr-arch} shows which elements of the architecture realize eac
     \caption{Realization of the non-functional requirements in the architecture.}
     \label{tab:sd-nfr-arch} \\
     \hline
-    \textbf{Quality} & \textbf{NFR} & \textbf{Architectural elements} \\
+    \textbf{Quality} & \textbf{\acrshort{nfr}} & \textbf{Architectural elements} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{Quality} & \textbf{NFR} & \textbf{Architectural elements} \\
+    \textbf{Quality} & \textbf{\acrshort{nfr}} & \textbf{Architectural elements} \\
     \hline
     \endhead
-    Reliability & NFR-01, NFR-02 & Runs execute as background tasks, decoupled from requests; events go through a durable event log that the stream endpoint replays; the state is saved after every node, so a retry starts from the last safe point; on startup the API recovers the runs of a stopped process (Section~\ref{sec:sd-failures}). \\ \hline
+    Reliability & NFR-01, NFR-02 & Runs execute as background tasks, decoupled from requests; events go through a durable event log that the stream endpoint replays; the state is saved after every node, so a retry starts from the last safe point; on startup the \gls{api} recovers the runs of a stopped process (Section~\ref{sec:sd-failures}). \\ \hline
     Performance & NFR-03 & Tokens are streamed from the model to the event log and on to the browser as Server-Sent Events; the reverse proxy does not buffer the stream; heartbeats keep idle connections open. \\ \hline
     Cost and boundedness & NFR-04, NFR-14 & All model calls go through the model access module, the only place that calls a model, where the cost limit and the budget are checked and usage is recorded; every loop of the workflow graph has a bound and the run has a step limit. \\ \hline
-    Security & NFR-05 & One public entry, the reverse proxy, with TLS; same-origin web app and API, so the session cookie can be httpOnly, Secure and SameSite and requests that change data are checked for their origin; secrets live only in the environment of the API service; access checks answer ``not found''. \\ \hline
+    Security & NFR-05 & One public entry, the reverse proxy, with \gls{tls}; same-origin web app and \gls{api}, so the session cookie can be httpOnly, Secure and SameSite and requests that change data are checked for their origin; secrets live only in the environment of the \gls{api} service; access checks answer ``not found''. \\ \hline
     Modifiability & NFR-06 & Agents ask for a model by role, never by name; the workflow is a versioned definition from which the web app draws the graph, the reviews and the artifact panels, so a new version needs no change of the web app. \\ \hline
     Data integrity & NFR-07 & The domain rules module validates every write against the versioned content schemas and the integrity rules, both for agent outputs and for user edits; agents write only through one path. \\ \hline
     Reproducibility and testability & NFR-08, NFR-12 & The agent workflow is a module independent of the web layer, imported by the evaluation harness and run in the tests with simulated models; every run stores its workflow version, prompt versions and models. \\ \hline
     Observability & NFR-09 & Every step is recorded with its model, usage and items; a tracing service receives a trace of every agent step in the production layout. \\ \hline
     Usability & NFR-10 & The thread page combines the chat, the workflow graph, the pending review and the artifact panel (Section~\ref{sec:sd-ui}). \\ \hline
-    Maintainability and interoperability & NFR-11, NFR-13 & Modular monolith with import rules checked in continuous integration; the API is described by an OpenAPI schema, from which the client of the web app is generated. \\ \hline
+    Maintainability and interoperability & NFR-11, NFR-13 & Modular monolith with import rules checked in continuous integration; the \gls{api} is described by an OpenAPI schema, from which the client of the web app is generated. \\ \hline
     Deployability & NFR-15 & Every service runs in a container; the production baseline runs them on one host with Docker Compose behind a reverse proxy. \\ \hline
 \end{longtable}
 \endgroup

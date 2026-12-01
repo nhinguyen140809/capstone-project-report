@@ -4,7 +4,7 @@
 \subsection{LLM-Based Agents}
 \label{sec:bg-agents}
 
-An \emph{LLM-based agent} is a system that uses an LLM to decide how to act towards a goal. A common framework describes such an agent by four modules~\cite{wang2024survey}: a \emph{profile} that defines its role and personality, usually in the system prompt; a \emph{memory} that holds what it has observed and done; a \emph{planning} module that decomposes the goal into steps; and an \emph{action} module that turns decisions into outputs or tool calls. Generative agents showed that agents equipped with a profile and a memory of their experiences can simulate believable human behavior~\cite{park2023generative}, which is the basis of simulating stakeholders with LLMs.
+An \emph{\gls{llm}-based agent} is a system that uses an \gls{llm} to decide how to act towards a goal. A common framework describes such an agent by four modules~\cite{wang2024agentsurvey}: a \emph{profile} that defines its role and personality, usually in the system prompt; a \emph{memory} that holds what it has observed and done; a \emph{planning} module that decomposes the goal into steps; and an \emph{action} module that turns decisions into outputs or tool calls. Generative agents showed that agents equipped with a profile and a memory of their experiences can simulate believable human behavior~\cite{park2023generativeagents}, which is the basis of simulating stakeholders with \glspl{llm}.
 
 \subsection{Multi-Agent Systems}
 \label{sec:bg-multi-agent}
@@ -24,7 +24,7 @@ MetaGPT encodes standard operating procedures of a software company as roles (pr
 LangGraph~\cite{langgraph} models an agent workflow as a \emph{state graph}:
 \begin{itemize}
     \item The \textbf{state} is a typed record shared by all nodes. A node returns a partial update; a \emph{reducer} of each field defines how the update is merged, for example by replacing the value or appending to a list.
-    \item A \textbf{node} is a function from the state to an update. A node may call an LLM, run plain code, or both.
+    \item A \textbf{node} is a function from the state to an update. A node may call an \gls{llm}, run plain code, or both.
     \item An \textbf{edge} names the node that runs next. A \emph{conditional edge} calls a routing function on the state to choose the next node, which allows loops and branches.
     \item A \textbf{checkpointer} saves the state after every step, so that a run can be paused, resumed after a failure from its last completed step, or inspected afterwards.
 \end{itemize}

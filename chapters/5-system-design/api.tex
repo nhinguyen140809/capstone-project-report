@@ -1,7 +1,7 @@
 \section{API Design}
 \label{sec:sd-api}
 
-The API is a versioned REST API with JSON bodies, plus one Server-Sent Events (SSE) stream per run. Its design follows from a few drivers:
+The \gls{api} is a versioned \gls{rest} \gls{api} with \gls{json} bodies, plus one Server-Sent Events (\acrshort{sse}) stream per run. Its design follows from a few drivers:
 \begin{itemize}
     \item \textbf{The server holds all state.} The browser cannot hold provider keys or run tools, so every screen can be rebuilt from read requests and nothing is kept only in the browser.
     \item \textbf{A run is a resource, not a request.} A workflow takes minutes and waits for a human, so it must survive a closed tab, a reload and a second device: one request creates a run, and others read or stream it.

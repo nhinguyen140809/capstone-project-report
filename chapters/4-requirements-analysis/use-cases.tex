@@ -22,7 +22,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
     \label{tab:sd-uc-list}
     \begin{tabularx}{\linewidth}{|l|X|l|l|l|}
         \hline
-        \textbf{ID} & \textbf{Use case} & \textbf{Actor} & \textbf{Requirements} & \textbf{Spec.} \\
+        \textbf{\gls{id}} & \textbf{Use case} & \textbf{Actor} & \textbf{Requirements} & \textbf{Spec.} \\
         \hline
         UC-01 & Start a requirements engineering run & User & FR-05, FR-06, FR-07 & Table~\ref{tab:uc-01} \\
         UC-02 & Review an artifact at a checkpoint & User & FR-10, FR-12 & Table~\ref{tab:uc-02} \\
@@ -42,7 +42,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{table}
 
 \begin{usecase}{Start a requirements engineering run}{uc-01}
-    \addrow{Use case ID}{UC-01}
+    \addrow{Use case \gls{id}}{UC-01}
     \addrow{Actor}{User}
     \addrow{Description}{The user describes a product idea in a thread and the system runs the agent workflow on it.}
     \addrow{Related requirements}{FR-05, FR-06, FR-07}
@@ -67,7 +67,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{Review an artifact at a checkpoint}{uc-02}
-    \addrow{Use case ID}{UC-02}
+    \addrow{Use case \gls{id}}{UC-02}
     \addrow{Actor}{User}
     \addrow{Description}{The user reviews the artifact under review and chooses an option; the run continues along it.}
     \addrow{Related requirements}{FR-10, FR-12}
@@ -90,7 +90,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{Send a message during a run}{uc-03}
-    \addrow{Use case ID}{UC-03}
+    \addrow{Use case \gls{id}}{UC-03}
     \addrow{Actor}{User}
     \addrow{Description}{The user changes or adds to the intent while a run works, or after it has finished; the system routes the message to the step that should handle it.}
     \addrow{Related requirements}{FR-09}
@@ -111,7 +111,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{Edit items and trace links}{uc-04}
-    \addrow{Use case ID}{UC-04}
+    \addrow{Use case \gls{id}}{UC-04}
     \addrow{Actor}{User}
     \addrow{Description}{The user corrects the output of the agents: edits, adds, reorders or deletes items, and adds or removes trace links.}
     \addrow{Related requirements}{FR-11, FR-12, FR-13}
@@ -135,7 +135,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{Export the requirements}{uc-05}
-    \addrow{Use case ID}{UC-05}
+    \addrow{Use case \gls{id}}{UC-05}
     \addrow{Actor}{User}
     \addrow{Description}{The user exports the specification, the backlog, the traceability matrix, the interview transcripts or the whole project as a file.}
     \addrow{Related requirements}{FR-15}
@@ -156,9 +156,9 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{Configure models and credentials}{uc-06}
-    \addrow{Use case ID}{UC-06}
+    \addrow{Use case \gls{id}}{UC-06}
     \addrow{Actor}{User}
-    \addrow{Description}{The user stores an API key of an LLM provider and chooses the model of each agent role.}
+    \addrow{Description}{The user stores an \gls{api} key of an \gls{llm} provider and chooses the model of each agent role.}
     \addrow{Related requirements}{FR-02}
     \addrow{Preconditions}{The user is logged in.}
     \addrow{Trigger}{The user opens the model settings.}
@@ -172,7 +172,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{Upload project documents}{uc-07}
-    \addrow{Use case ID}{UC-07}
+    \addrow{Use case \gls{id}}{UC-07}
     \addrow{Actor}{User}
     \addrow{Description}{The user uploads documents of the domain, such as survey results or interview notes, which the corpus builder uses before web search.}
     \addrow{Related requirements}{FR-04}
@@ -190,7 +190,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{Run an experiment}{uc-08}
-    \addrow{Use case ID}{UC-08}
+    \addrow{Use case \gls{id}}{UC-08}
     \addrow{Actor}{Researcher}
     \addrow{Description}{The researcher runs the workflow on every case of a dataset, for several configurations, and computes the metrics.}
     \addrow{Related requirements}{FR-17}
@@ -209,7 +209,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{Cancel or retry a run}{uc-09}
-    \addrow{Use case ID}{UC-09}
+    \addrow{Use case \gls{id}}{UC-09}
     \addrow{Actor}{User}
     \addrow{Description}{The user stops a run that goes in a wrong direction, or restarts a failed run from its last completed step.}
     \addrow{Related requirements}{FR-08}
@@ -221,7 +221,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
         \item The items written by the completed steps are kept.
     }
     \addmulrow{Alternative flows}{
-        \item[1a.] The user chooses \emph{Retry} on a failed run: the system creates a new run that starts from a completed step of the failed one, using its saved state, so the LLM calls of earlier steps are not made again.
+        \item[1a.] The user chooses \emph{Retry} on a failed run: the system creates a new run that starts from a completed step of the failed one, using its saved state, so the \gls{llm} calls of earlier steps are not made again.
     }
     \addmulrow{Exception flows}{
         \item[1e.] The run is already finished: cancellation is rejected.
@@ -231,7 +231,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{View the traceability matrix and coverage}{uc-10}
-    \addrow{Use case ID}{UC-10}
+    \addrow{Use case \gls{id}}{UC-10}
     \addrow{Actor}{User}
     \addrow{Description}{The user checks where the requirements come from and which sources or requirements are not yet covered.}
     \addrow{Related requirements}{FR-13}
@@ -249,7 +249,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{Manage projects and members}{uc-11}
-    \addrow{Use case ID}{UC-11}
+    \addrow{Use case \gls{id}}{UC-11}
     \addrow{Actor}{User}
     \addrow{Description}{The user registers or logs in, and creates, renames or deletes a project; inviting members is designed but only partly implemented.}
     \addrow{Related requirements}{FR-01, FR-03}
@@ -273,11 +273,11 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{View usage and cost}{uc-12}
-    \addrow{Use case ID}{UC-12}
+    \addrow{Use case \gls{id}}{UC-12}
     \addrow{Actor}{User}
     \addrow{Description}{The user checks how many tokens and how much money a run, a project or an agent role has used.}
     \addrow{Related requirements}{FR-16}
-    \addrow{Preconditions}{At least one run has made an LLM call.}
+    \addrow{Preconditions}{At least one run has made an \gls{llm} call.}
     \addrow{Trigger}{The user opens the usage view of a run or a project.}
     \addmulrow{Normal flow}{
         \item The system sums the usage recorded for every step, including prompt cache reads and writes.
@@ -287,7 +287,7 @@ Table~\ref{tab:sd-uc-list} lists the use cases with the functional requirements 
 \end{usecase}
 
 \begin{usecase}{Ask about the application}{uc-13}
-    \addrow{Use case ID}{UC-13}
+    \addrow{Use case \gls{id}}{UC-13}
     \addrow{Actor}{User}
     \addrow{Description}{The user asks a question about the application or the state of the project, such as where a document is or why the last run failed, and the assistant answers it.}
     \addrow{Related requirements}{FR-18}

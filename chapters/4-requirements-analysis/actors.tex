@@ -20,9 +20,9 @@ Figure~\ref{fig:sd-context} shows who uses the system and what it depends on.
         \hline
         User (project member) & Person & Describes a product idea, answers review checkpoints, edits and exports the requirements \\
         Researcher & Person & Uses the web app like a user, and runs the same workflow on datasets to measure quality, cost and latency \\
-        LLM provider & External system & Chat models reached over HTTPS; a local model server is also possible \\
+        \gls{llm} provider & External system & Chat models reached over \acrshort{https}; a local model server is also possible \\
         Web search service & External system & Finds the public documents the research corpus is built from \\
-        LLM tracing tool & Supporting system & Stores a trace of every agent step \\
+        \gls{llm} tracing tool & Supporting system & Stores a trace of every agent step \\
         \hline
     \end{tabularx}
 \end{table}
@@ -50,7 +50,7 @@ The requirements of the following sections are derived from the needs of four st
 
 \paragraph{Development team.} The three members who build and operate the system. They need module boundaries that keep the agents independent of the web layer, a workflow that can be changed by a new versioned definition, automated checks on every change, and a deployment that one person can run.
 
-\paragraph{External services.} The LLM providers and the web search service are reached over HTTPS with keys that the operator supplies. Their rate limits, prices and occasional errors are constraints that the design must absorb: cost limits, retries of unparsable outputs and runs that can be retried from their last completed step.
+\paragraph{External services.} The \gls{llm} providers and the web search service are reached over \gls{https} with keys that the operator supplies. Their rate limits, prices and occasional errors are constraints that the design must absorb: cost limits, retries of unparsable outputs and runs that can be retried from their last completed step.
 
 \subsection{User Journeys}
 \label{sec:sd-journeys}
