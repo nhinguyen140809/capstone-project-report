@@ -32,6 +32,7 @@ CHECKS = {
     "terms": check_text.check_terms,
     "identifiers": check_text.check_identifiers,
     "abbreviations": check_text.check_abbreviations,
+    "undeclared": check_text.check_undeclared,
     "requirements": check_text.check_requirements,
     "notes": check_text.check_notes,
     "open": check_text.check_open,

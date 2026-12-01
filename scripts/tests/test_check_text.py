@@ -39,6 +39,28 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(len(check_text.check_abbreviations(root)), 1)
         self.assertEqual(check_text.check_abbreviations(self.with_glossary("Use \\glspl{llm}.\n")), [])
 
+    def test_undeclared_abbreviation_is_reported_once_at_its_first_use(self):
+        root = self.with_glossary("The LLMs call two APIs over IoT.\n", "\\section{The API}\n")
+        found = check_text.check_undeclared(root)
+        self.assertEqual(len(found), 2)
+        self.assertIn("chapters/one.tex:1 uses API,", found[0])
+        self.assertIn("uses IoT,", found[1])
+
+    def test_code_formulas_identifiers_and_names_are_not_abbreviations(self):
+        root = self.with_glossary(
+            "Run \\texttt{GET} on LangGraph in phase II, see FR-01 and $QK$.\n"
+            "\\verb|SQL| \\LaTeX{} A4 table \\\\[2pt] \\(AB\\)\n",
+            "\\begin{lstlisting}\nSELECT JSON\n\\end{lstlisting}\n"
+            "\\begin{equation}\n\\mathrm{VS} = 1\n\\end{equation}\n\\[ XY \\]\n",
+        )
+        self.assertEqual(check_text.check_undeclared(root), [])
+
+    def test_text_after_a_code_block_is_checked_again(self):
+        root = self.with_glossary("\\begin{verbatim}\nSQL\n\\end{verbatim} then DNS\n")
+        found = check_text.check_undeclared(root)
+        self.assertEqual(len(found), 1)
+        self.assertIn("uses DNS,", found[0])
+
     def test_gls_counts_as_a_use_of_a_term(self):
         root = self.with_glossary("The \\gls{router} decides.\n", "An \\term{\\gls{router}} is a step.\n")
         self.assertIn("intent router", check_text.check_terms(root)[0])

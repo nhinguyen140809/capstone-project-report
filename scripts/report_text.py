@@ -25,6 +25,21 @@ NEW_IDENTIFIER = re.compile(r"^\s*\\newidentifier\{(\w+)\}\{([^}]*)\}", re.M)
 # The identifier counters whose table rows state a requirement.
 REQUIREMENT_COUNTERS = ("fr", "nfr")
 ROW_END = "\\\\"
+# Where a block of code or a displayed formula starts and ends: environments, and \[ ... \].
+SYMBOL_BLOCK = re.compile(
+    r"\\(begin|end)\{(?:lstlisting|verbatim|equation|align|gather|multline|displaymath)\*?\}"
+    r"|(?<!\\)\\([\[\]])"
+)
+# What a line holds besides words: inline formulas, monospace text, link targets and command names.
+NOT_WORDS = re.compile(
+    r"(?<!\\)\$[^$]*(?<!\\)\$|\\\(.*?\\\)"
+    r"|\\(?:texttt|lstinline|nolinkurl|href)\{(?:[^{}]|\{[^{}]*\})*\}"
+    r"|\\(?:lstinline|verb\*?)(?:\[[^\]]*\])?([^A-Za-z{\[ ]).*?\1"
+    r"|\\(?:begin|end)\{[^{}]*\}|\\[A-Za-z@]+\*?"
+)
+# A word with a capital first letter; it is an abbreviation when it has a second capital and no
+# two lower-case letters in a row, such as the plural of one or a mixed form like IoT.
+CAPITALIZED = re.compile(r"(?<![A-Za-z0-9])[A-Z][A-Za-z0-9]*(?![A-Za-z0-9])")
 
 
 def uncommented(path: Path) -> str:
@@ -83,6 +98,30 @@ def visible_text(line: str, entries: dict = None) -> str:
         return long if match.group(1) == "long" and long else name
 
     return HIDDEN.sub(" ", GLOSSARY_USE.sub(shown, line)).replace("~", " ")
+
+
+def outside_symbol_blocks(lines: list):
+    """The lines without the code blocks and displayed formulas."""
+    inside = False
+    for name, number, text in lines:
+        kept, position = [], 0
+        for edge in SYMBOL_BLOCK.finditer(text):
+            if not inside:
+                kept.append(text[position : edge.start()])
+            inside = edge.group(1) == "begin" or edge.group(2) == "["
+            position = edge.end()
+        if not inside:
+            kept.append(text[position:])
+        yield name, number, " ".join(kept)
+
+
+def abbreviations_in(text: str) -> list:
+    """The words of a text that look like abbreviations, in the singular."""
+    return [
+        re.sub(r"(?<=[A-Z])s$", "", word)
+        for word in CAPITALIZED.findall(text)
+        if len(re.findall("[A-Z]", word)) > 1 and not re.search("[a-z]{2}", word)
+    ]
 
 
 def term_pattern(term: str):
