@@ -100,7 +100,7 @@ Một số lưu ý khi export:
 
 ### Caption của hình và bảng
 
-Định dạng caption được cố định trong `styles/preamble.tex` (`\captionsetup{labelfont=bf, labelsep=colon}`): phần nhãn như **Figure 4.1:** hay **Table 4.1:** luôn in đậm, kể cả bảng `longtable` và hình con (`subfigure`). Khi thêm hình hoặc bảng chỉ cần viết `\caption{...}` bình thường, không tự thêm `\textbf` vào caption.
+Định dạng caption được cố định trong `styles/floats.tex` (`\captionsetup{labelfont=bf, labelsep=colon}`): phần nhãn như **Figure 4.1:** hay **Table 4.1:** luôn in đậm, kể cả bảng `longtable` và hình con (`subfigure`). Khi thêm hình hoặc bảng chỉ cần viết `\caption{...}` bình thường, không tự thêm `\textbf` vào caption.
 
 ## Install compiler
 
