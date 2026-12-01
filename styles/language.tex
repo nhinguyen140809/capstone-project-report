@@ -1,0 +1,22 @@
+% Fonts, encoding, language and math, and the English names of the generated headings.
+\usepackage[fontsize=12pt]{scrextend}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[english]{babel}
+\usepackage{vntex}
+\usepackage{csquotes}
+
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}[ptm]
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+
+% The template loads Vietnamese names from vntex; this report is written in English.
+\AtBeginDocument{\renewcommand*\contentsname{Contents}}
+\AtBeginDocument{\renewcommand*\refname{References}}
+\AtBeginDocument{\renewcommand*\listfigurename{List of Figures}}
+\AtBeginDocument{\renewcommand*\listtablename{List of Tables}}
+\AtBeginDocument{\renewcommand*\chaptername{Chapter}}
+\AtBeginDocument{\renewcommand*\appendixname{Appendix}}
+\AtBeginDocument{\renewcommand*\figurename{Figure}}
+\AtBeginDocument{\renewcommand*\tablename{Table}}

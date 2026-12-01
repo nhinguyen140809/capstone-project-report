@@ -11,7 +11,7 @@ from pathlib import Path
 
 import report_text
 
-PREAMBLE = "styles/preamble.tex"
+LAYOUT = "styles/layout.tex"
 A4_MM = (210, 297)
 BP_PER_MM = 72 / 25.4
 # One draw.io pixel in PDF points, measured on cropped draw.io exports. PlantUML exports are
@@ -35,10 +35,10 @@ def diagram_scale(root: Path) -> float:
 
 def text_area_bp(root: Path):
     """Width and height of the text area of the chapters, in PDF points."""
-    block = re.search(r"\\def\\thesislayout\{.*?\\newgeometry\{(.*?)\}", report_text.uncommented(root / PREAMBLE), re.S)
+    block = re.search(r"\\def\\thesislayout\{.*?\\newgeometry\{(.*?)\}", report_text.uncommented(root / LAYOUT), re.S)
     margins = dict(re.findall(r"(left|right|top|bottom)\s*=\s*([\d.]+)mm", block.group(1) if block else ""))
     if len(margins) != 4:
-        raise ValueError(f"the margins of \\thesislayout were not found in {PREAMBLE}")
+        raise ValueError(f"the margins of \\thesislayout were not found in {LAYOUT}")
     width = A4_MM[0] - float(margins["left"]) - float(margins["right"])
     height = A4_MM[1] - float(margins["top"]) - float(margins["bottom"])
     return width * BP_PER_MM, height * BP_PER_MM

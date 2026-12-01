@@ -174,7 +174,7 @@ Keep both even though general writing advice treats them as repetition.
 
 - Table captions go above, figure captions below. Write `\caption{...}` only; number by
   chapter. A table outside the chapters is numbered `0.x`.
-- The label (`Figure 4.1:`) is bold. Set that once in `styles/preamble.tex` with
+- The label (`Figure 4.1:`) is bold. Set that once in `styles/floats.tex` with
   `\captionsetup`, never with `\textbf` in a caption.
 - Refer to every figure and table in the text and say why it is there and what to notice.
 - A table speaks for itself: do not explain it row by row.
