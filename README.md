@@ -41,6 +41,8 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 │   ├── appendix.tex          # mở môi trường appendices và \input từng appendix
 │   └── project-management.tex
 ├── figures/                  # hình minh họa, chia folder theo chapter; file source nằm trong folder src/ của từng chapter
+├── papers/                   # paper và bảng literature review, chỉ nằm trên máy (git ignore)
+├── references/               # report tham khảo của các khóa trước, chỉ nằm trên máy (git ignore)
 ├── scripts/                  # build, cài công cụ, render diagram, format và check report
 ├── .latexmkrc                # cấu hình build dùng chung cho local, VS Code và CI
 ├── tex-fmt.toml              # cấu hình format file LaTeX

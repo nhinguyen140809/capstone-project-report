@@ -19,10 +19,11 @@ diagram. Load every skill that matches before starting such work.
 2. This file. Most of its rules come from the supervisor's feedback.
 3. README.md and CONTRIBUTING.md.
 
-Reports of earlier semesters may be present as untracked PDF files. Use them only to judge
-structure, level of detail and presentation habits. Where they differ from this file, this
-file wins: some of their diagrams are unreadable. Never copy their text or figures, and never
-commit them or the meeting notes.
+Two folders that git ignores may hold local reading material: `references/` the reports of
+earlier semesters, and `papers/` the papers of the literature review with its workbook. Use
+the reports only to judge structure, level of detail and presentation habits. Where they
+differ from this file, this file wins: some of their diagrams are unreadable. Never copy
+their text or figures, and never commit the contents of either folder or the meeting notes.
 
 ## Reader
 
