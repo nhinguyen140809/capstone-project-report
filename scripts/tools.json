@@ -16,7 +16,7 @@
       "windows-x86_64": { "file": "tex-fmt-x86_64-windows.zip", "sha256": "807b6df5bef297eb8c44f79562bf9917b2e87f41e8e9c6b7f27e2df3f8cc9c98" }
     }
   },
-  "warning_only_checks": ["abbreviations", "requirements", "open", "labels", "bibliography", "format", "latex"],
+  "warning_only_checks": ["abbreviations", "undeclared", "requirements", "open", "labels", "bibliography", "format", "latex"],
   "notes": {
     "required": ["kind", "priority", "need", "why", "ask"],
     "optional": ["cover", "suggest", "draft", "checked", "owner", "answer"],
@@ -25,6 +25,10 @@
       "priority": ["high", "medium", "low"],
       "owner": ["team", "supervisor"]
     }
+  },
+  "undeclared_abbreviations": {
+    "skipped_files": ["frontmatter/titlepage.tex"],
+    "allowed": ["II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII"]
   },
   "label_wording": ["process(?:es|ed|ing)?", "data", "info", "misc", "stuff"],
   "requirement_wording": {

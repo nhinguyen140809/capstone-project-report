@@ -263,6 +263,7 @@ python3 scripts/check.py --uses "intent router"   # liệt kê nơi một term x
 | `terms` | Term được dùng trước chỗ định nghĩa bằng `\term{...}` |
 | `identifiers` | ID (FR, NFR, UC, RQ, EQ) gõ tay thay vì dùng `\defid` và `\ref` |
 | `abbreviations` | Chữ viết tắt có trong glossary nhưng được gõ tay thay vì dùng `\gls` (chỉ cảnh báo) |
+| `undeclared` | Chữ viết tắt được gõ tay mà `glossary.tex` chưa khai báo: từ có ít nhất hai chữ in hoa và không có hai chữ thường liền nhau. Mỗi chữ báo một lần ở nơi xuất hiện đầu tiên; bỏ qua code, công thức và các file, chữ nằm trong `undeclared_abbreviations` của `scripts/tools.json` (chỉ cảnh báo) |
 | `requirements` | Từ mơ hồ (`fast`, `appropriate`) và danh sách bỏ ngỏ (`such as`, `etc`) trong dòng FR, NFR; danh sách từ nằm trong `scripts/tools.json` (chỉ cảnh báo) |
 | `notes` | Khối `@need` viết sai: thiếu field, field lạ, giá trị không hợp lệ, trùng tên, không đóng bằng `@end` |
 | `open` | Khối `@need` đang chờ câu trả lời hoặc chờ viết nội dung (chỉ cảnh báo) |

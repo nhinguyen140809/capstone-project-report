@@ -52,6 +52,26 @@ def check_abbreviations(root: Path) -> list:
     return problems
 
 
+def check_undeclared(root: Path) -> list:
+    """Abbreviations that glossary.tex does not declare, each at its first use."""
+    config = project.tools_config()["undeclared_abbreviations"]
+    declared = sorted((name for name, _ in report_text.glossary(root).values()), key=len, reverse=True)
+    # Declared names and numbered identifiers are the subject of other checks.
+    known = [re.compile(rf"(?<![A-Za-z]){re.escape(name)}s?(?![A-Za-z])") for name in declared]
+    known += filter(None, [report_text.identifier_pattern(root)])
+    first = {}
+    for name, number, text in report_text.outside_symbol_blocks(report_text.reading_order(root)):
+        if name in config["skipped_files"]:
+            continue
+        words = report_text.NOT_WORDS.sub(" ", report_text.visible_text(text))
+        for pattern in known:
+            words = pattern.sub(" ", words)
+        for word in report_text.abbreviations_in(words):
+            if word not in config["allowed"]:
+                first.setdefault(word, report_text.where(name, number))
+    return [f"{place} uses {word}, which glossary.tex does not declare" for word, place in first.items()]
+
+
 def check_requirements(root: Path) -> list:
     """Vague words and open lists in requirement rows."""
     wording = project.tools_config()["requirement_wording"]
