@@ -75,6 +75,19 @@ Use them to find the original.
   place (CLAUDE.md, Missing content), with your searches in `checked`, tell the user, and add
   nothing that only looks like a source.
 
+### Where the citation stands
+
+A citation after every sentence breaks the reading. When consecutive sentences of one paragraph
+report the same source:
+
+- cite it once, at the first of these sentences, where the source or its work is named;
+- keep the attribution visible in the following ones ("its authors", "the framework", "it"),
+  and do not rest a whole paragraph on one citation at its end;
+- cite again in a new paragraph, after a sentence from another source or from the team, and when
+  the page or section of a book changes; neighboring pages may share one `pp.` citation;
+- word a statement of the team so that it cannot be read as part of the source ("This project
+  ...", "In the example of ...").
+
 ## 4. Add the entry
 
 - Search `refs.bib` for the title and DOI first: one entry for each work.

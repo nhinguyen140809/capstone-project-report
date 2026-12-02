@@ -1,56 +1,91 @@
 \section{Motivation}
 \label{sec:motivation}
 
-\term{\acrfull{re}} is the part of software engineering that finds out, analyzes, writes down and checks what a system must do and under which constraints it must operate~\cite[p.~102]{sommerville2016software}.
-The needs come from \term{\glspl{stakeholder}}, that is, from every person or group that the system affects and that therefore has a legitimate interest in it, such as its users, their managers or a regulator~\cite[p.~103]{sommerville2016software}.
-The activity in which engineers work with \glspl{stakeholder} to find out these needs is \term{\gls{elicitation}}~\cite[p.~112]{sommerville2016software}.
-For example, the product idea ``build a platform that helps university students find career mentors'' does not say who can be a mentor, how a student is matched with one, or what each side expects.
-Elicitation goes together with the analysis of what is found, and two further activities complete requirements engineering~\cite[p.~111]{sommerville2016software}.
-\term{\Gls{specification}} writes the requirements down in a standard form, in a document that is also called a \gls{specification}, and \term{\gls{validation}} checks that the requirements define the system that the customer really wants~\cite[p.~111]{sommerville2016software}.
-In practice, these activities are interleaved and repeated~\cite[p.~111]{sommerville2016software}.
+\term{\acrfull{re}} is the software engineering process of finding out, analyzing, writing down and checking what a system must do and under which constraints it must operate~\cite[p.~102]{sommerville2016software}.
+A \term{\gls{stakeholder}} of a system is a person or group that the system affects and that therefore has a legitimate interest in it~\cite[p.~103]{sommerville2016software}.
+The needs that a system has to meet come from its \glspl{stakeholder}, such as its users, their managers or a regulator.
+\term{\Gls{elicitation}} is the activity in which engineers work with \glspl{stakeholder} to find out these needs~\cite[p.~112]{sommerville2016software}.
+For example, the product idea ``build a platform that helps university students find career mentors'' does not yet say who can be a mentor, how a student is matched with one, or what each side expects.
+Elicitation is closely linked to the analysis of what is found, and two further activities complete requirements engineering~\cite[p.~111]{sommerville2016software}.
+\term{\Gls{specification}} is the activity of writing the requirements down in a standard form.
+The resulting document is also called a \gls{specification}~\cite[p.~126]{sommerville2016software}.
+\term{\Gls{validation}} is the activity of checking that the requirements define the system that the customer really wants~\cite[p.~111]{sommerville2016software}.
+In practice, engineers move back and forth between these activities and repeat them.
 
-Finding the answers is difficult, because \glspl{stakeholder} often do not know what they want except in general terms, describe it in the words of their own work, and may want different things~\cite[pp.~112--113]{sommerville2016software}.
-A mistake that remains in the requirements can be costly: when it is found during development or after delivery, the design and the code may have to change with it, which can cause extensive rework~\cite[p.~129]{sommerville2016software}.
+Finding what \glspl{stakeholder} need is difficult, because they often know what they want only in general terms and describe it in the words of their own work~\cite[pp.~112--113]{sommerville2016software}.
+In addition, different \glspl{stakeholder} may want different things.
+These difficulties matter because a mistake that remains in the requirements can be costly~\cite[p.~129]{sommerville2016software}.
+If such a mistake is found during development or after delivery, the design and the code may have to change too, which can cause extensive rework.
 
-\acrfull{ai} is the name for machine-based systems that produce outputs such as predictions, recommendations or decisions for a given set of objectives~\cite[p.~1]{nist2023airmf}.
-\term{\Glspl{llm}} are models trained on very large amounts of text that can carry out a task described to them in natural language~\cite{brown2020fewshot}.
+This project applies \acrfull{ai} to requirements engineering.
+In general, \acrshort{ai} refers to machine-based systems that produce outputs such as predictions, recommendations or decisions for a given set of objectives~\cite[p.~1]{nist2023airmf}.
+\term{\Glspl{llm}}, in particular, are models that are trained on very large amounts of text and can carry out a task that is described to them in natural language~\cite{brown2020fewshot}.
 Such models have been applied to requirements engineering, for example to conduct elicitation interviews~\cite{korn2025llmrei}.
-Several studies build \term{\glspl{agent}} on these models, that is, programs in which a model plays one role, such as analyst, and acts on the messages and documents that it receives~\cite{wang2024agentsurvey}.
-A \term{\gls{maframework}} divides a task among several \glspl{agent}.
+An \term{\gls{agent}} is a program in which such a model plays one role, such as analyst, and acts on the messages and documents that it receives~\cite{wang2024agentsurvey}.
+Several studies have built such \glspl{agent}.
+A \term{\gls{maframework}} divides a task among several of them.
 
 % @need re-frameworks-limitation
 % kind: source
 % priority: medium
-% need: a source or an argument for the last two sentences of this paragraph: that the roles
-%   of the agents mostly describe functions, and that such agents can miss unstated
-%   expectations, domain needs and unusual cases
-% why: the report presents it as the expectation of the project, and no cited work has been
+% need: a source or an argument for the end of this paragraph, from "The roles of these agents" on: that
+%   the roles and prompts of the agents mostly describe functions, and that such agents may
+%   miss unstated expectations, domain needs and unusual cases
+% why: the report presents the last point as a hypothesis, and no cited work has been
 %   found that shows it
 % ask: Which study reports this limitation, or what is the reason of the team for it?
 % checked: the three frameworks cited in the paragraph were compared with their sentences,
 %   not with this conclusion
 % owner: team
 % @end
-Recent \glspl{maframework} for requirements engineering give their \glspl{agent} roles such as analyst, modeler or checker, and let them elicit requirements, draw diagrams of the system and check the results~\cite{mare2024, jin2026iredev}.
+Recent \glspl{maframework} for requirements engineering give their \glspl{agent} roles such as analyst, modeler or checker, and these \glspl{agent} elicit requirements, draw diagrams of the system and check the results~\cite{mare2024, jin2026iredev}.
 Another framework lets \glspl{agent} negotiate the conflicts between quality requirements, such as security and performance~\cite{cheng2026quare}.
 The \glspl{agent} of the first two frameworks work on shared \term{\glspl{artifact}}, the documents and diagrams that they produce, such as a requirements \gls{specification}~\cite{mare2024, jin2026iredev}.
-Their roles mostly follow the tasks of the engineering process, and the \term{\gls{prompt}} of an \gls{agent}, the text that tells its model what to do, describes a function more than a particular group of people.
-This project expects that such \glspl{agent} can miss expectations that \glspl{stakeholder} leave unsaid, needs that are specific to a domain, and unusual cases.
+The roles of these \glspl{agent} mostly follow the tasks of the engineering process.
+What such an \gls{agent} does is set by its \term{\gls{prompt}}, the text that tells its model what to do.
+In these frameworks, such a \gls{prompt} describes a function more than a particular group of people.
+It is therefore hypothesized that such \glspl{agent} may miss expectations that \glspl{stakeholder} leave unsaid, needs that are specific to a domain, and unusual cases.
 
-\term{\Glspl{persona}} are fictional characters that represent groups of the target users of a product, a design technique that goes back to Alan Cooper~\cite{pruitt2003personas}.
+A particular group of people can be described by \term{\glspl{persona}}, fictional characters that represent groups of the target users of a product~\cite{pruitt2003personas}.
+This design technique goes back to Alan Cooper.
 In this project, a \gls{persona} can also stand for another group of \glspl{stakeholder}, such as a manager or a regulator.
-Software teams commonly use \glspl{persona} to understand what end users need~\cite{wang2025practitioners}, and \glspl{persona} help most when a team cannot easily reach a wide range of actual users~\cite{karolita2024personacontent}.
-A systematic mapping study of 78 studies finds that in requirements engineering \glspl{persona} are applied mostly to elicitation: engineers use them to get to know the end users, to take their point of view and to find out what they require~\cite{karolita2023personamapping}.
-A generic role treats all of its users alike, whereas refining it into several concrete \glspl{persona} can reveal requirements that would otherwise be missed, and shows early in the process what different users need and how they behave~\cite{sim2014personas}.
+Software teams commonly use \glspl{persona} to understand what end users need~\cite{wang2025practitioners}.
+\Glspl{persona} help most when a team cannot easily reach a wide range of actual users~\cite{karolita2024personacontent}.
+A structured survey of 78 studies finds that, in requirements engineering, \glspl{persona} are applied mostly to elicitation~\cite{karolita2023personamapping}.
+Engineers use them to get to know the end users, to take their point of view and to find out what they require.
+\Glspl{persona} also differ from a generic role, which treats everyone who holds it alike~\cite{sim2014personas}.
+Refining such a role into several concrete \glspl{persona}, in contrast, can reveal requirements that would otherwise be missed.
+This refinement also shows early in the process what different users need and how they behave.
 
 In practice, however, \glspl{persona} remain difficult to use.
-Practitioners name the professional skills that \glspl{persona} require, and the time and money they take under project pressure, among the main challenges; adoption differs between companies and projects, and human aspects are often left out of \gls{persona} descriptions~\cite{wang2025practitioners}.
+Practitioners count the following among the main challenges: the professional skills that \glspl{persona} require, and the time and money that \glspl{persona} take under project pressure~\cite{wang2025practitioners}.
+The adoption of \glspl{persona} also differs between companies and projects, and \gls{persona} descriptions often leave out some human aspects.
 \Glspl{agent} built on \glspl{llm} offer an alternative, since they can act as diverse users and be interviewed at a large scale~\cite{ataei2025elicitron}.
-The \glspl{persona} that such a model writes can, however, introduce systematic biases into later tasks~\cite{li2025generatedpersonas}, and models differ considerably in how faithfully they stay in an assigned \gls{persona}~\cite{samuel2025personagym}.
+The \glspl{persona} that such a model writes can, however, introduce systematic biases into later tasks~\cite{li2025generatedpersonas}.
+Models also differ considerably in how faithfully they stay in an assigned \gls{persona}~\cite{samuel2025personagym}.
 
-This project studies \term{\glspl{groundedpersona}}, that is, \glspl{persona} based on statements found in documents about the domain, such as surveys or forum discussions.
-Each such \gls{persona} is linked to the quoted passages that support it, while details such as its name or its daily routine are written by the model.
-In the example above, a concern such as ``I cannot reach a mentor'' would enter the \gls{persona} of a student because a collected document reports it, and the \gls{persona} would link to the passage that does.
+A \term{\gls{groundedpersona}} is a \gls{persona} that is based on statements found in documents about the domain, such as surveys or forum discussions.
+This project studies such \glspl{persona}, each of which is linked to the quoted passages that support it.
+% @need persona-detail-realism
+% kind: decision
+% priority: medium
+% need: the design that bases the details of a persona about work and daily life on documents
+% why: the text states this as the target design, the prototype does not do it, and no design
+%   says how it is done
+% ask: Which documents describe the work and daily life of a group, and what happens to a detail
+%   that no document supports?
+% cover: how such details are found and linked, the case without a source, and the work of the
+%   next phase, in the system design and the next-phase plan; the implementation chapter must say
+%   that the prototype does not base these details on documents
+% suggest: show a detail without a source to the user as an assumption (not confirmed)
+% checked: prototype at commit 8312356 - the persona generator is told to write a typical
+%   occupation, day and wording of the group that fit the evidence; the code checks the
+%   quoted evidence only
+% owner: team
+% @end
+In the design of this project, details about the work and daily life of a \gls{persona} are also to be based on documents, and only details such as its name are left to the model.
+In the example of the mentor platform, suppose that a collected document reports the concern ``I cannot reach a mentor''.
+This concern would enter the \gls{persona} of a student, and the \gls{persona} would link to the passage that reports it.
 
 % @need practical-value
 % kind: decision
@@ -63,8 +98,10 @@ In the example above, a concern such as ``I cannot reach a mentor'' would enter 
 % checked: draft branch, chapters 1 (scope) and 4 (stakeholders and actors)
 % owner: team
 % @end
-The system of this project is meant for a member of a product team, such as a product owner, a business analyst or a developer, who starts a new product or feature from an idea that is not yet written down.
-It is also meant for a user without a background in requirements engineering or software development, who wants a usable result without examining every document, for example to hand it to a developer or to another program that writes the code.
-It aims to give these users a first \gls{specification} and a prioritized \term{\gls{backlog}}, the ordered list of the features and tasks still to be done, without first organizing interviews, to show which interview answers and documents each requirement comes from, and to let a user who wants to check the intermediate results correct them before later steps build on them.
-These results are a starting point for work with real \glspl{stakeholder} and do not replace it.
-The interviewed \glspl{persona} are simulated and depend on the documents that are found, and the quality of the results has not been measured yet; an evaluation is planned for the next phase of the project.
+The system of this project is meant for members of a product team, such as product owners, business analysts and developers, when they start a new product or feature from an idea that is not yet written down.
+Another intended user has no background in requirements engineering or software development and wants a usable result without examining every document, for example to hand it to a developer or to another program that writes the code.
+The system aims to give these users a first \gls{specification} and a prioritized \term{\gls{backlog}}, the ordered list of the features and tasks still to be done, without first organizing interviews with \glspl{stakeholder}.
+It also aims to show which interview answers and documents each requirement comes from.
+A further aim is that a user who wants to check the intermediate results can correct them before later steps build on them.
+The results of the system are a starting point for work with real \glspl{stakeholder} and do not replace it, because the interviewed \glspl{persona} are simulated and depend on the documents that are found.
+In addition, the quality of the results has not been measured yet, and an evaluation is planned for the next phase of the project.

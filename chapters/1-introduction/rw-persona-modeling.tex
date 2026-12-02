@@ -1,31 +1,39 @@
 \subsection{LLM-Based Stakeholder Representation and Persona Modeling}
 \label{sec:rw-persona}
 
-Interviewing or observing users who can reveal needs that others miss takes much time and money, so it has been proposed to simulate such users with \glspl{personaagent}~\cite{ataei2025elicitron}.
-The studies of this stream ask how to create such \glspl{agent}, how to test their behavior, and how well they represent a population.
+Some users can reveal needs that others miss, but interviewing or observing such users takes much time and money~\cite{ataei2025elicitron}.
+Ataei et al.\ therefore suggest simulating them with \glspl{personaagent}.
+More broadly, the studies of this stream ask how to create such \glspl{agent}, how to test their behavior, and how well they represent a population.
 
 Three frameworks create \glspl{personaagent} in different ways.
-Elicitron generates \glspl{personaagent} that act as users, places them in scenarios of product use and interviews them~\cite{ataei2025elicitron}.
-The aim is to uncover both explicit needs and \term{\glspl{latentneed}}, which its authors describe as unspoken and unexpected needs that strongly affect how attractive a product is~\cite{ataei2025elicitron}.
+The first is Elicitron, the framework of Ataei et al., which generates \glspl{personaagent} that act as users, places them in scenarios of product use and interviews them~\cite{ataei2025elicitron}.
+Its authors describe \term{\glspl{latentneed}} as unspoken and unexpected needs that strongly affect how attractive a product is.
+The framework aims to uncover these needs as well as explicit ones.
 A student on the mentor platform, for example, might never ask for a reminder before a meeting and still find it very useful.
-In experiments on the design of a camping tent, its authors find that the method of generating the \glspl{agent} affects how diverse the \glspl{agent} and the needs they report are~\cite{ataei2025elicitron}.
+In experiments on the design of a camping tent, the authors find that the method of generating the \glspl{agent} affects the diversity of both the \glspl{agent} and the needs that they report~\cite{ataei2025elicitron}.
 
-Social Agents builds panels of \glspl{personaagent} from demographic attributes, such as age and location, and psychographic ones, such as interests, values and lifestyle~\cite{bhattacharyya2026socialagents}.
-Each \gls{agent} rates a piece of digital content on its own, for example how likely people are to click on an advertisement, and the ratings are averaged~\cite{bhattacharyya2026socialagents}.
-In tests that predict such human behavior, panels of varied \glspl{persona} come closer to the human results than the same model queried repeatedly without a \gls{persona}~\cite{bhattacharyya2026socialagents}.
+The second framework, Social Agents, builds panels of \glspl{personaagent} from demographic attributes, such as age and location, and psychographic attributes, such as interests, values and lifestyle~\cite{bhattacharyya2026socialagents}.
+Each \gls{agent} of a panel rates a piece of digital content on its own, for example by estimating how likely people are to click on an advertisement, and the ratings are then averaged.
+The authors test how well such panels predict human behavior.
+On average, panels of varied \glspl{persona} come closer to the human results than the same model without a \gls{persona}.
+For ad clicks and webpage likability, they also show that querying that model repeatedly does not close this gap.
 
-\gls{majeval}, a framework in which \glspl{agent} evaluate the output of other systems, bases its \glspl{persona} on documents~\cite{chen2026majeval}.
-It first extracts from research papers of the domain the \gls{stakeholder} groups and what each of them cares about, with a passage of evidence for each point, and then writes \glspl{persona} from these points and passages, with demographic data, evaluation criteria, expertise, psychological traits and social relationships~\cite{chen2026majeval}.
-This project adapts this way of building \glspl{persona} from evidence to requirements elicitation.
+The third, \gls{majeval}, is a framework in which \glspl{agent} evaluate the output of other systems, and it bases its \glspl{persona} on documents~\cite{chen2026majeval}.
+It first goes through research papers of the domain and extracts from them the \gls{stakeholder} groups and what each of them cares about, with a passage of evidence for each point.
+It then writes from these points and passages \glspl{persona} that have demographic data, evaluation criteria, expertise, psychological traits and social relationships.
+This project adapts this evidence-based way of building \glspl{persona} to requirements elicitation.
 
 Two studies examine how \glspl{personaagent} behave.
-Persona Policies (PPol) addresses the tendency of \glspl{personaagent} that play users to be cooperative and similar to one another~\cite{chopra2026personapolicies}.
-It repeatedly modifies and selects programs that generate instructions for the behavior of such an \gls{agent}, with the aim that the behaviors look human and differ widely, for instance in communication style, in what the \gls{agent} discloses and in how it reacts to errors~\cite{chopra2026personapolicies}.
-PersonaGym measures with its PersonaScore whether an \gls{agent} acts according to its assigned \gls{persona} in settings relevant to that \gls{persona}, and finds that a larger or generally stronger model does not necessarily do so better~\cite{samuel2025personagym}.
+The first starts from the observation that \glspl{personaagent} that play users tend to be cooperative and similar to one another, and it addresses this tendency with a method called Persona Policies (PPol)~\cite{chopra2026personapolicies}.
+The method repeatedly modifies and selects programs that generate instructions for the behavior of such an \gls{agent}.
+The aim is behavior that looks human and differs widely, for instance in communication style, in what the \gls{agent} discloses and in how it reacts to errors.
+The second study, PersonaGym, introduces PersonaScore, a measure of whether an \gls{agent} acts according to its assigned \gls{persona} in settings relevant to that \gls{persona}~\cite{samuel2025personagym}.
+Its authors find that a larger or generally stronger model does not necessarily stay closer to its \gls{persona}.
 
-Representativeness is a further concern.
-The study \emph{\gls{llm} Generated Persona is a Promise with a Catch} examines large sets of generated \glspl{persona} and finds that adding more details written by the model could make the simulated answers more biased and more alike instead of bringing them closer to those of the real population~\cite{li2025generatedpersonas}.
-Its authors call for better ways to generate, calibrate and validate such \glspl{persona}~\cite{li2025generatedpersonas}.
+A further concern is whether generated \glspl{persona} represent real populations.
+The study \emph{\gls{llm} Generated Persona is a Promise with a Catch} examines large sets of generated \glspl{persona}~\cite{li2025generatedpersonas}.
+It finds that adding more details written by the model could make the simulated answers more biased and more alike instead of bringing them closer to those of the real population.
+Its authors therefore call for better ways to generate, calibrate and validate such \glspl{persona}.
 
-Having several \glspl{personaagent} is therefore not enough to represent diverse or realistic \glspl{stakeholder}: the way the \glspl{persona} are created and checked affects what they can contribute.
+Having several \glspl{personaagent} is therefore not enough to represent diverse or realistic \glspl{stakeholder}, because the way the \glspl{persona} are created and checked also affects what they can contribute.
 A framework with several \glspl{agent} also has to combine what they produce, which is the subject of the third stream.

@@ -57,6 +57,8 @@ Mark the sentence that defines a taught term with `\term{...}`. A term used befo
 is a defect, which `python3 scripts/check.py terms` reports: move the definition up. Never drop
 a mark or an explanation to make a check pass; when the earlier use lies outside the requested
 passage, report it.
+A named approach of another work is introduced where its name first appears, by what it is and
+whose it is. A name that is not an abbreviation needs no entry in `glossary.tex`.
 An abbreviation, and a key term the reader may want to look up again, also gets an entry in
 `glossary.tex` with a meaning in plain words; write it as `\gls{key}` or `\glspl{key}`, and
 at its definition as `\term{\gls{key}}`. Watch
@@ -93,6 +95,8 @@ prototype implements; keep that status out of the explanation of how the design 
 
 - Begin with what the reader knows and end with what is new, so each sentence leads into the
   next.
+- Follow [references/sentences.md](references/sentences.md) for the shape of each sentence and
+  for the link between sentences.
 - Say who acts: "the analyst extracts the requirements".
 - Use verbs rather than noun phrases ("evaluates", not "performs an evaluation of") and break
   long chains of modifiers.
@@ -106,7 +110,7 @@ prototype implements; keep that status out of the explanation of how the design 
 
 [references/example.md](references/example.md) shows a passage of this report before and after.
 
-## 6. Review in three passes
+## 6. Review in four passes
 
 1. **As the reader.** From the top, at each sentence: is there an unknown word? Does it rely on
    a later section, or on an earlier one the reader may not remember? Which question would the
@@ -114,7 +118,10 @@ prototype implements; keep that status out of the explanation of how the design 
    a reference only adds detail.
 2. **For truth.** Compare every claim with its source, using citing-sources for cited ones.
    Numbers and citations are unchanged, unless the user asked for a correction.
-3. **For machine patterns.** Follow
+3. **For sentences.** Apply [references/sentences.md](references/sentences.md) to every sentence
+   over 25 words and to every sentence that needs a second reading. Then read each paragraph from
+   its start and name the relation of each sentence to the one before.
+4. **For machine patterns.** Follow
    [references/machine-patterns.md](references/machine-patterns.md).
 
 Then build the report, run `python3 scripts/check.py`, and check the changed files for

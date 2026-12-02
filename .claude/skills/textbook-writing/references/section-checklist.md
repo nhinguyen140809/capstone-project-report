@@ -30,7 +30,7 @@ the work.
 - [ ] A definition taken from others is checked in the source: read the passage, cite the page
       or section, and use the sense the report needs. When two sources define the term
       differently, say which sense the report uses. The citation stands at the defining
-      sentence; the glossary has none.
+      sentence, or earlier in the same run of sentences from that source; the glossary has none.
 - [ ] A number, a name or an example that the team made up is written as an illustration, never
       as a result of a source.
 - [ ] A statement about status says what exists and what was measured: implemented, planned,
@@ -39,6 +39,7 @@ the work.
 - [ ] A statement about users, scope, limits or contributions agrees with the other chapters that
       state it.
 - [ ] A gap is a `@need` note, never a guess.
+- [ ] Shape each sentence, and its link to the one before, by [sentences.md](sentences.md).
 - [ ] Follow the machine patterns of [machine-patterns.md](machine-patterns.md).
 
 ## Before the pull request

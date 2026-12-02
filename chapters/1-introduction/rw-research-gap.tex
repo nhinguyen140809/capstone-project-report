@@ -1,12 +1,16 @@
 \subsection{Research Gap and Positioning}
 \label{sec:rw-gap}
 
-Table~\ref{tab:rw-positioning} compares representative studies and this project on five properties.
-They follow from Section~\ref{sec:motivation}: the first two show how much of the process a study covers, the third whether it represents particular groups of people, and the last two how several \glspl{agent} cooperate and how their disagreements are handled, because \glspl{stakeholder} may want different things.
+Table~\ref{tab:rw-positioning} compares representative studies and this project on five properties, which follow from Section~\ref{sec:motivation}.
+The first two show how much of the process a study covers, and the third shows whether it represents particular groups of people.
+The last two show how several \glspl{agent} cooperate and how their disagreements are handled, which matters because \glspl{stakeholder} may want different things.
 \emph{Multi-stage} and \emph{end-to-end} support have the meaning given in Section~\ref{sec:rw-llm-re}.
-\emph{Stakeholder or \gls{persona} modeling} means that the work states how it constructs the \glspl{persona} of \glspl{stakeholder} or end users, or evaluates them; support is partial when an \gls{agent} only receives a \gls{stakeholder} role, for example from a role description and the context of the project.
-\emph{Multi-agent coordination} means that the \glspl{agent} of an approach share \glspl{artifact}, are controlled together, combine their results or interact; exchanges with a system under test, and the \glspl{agent} that only evaluate the approach itself, do not count.
-\emph{Deliberation or negotiation} means that conflicts between requirements, \glspl{stakeholder} or viewpoints are handled through debate or negotiation between \glspl{agent}; support is partial when such conflicts are recorded and settled without that exchange.
+\emph{Stakeholder or \gls{persona} modeling} means that the work states how it constructs the \glspl{persona} of \glspl{stakeholder} or end users, or evaluates them.
+Support is partial when an \gls{agent} only receives a \gls{stakeholder} role, for example from a role description and the context of the project.
+\emph{Multi-agent coordination} means that the \glspl{agent} of an approach share \glspl{artifact}, are controlled together, combine their results or interact.
+Exchanges with a system under test do not count, and neither do the \glspl{agent} that only evaluate the approach itself.
+\emph{Deliberation or negotiation} means that conflicts between requirements, \glspl{stakeholder} or viewpoints are handled through debate or negotiation between \glspl{agent}.
+Support is partial when such conflicts are recorded and settled without that exchange.
 
 % Hidden until the note vibeintent-reference is answered (see rw-llm-re.tex): add its row.
 \begin{table}[H]
@@ -39,17 +43,18 @@ They follow from Section~\ref{sec:motivation}: the first two show how much of th
     \footnotesize Note: \yes{} = explicit support; \partly{} = partial support; \no{} = not reported in the cited work.
 \end{table}
 
-\gls{mare} and iReDev cover the process from end to end, but their \gls{stakeholder} and end-user \glspl{agent} are roles within the process, and the construction and validity of these representations are not the subject of the studies.
-The \gls{persona} studies construct or test \glspl{personaagent}, but none of them covers several activities of requirements engineering.
-\gls{majeval} and \gls{quare} are the two with debate or negotiation, and neither covers the process from end to end.
+\gls{mare} and iReDev cover the process from end to end, but their \gls{stakeholder} and end-user \glspl{agent} are roles within the process.
+The construction and the validity of these representations are not the subject of the two studies.
+The \gls{persona} studies, in contrast, construct or test \glspl{personaagent}, but none of them covers several activities of requirements engineering.
+Only \gls{majeval} and \gls{quare} use debate or negotiation between \glspl{agent}, but neither of them covers the process from end to end.
 The gap is therefore that no reviewed study combines end-to-end requirements engineering with \gls{stakeholder} \glspl{persona} that are constructed by a stated method.
 
 \sysname{}, the system that this project proposes, aims at this combination.
-Its prototype covers elicitation, analysis, \gls{specification} and \gls{validation}.
-It builds \glspl{personaagent} from collected documents, interviews them, and derives a prioritized \gls{backlog}, with its \glspl{agent} running in a defined set of steps that has ways back to earlier ones.
+Its prototype covers elicitation, analysis, \gls{specification} and \gls{validation}: it builds \glspl{personaagent} from collected documents, interviews them, and derives a prioritized \gls{backlog}.
+Its \glspl{agent} work in a defined sequence of steps, which can lead back to earlier steps.
 
-It is weaker in deliberation than \gls{majeval} and \gls{quare}.
-The \gls{agent} that analyzes the interview answers records the conflicts between \glspl{persona}, returns to the interviews when a \gls{persona} can settle one, and asks the user to review the result; the \glspl{personaagent} do not debate with each other.
+\sysname{} is weaker in deliberation than \gls{majeval} and \gls{quare}, because its \glspl{personaagent} do not debate with each other.
+Instead, the \gls{agent} that analyzes the interview answers records the conflicts between \glspl{persona}, returns to the interviews when a \gls{persona} can settle a conflict, and asks the user to review the result.
 
 The table also says nothing about how well each approach works.
-Several reviewed studies report experiments, whereas the contribution of the \glspl{groundedpersona} of this project has not been measured yet; its evaluation is planned.
+Several reviewed studies report experiments, whereas the contribution of the \glspl{groundedpersona} of this project has not been measured yet, and its evaluation is planned.
