@@ -7,19 +7,19 @@ iReDev is a research platform that interviews simulated end users before it writ
 Spec Kit, BMAD-METHOD and Kiro write requirements as the first step of building software with a \term{coding agent}, which is a program that writes program code on request.
 ChatPRD, the third group, is a commercial editor for product documents.
 
-To compare the applications on the same input, the team ran each of them on one test idea, a system for reserving spots in the parking lots of a university campus, called CampusPark.
+To compare the applications on the same input, we ran each of them on one test idea, a system for reserving spots in the parking lots of a university campus, called CampusPark.
 The idea came with a short file of notes from \glspl{stakeholder} of the campus, such as the parking office and the security officers.
 The paragraphs below describe each application, what it produced in this trial and what it left out.
 
 \paragraph{iReDev.}
 iReDev is an open-source research platform that turns a one-line description into a software requirements \gls{specification} through nine steps~\cite{iredevrepo}.
 Five \gls{llm} \glspl{agent} and two human roles carry the description through these steps.
-The first steps hold a customer interview, write a business requirements document and identify the user roles.
+In the first steps, the platform holds a customer interview, writes a business requirements document and identifies the user roles.
 Each role is then interviewed, and the answers lead to a user requirements document and a use-case model.
-The last steps write a system requirements \gls{specification} and a software requirements \gls{specification}, and review the result.
+In the last steps, it writes a system requirements \gls{specification} and a software requirements \gls{specification} and reviews the result.
 The platform runs in a web browser and keeps every generated document in one list, called the artifact pool.
 
-In the trial, the customer interview asked ten questions and offered two \gls{ai}-generated candidate answers to each of them.
+In the trial, the platform asked ten questions in the customer interview and offered two \gls{ai}-generated candidate answers to each of them.
 The platform then identified nine user roles and produced a software requirements \gls{specification} of 953 lines.
 Its review step failed with an error, but the web interface still reported the run as complete.
 The documentation of iReDev describes neither a priority for each requirement nor a link from a requirement back to the interview answer that it comes from~\cite{iredevrepo}.
@@ -45,7 +45,7 @@ However, Spec Kit did not read the notes of the \glspl{stakeholder} supplied in 
 It also wrote a wrong creation date in the header of the specification.
 
 \paragraph{BMAD-METHOD.}
-BMAD-METHOD is an open-source set of \glspl{agent} for agile software development~\cite{bmad2026}, an approach that builds and releases software in small steps~\cite[p.~74]{sommerville2016software}.
+BMAD-METHOD is an open-source set of \glspl{agent} for agile software development~\cite{bmad2026}, an approach in which software is built and released in small steps~\cite[p.~74]{sommerville2016software}.
 Its \glspl{agent} can discuss a question together and show where their viewpoints differ~\cite{bmad2026}.
 Like Spec Kit, BMAD-METHOD has no graphical interface.
 In the trial it first turned the notes of the \glspl{stakeholder} into a source file in which every quote links back to its place in the original notes.
@@ -63,7 +63,7 @@ In the trial Kiro read both the product idea and the notes of the \glspl{stakeho
 It produced 33 requirements in ten categories, a design document with an architecture and a database schema, and 12 tasks.
 Each requirement is marked \texttt{MUST}, \texttt{SHOULD} or \texttt{MAY}, so Kiro ranks the requirements but writes no \glspl{userstory} to rank.
 Each task has acceptance criteria and refers to the requirement that it satisfies.
-The links that the trial found therefore lead from the tasks to the requirements.
+In the trial, we therefore found links only from the tasks to the requirements.
 Figure~\ref{fig:rw-kiro} shows the generated requirements document, the three generated files in the file list on the left and the bar of the three phases above the document.
 
 \begin{figure}[H]
@@ -75,7 +75,7 @@ Figure~\ref{fig:rw-kiro} shows the generated requirements document, the three ge
 
 \paragraph{ChatPRD.}
 ChatPRD is a web-based editor that writes product documents, among them \term{\glspl{prd}}, which state what a product has to do and for whom~\cite{chatprd2026writing}.
-The user describes a product in a chat pane and selects a template, and the system writes a structured document in an editor that keeps every version of it.
+The user describes a product in a chat pane and selects a template, and ChatPRD writes a structured document in an editor that keeps every version of it.
 In the trial ChatPRD produced the most structured document of the five applications.
 The document opened with a summary, business and user goals, and non-goals.
 It then gave eight \glspl{userstory}, functional requirements with the priorities P0 and P1, a user experience in seven steps, success metrics, technical considerations and a plan of four milestones.
