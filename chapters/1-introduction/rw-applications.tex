@@ -11,7 +11,8 @@ To compare the applications on the same input, we ran each of them on one test i
 The idea came with a short file of notes from \glspl{stakeholder} of the campus, such as the parking office and the security officers.
 
 \paragraph{iReDev.}
-iReDev is an open-source research platform that turns a one-line description into a software requirements \gls{specification} through nine steps~\cite{iredevrepo}.
+iReDev is an open-source research platform, which means that its code is public.
+It turns a one-line description into a software requirements \gls{specification} through nine steps~\cite{iredevrepo}.
 Five \gls{llm} \glspl{agent} and two human roles carry the description through these steps.
 In the first steps, the platform holds a customer interview, writes a business requirements document and identifies the user roles.
 Each role is then interviewed, and the answers lead to a user requirements document and a use-case model.
@@ -32,15 +33,14 @@ Figure~\ref{fig:rw-iredev} shows the interface after the run, with the artifact 
 \end{figure}
 
 \paragraph{Spec Kit.}
-Spec Kit is an open-source toolkit, which means that its code is public, and it adds a chain of commands to a coding agent~\cite{speckit2026}.
+Spec Kit is an open-source toolkit that adds a chain of commands to a coding agent~\cite{speckit2026}.
 The commands write a specification, clarify it, plan the design and split the work into tasks.
 Spec Kit has no graphical interface.
-In the trial, it produced a specification of 187 lines.
-\term{\Glspl{userstory}} are short statements of requirements that say who needs something from a system, what that is and, optionally, why~\cite[Sec.~1]{lucassen2016userstories}.
-The specification held five of them, ranked from P1 to P3.
-The specification also held 25 numbered functional requirements and a checklist for its own quality.
-Its acceptance scenarios state the expected result of each story as a given situation, an action and an outcome.
-However, Spec Kit did not read the notes of the \glspl{stakeholder} supplied in the workspace.
+A \term{\gls{userstory}} is a short statement of a requirement that says who needs something from a system, what that is and, optionally, why~\cite[Sec.~1]{lucassen2016userstories}.
+In the trial, Spec Kit produced a specification of 187 lines.
+It contained five \glspl{userstory}, ranked from P1 to P3, 25 numbered functional requirements and a checklist for the quality of the specification.
+Each story has acceptance criteria, the conditions that a result must meet to be accepted, written as a given situation, an action and an outcome.
+However, Spec Kit did not read the notes of the \glspl{stakeholder} supplied in the project folder.
 It also wrote a wrong creation date in the header of the specification.
 
 \paragraph{BMAD-METHOD.}
@@ -50,15 +50,14 @@ Like Spec Kit, BMAD-METHOD has no graphical interface.
 In the trial, it first turned the notes of the \glspl{stakeholder} into a source file in which every quote links back to its place in the original notes.
 From this file it produced a product document for the whole initiative, with eleven objectives and five epics, which are large features that are later split into \glspl{userstory}.
 Each epic cites the notes that motivated it, so the links back to the notes stop at the level of epics.
-The run stopped at this product document, without \glspl{userstory} and without acceptance criteria, the conditions that a result must meet to be accepted.
+The run stopped at this product document, without \glspl{userstory} and without acceptance criteria.
 
 \paragraph{Kiro.}
 Kiro is a development tool that writes requirements, a design and a list of tasks in successive phases~\cite{kiro2026specs}.
-It runs as an integrated development environment with an added chat pane.
-An integrated development environment is a desktop program in which developers write and run code.
+It is an integrated development environment, a desktop program in which developers write and run code, with an added chat pane.
 In the chat pane the user describes the feature, answers clarifying questions and approves each document before the next phase starts.
 
-In the trial, Kiro read both the product idea and the notes of the \glspl{stakeholder} from the workspace.
+In the trial, Kiro read both the product idea and the notes of the \glspl{stakeholder} from the project folder.
 It produced 33 requirements in ten categories, a design document with an architecture and a database schema, and 12 tasks.
 Each requirement is marked \texttt{MUST}, \texttt{SHOULD} or \texttt{MAY}, so Kiro ranks the requirements but writes no \glspl{userstory} to rank.
 Each task has acceptance criteria and refers to the requirement that it satisfies.
@@ -142,7 +141,7 @@ Table~\ref{tab:rw-app-strengths} adds, for each application, its main strength a
         \hline
         iReDev & Turns a one-line description into a specification through nine steps, with simulated end-user interviews, a web interface and an artifact pool~\cite{iredevrepo} & Builds its end users from role descriptions, not from domain documents; no prioritized \gls{backlog}; in the trial its review step failed and the interface still reported success \\
         \hline
-        Spec Kit & Ranks each user story and checks that the specification, the plan and the tasks agree~\cite{speckit2026} & Has no graphical interface; in the trial it did not read the notes of the stakeholders supplied in the workspace \\
+        Spec Kit & Ranks each user story and checks that the specification, the plan and the tasks agree~\cite{speckit2026} & Has no graphical interface; in the trial it did not read the notes of the stakeholders supplied in the project folder \\
         \hline
         BMAD-METHOD & Notes made from source material link each claim to its place in the original~\cite{bmad2026} & Has no graphical interface; the differences it brings out are between its own \glspl{agent}; in the trial it stopped at the product document and produced no stories or acceptance criteria \\
         \hline
