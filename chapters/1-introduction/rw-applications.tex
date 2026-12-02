@@ -3,13 +3,12 @@
 
 This subsection compares five applications that use \gls{ai} to write requirements or to interview \glspl{personaagent}.
 They fall into three groups.
-iReDev is a research platform that interviews simulated end users before it writes a \gls{specification}.
-Spec Kit, BMAD-METHOD and Kiro write requirements as the first step of building software with a \term{coding agent}, which is a program that writes program code on request.
-ChatPRD, the third group, is a commercial editor for product documents.
+The first is iReDev, a research platform that interviews simulated end users before it writes a \gls{specification}.
+The second consists of Spec Kit, BMAD-METHOD and Kiro, which write requirements as the first step of building software with a \term{coding agent}, a program that writes program code on request.
+The third contains only ChatPRD, a commercial editor for product documents.
 
-To compare the applications on the same input, we ran each of them on one test idea, a system for reserving spots in the parking lots of a university campus, called CampusPark.
+To compare the applications on the same input, we ran each of them on one test idea, CampusPark, a system for reserving spots in the parking lots of a university campus.
 The idea came with a short file of notes from \glspl{stakeholder} of the campus, such as the parking office and the security officers.
-The paragraphs below describe each application, what it produced in this trial and what it left out.
 
 \paragraph{iReDev.}
 iReDev is an open-source research platform that turns a one-line description into a software requirements \gls{specification} through nine steps~\cite{iredevrepo}.
@@ -36,7 +35,7 @@ Figure~\ref{fig:rw-iredev} shows the interface after the run, with the artifact 
 Spec Kit is an open-source toolkit, which means that its code is public, and it adds a chain of commands to a coding agent~\cite{speckit2026}.
 The commands write a specification, clarify it, plan the design and split the work into tasks.
 Spec Kit has no graphical interface.
-In the trial it produced a specification of 187 lines.
+In the trial, it produced a specification of 187 lines.
 \term{\Glspl{userstory}} are short statements of requirements that say who needs something from a system, what that is and, optionally, why~\cite[Sec.~1]{lucassen2016userstories}.
 The specification held five of them, ranked from P1 to P3.
 The specification also held 25 numbered functional requirements and a checklist for its own quality.
@@ -48,7 +47,7 @@ It also wrote a wrong creation date in the header of the specification.
 BMAD-METHOD is an open-source set of \glspl{agent} for agile software development~\cite{bmad2026}, an approach in which software is built and released in small steps~\cite[p.~74]{sommerville2016software}.
 Its \glspl{agent} can discuss a question together and show where their viewpoints differ~\cite{bmad2026}.
 Like Spec Kit, BMAD-METHOD has no graphical interface.
-In the trial it first turned the notes of the \glspl{stakeholder} into a source file in which every quote links back to its place in the original notes.
+In the trial, it first turned the notes of the \glspl{stakeholder} into a source file in which every quote links back to its place in the original notes.
 From this file it produced a product document for the whole initiative, with eleven objectives and five epics, which are large features that are later split into \glspl{userstory}.
 Each epic cites the notes that motivated it, so the links back to the notes stop at the level of epics.
 The run stopped at this product document, without \glspl{userstory} and without acceptance criteria, the conditions that a result must meet to be accepted.
@@ -59,7 +58,7 @@ It runs as an integrated development environment with an added chat pane.
 An integrated development environment is a desktop program in which developers write and run code.
 In the chat pane the user describes the feature, answers clarifying questions and approves each document before the next phase starts.
 
-In the trial Kiro read both the product idea and the notes of the \glspl{stakeholder} from the workspace.
+In the trial, Kiro read both the product idea and the notes of the \glspl{stakeholder} from the workspace.
 It produced 33 requirements in ten categories, a design document with an architecture and a database schema, and 12 tasks.
 Each requirement is marked \texttt{MUST}, \texttt{SHOULD} or \texttt{MAY}, so Kiro ranks the requirements but writes no \glspl{userstory} to rank.
 Each task has acceptance criteria and refers to the requirement that it satisfies.
@@ -76,9 +75,8 @@ Figure~\ref{fig:rw-kiro} shows the generated requirements document, the three ge
 \paragraph{ChatPRD.}
 ChatPRD is a web-based editor that writes product documents, among them \term{\glspl{prd}}, which state what a product has to do and for whom~\cite{chatprd2026writing}.
 The user describes a product in a chat pane and selects a template, and ChatPRD writes a structured document in an editor that keeps every version of it.
-In the trial ChatPRD produced the most structured document of the five applications.
-The document opened with a summary, business and user goals, and non-goals.
-It then gave eight \glspl{userstory}, functional requirements with the priorities P0 and P1, a user experience in seven steps, success metrics, technical considerations and a plan of four milestones.
+In the trial, the document of ChatPRD opened with a summary, business and user goals, and non-goals.
+It then contained eight \glspl{userstory}, functional requirements with the priorities P0 and P1, a user experience in seven steps, success metrics, technical considerations and a plan of four milestones.
 The priorities rank the functional requirements, whereas the \glspl{userstory} have none.
 ChatPRD produced no acceptance criteria for individual requirements.
 Figure~\ref{fig:rw-chatprd} shows the generated \gls{prd} in the editor, with the chat pane on the left and the document on the right.
@@ -129,7 +127,6 @@ Conflicts between these needs are also to be found, and the result is to be a re
     \footnotesize Note: \yes{} = described and confirmed by trial; \partly{} = partial, as defined above; \no{} = not found in the trial or the documentation.
 \end{table}
 
-The table shows where the applications differ from this project.
 All five write a requirements document, but only iReDev interviews \glspl{personaagent}, and none of the five draws its \glspl{persona} from documents.
 Table~\ref{tab:rw-app-strengths} adds, for each application, its main strength and its main weakness for the purpose of this project.
 
@@ -156,12 +153,12 @@ Table~\ref{tab:rw-app-strengths} adds, for each application, its main strength a
     \end{tabularx}
 \end{table}
 
-The applications have strengths that this project does not aim at.
+The applications have strengths that are outside the scope of this project.
 Kiro checks the requirements for inconsistencies and gaps, Spec Kit checks that the specification, the plan and the tasks agree, and ChatPRD offers templates and a version history inside a web editor.
-For the purpose of this project, their weakness lies in where the requirements come from.
+For this project, their main limitation is the source of the requirements.
 The one application that interviews, iReDev, builds its interviewees from role descriptions rather than from documents about the domain.
-The four that write well-structured requirements interview nobody, so they take the needs only from their user and from the files that the user supplies.
+The other four conduct no interviews, so they take the needs only from their user and from the files that the user supplies.
 None of the five therefore combines interviews of \glspl{personaagent} grounded in documents with the writing of a prioritized requirements document.
-This project aims to connect the two.
+This project aims to combine interviews of grounded \glspl{persona} with the writing of a prioritized requirements document.
 Its prototype stops at a prioritized \gls{backlog} and has not been compared with these applications in an experiment.
-Section~\ref{sec:rw-gap} compares the research behind such systems and states the gap in the same terms.
+Section~\ref{sec:rw-gap} compares representative studies and states the gap in the same terms.
