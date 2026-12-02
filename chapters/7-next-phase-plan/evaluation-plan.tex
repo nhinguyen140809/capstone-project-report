@@ -1,0 +1,151 @@
+\section{Evaluation Plan}
+\label{sec:eval-plan}
+
+The specialized project built the framework and a prototype, but it did not measure how well the framework works.
+The evaluation of the capstone phase will measure it, by running the prototype and simpler methods on the same product ideas and comparing their results.
+This section describes the questions of the evaluation, its scenarios, the compared methods and their variants, the measures, the setup of the runs, the analysis and the threats to validity.
+
+\subsection{Evaluation Questions}
+\label{sec:eval-questions}
+
+% @need research-questions
+% kind: content
+% priority: high
+% need: the research questions of the project, with a label that this section can reference
+% why: the evaluation refines the first research question, which is not yet stated on this branch
+% ask: In which section of Chapter 1 will the research questions be stated?
+% cover: the research questions created with \defid{rq}{...}, so that this section can replace
+%   the quoted question with \ref{rq:...}
+% checked: chapters 1 to 8 on main
+% owner: team
+% @end
+The evaluation answers the first research question of the project: to what extent can several \glspl{personaagent} with different perspectives contribute to the elicitation and refinement of requirements?
+This question is too broad to measure directly, so it is divided into four evaluation questions:
+\begin{description}[nosep]
+    \item[\defid{evq}{coverage} (coverage and diversity)] Do several \glspl{personaagent} find a wider range of requirements than elicitation from a single perspective, or than writing the requirements directly from the idea?
+    \item[\defid{evq}{grounding} (grounding)] Do \glspl{groundedpersona} lead to more relevant and more varied requirements than \glspl{persona} that a model writes from the idea alone?
+    \item[\defid{evq}{quality} (quality)] Are the \gls{specification} and the \gls{backlog} of better quality than those of the other methods?
+    \item[\defid{evq}{cost} (cost)] What does each method cost in tokens, money and time, for a whole run and for each \gls{agent} role?
+\end{description}
+
+\subsection{Scenarios}
+\label{sec:eval-scenarios}
+
+The evaluation will use eight product scenarios written by the team (Table~\ref{tab:eval-scenarios}).
+Each scenario gives a product idea in one sentence, together with its context, constraints, goals and the items in its scope.
+Every method receives exactly the same scenario, so that a difference between two results comes from the methods and not from their input.
+The scenarios differ in the factors that are expected to affect elicitation: the domain, the number of \gls{stakeholder} types, the ambiguity of the idea and the risks involved, such as privacy, safety or financial integrity.
+Published cases of earlier frameworks, such as \gls{mare}~\cite{mare2024} and iReDev~\cite{jin2026iredev}, may be added, so that the results can be related to the results of these studies.
+
+\begin{table}[H]
+    \centering
+    \caption{Scenarios of the planned evaluation.}
+    \label{tab:eval-scenarios}
+    \begin{tabularx}{\linewidth}{|X|l|c|c|}
+        \hline
+        \textbf{Scenario} & \textbf{Domain} & \textbf{\Gls{stakeholder} types} & \textbf{Ambiguity} \\
+        \hline
+        Shared \acrshort{it} incident response hub & Information technology & 5 & Medium \\
+        Outpatient care coordination & Healthcare & 5 & Medium \\
+        Small-business bookkeeping assistant & Finance & 4 & Medium \\
+        Course assignment feedback platform & Education & 4 & Low \\
+        Used-goods marketplace with returns & E-commerce & 5 & Medium \\
+        Municipal permit application portal & Public services & 5 & High \\
+        Electric fleet charging coordinator & Transportation & 5 & High \\
+        Inclusive employee onboarding & Human resources & 5 & Medium \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Compared Methods and Variants}
+\label{sec:eval-methods}
+
+The evaluation compares four methods on the same scenarios.
+Each method adds one factor to the method before it, so that a comparison of two neighbors shows the effect of that factor:
+\begin{itemize}
+    \item \textbf{Direct prompting.}
+        One \gls{llm} call writes the requirements and the \gls{backlog} from the scenario, which shows what elicitation adds at all.
+    \item \textbf{Single agent.}
+        One \gls{agent} interviews a single generic user and then writes the \gls{specification} and the \gls{backlog}, which isolates the effect of several perspectives.
+    \item \textbf{Multi-agent, ungrounded.}
+        The full workflow runs with \glspl{persona} that a model writes from the idea alone, which isolates the effect of grounding.
+    \item \textbf{Multi-agent, grounded.}
+        The full workflow runs with \glspl{groundedpersona}, which is the method that this project proposes.
+\end{itemize}
+
+Variants of the proposed method show how much each of its settings matters.
+A variant changes one setting of a run and keeps the others at their default values, which the prototype sets as follows:
+\begin{itemize}
+    \item the number of interviewed \glspl{persona}, from 1 to 10, by default 3;
+    \item the largest number of questions in one interview, from 1 to 20, by default 6;
+    \item the largest number of review rounds after which the results may be revised, from 0 to 5, by default 2;
+    \item the number of documents that the research keeps as evidence, from 1 to 10, by default 3.
+\end{itemize}
+The main variant changes the number of interviewed \glspl{persona} to 1, 3, 5 and 7.
+It is hypothesized that the range of requirements grows with the number of \glspl{persona} and then levels off, while the cost grows with every \gls{persona}, so this variant shows where more \glspl{persona} stop paying off.
+A variant with no review round shows what the revision of the results adds.
+
+% @need variant-budget
+% kind: decision
+% priority: medium
+% need: which variants run, and on how many scenarios and runs
+% why: the variants multiply the number of runs and their cost
+% ask: Will all four settings be varied, and on all eight scenarios or on a subset?
+% suggest: the number of personas and the review rounds first, on four scenarios with three runs
+%   each (one per level of ambiguity, plus one with five stakeholder types)
+% owner: team
+% @end
+
+\subsection{Measures}
+\label{sec:eval-measures}
+
+Each evaluation question is answered with its own measures.
+For \ref{evq:coverage} and \ref{evq:grounding}, the evaluation counts the distinct requirements of a run, the \glspl{latentneed} among them and the \gls{stakeholder} types that they cover.
+It also measures how widely the requirements spread over the space of possible requirements.
+For this measure, every requirement is turned into an embedding, a list of numbers that places texts with a similar meaning close together.
+The spread of these embeddings is then measured by their mean distance to their center and by the volume of the smallest convex shape that contains them, as in Elicitron~\cite{ataei2025elicitron}.
+The Vendi Score adds the effective number of distinct requirements, which is the number of completely different requirements that would give the same diversity~\cite{friedman2023vendi}.
+
+For \ref{evq:quality}, every requirement of the \gls{specification} is rated against the quality characteristics of the standard \gls{iso}/\gls{iec}/\gls{ieee} 29148~\cite{iso29148}, such as being unambiguous and verifiable.
+Every \gls{userstory} is rated against the \acrshort{invest} criteria, which ask whether a story is independent, negotiable, valuable, estimable, small and testable~\cite{wake2003invest}.
+Each characteristic and criterion is scored from 1 to 5 by an \term{\gls{llm} judge}, a model that is asked to rate the output of other models with a detailed rubric~\cite{zheng2023llmjudge}.
+Such judges tend to prefer longer answers, and some have been observed to favor answers of their own model, although the evidence for the second bias is not conclusive~\cite{zheng2023llmjudge}.
+The judge will therefore use a model that differs from the models that write the results.
+Two human raters will also rate a sample of the results with the same rubric, and their agreement with the judge decides whether the scores of the judge can be trusted.
+
+For \ref{evq:cost}, the prototype already records the tokens, the cost and the duration of every step of a run.
+These records give the cost of each run and of each \gls{agent} role without any further measurement.
+
+\subsection{Setup and Analysis}
+\label{sec:eval-setup}
+
+All methods will run through one \term{evaluation harness}, a program that runs each method on each scenario in the same way and with the same models.
+The harness runs the workflow of the prototype without its web application, and it answers each checkpoint with a fixed review policy instead of a person.
+For every run, it writes one record with the steps, the usage and the produced documents.
+The measures are computed afterwards from these records, so that a measure or a rubric can change without running the methods again.
+The configuration of every run, which includes the model of each \gls{agent} role and the settings listed in Section~\ref{sec:eval-methods}, is fixed before the runs and stored with each record.
+
+% @need harness-diagram
+% kind: content
+% priority: medium
+% need: a component diagram of the evaluation harness, drawn with draw.io
+% why: the draft branch has this diagram only in TikZ, which the rules of the report no longer
+%   allow; a reader understands the harness faster from a diagram
+% ask: Should the harness diagram be redrawn for this section, or shown in the system design?
+% owner: team
+% @end
+
+The same scenario can give different results in two runs, because the models do not always produce the same output.
+Each method will therefore run several times on each scenario, and every measure is reported with its mean and its standard deviation over these runs.
+The proposed method is compared with each other method in pairs, on the same scenarios.
+Because there are only eight scenarios, the differences are tested with a paired test that does not assume a normal distribution, and each difference is reported with an effect size, which states how large it is.
+
+\subsection{Threats to Validity}
+\label{sec:eval-threats}
+
+Several factors can limit what the evaluation shows, and the plan addresses each of them.
+The bias of an \gls{llm} judge is handled by a judge model of another family and by the comparison with the human raters.
+The models may have seen published scenarios during their training, which would favor methods that rely on what the model already knows, so the evaluation relies mainly on new scenarios.
+The results vary between runs, which is why every method is run several times.
+A measure of spread shows how varied the requirements are but not whether they are relevant, so it is read together with the quality scores.
+Finally, the documents that the search finds change over time and differ between domains, so the documents of every run are stored with its record.
