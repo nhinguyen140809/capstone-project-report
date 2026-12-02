@@ -11,6 +11,7 @@ Support is partial when an \gls{agent} only receives a \gls{stakeholder} role, f
 Exchanges with a system under test do not count, and neither do the \glspl{agent} that only evaluate the approach itself.
 \emph{Deliberation or negotiation} means that conflicts between requirements, \glspl{stakeholder} or viewpoints are handled through debate or negotiation between \glspl{agent}.
 Support is partial when such conflicts are recorded and settled without that exchange.
+iReDev appears in this table and in Table~\ref{tab:rw-applications}, but the two tables judge it from different records: this one from its paper, the other from its repository and a trial.
 
 % Hidden until the note vibeintent-reference is answered (see rw-llm-re.tex): add its row.
 \begin{table}[H]
@@ -48,6 +49,7 @@ The construction and the validity of these representations are not the subject o
 The \gls{persona} studies, in contrast, construct or test \glspl{personaagent}, but none of them covers several activities of requirements engineering.
 Only \gls{majeval} and \gls{quare} use debate or negotiation between \glspl{agent}, but neither of them covers the process from end to end.
 The gap is therefore that no reviewed study combines end-to-end requirements engineering with \gls{stakeholder} \glspl{persona} that are constructed by a stated method.
+The similar applications of Section~\ref{sec:rw-applications} show the same gap in practice, because none of them interviews \glspl{personaagent} grounded in documents and then writes a prioritized requirements document.
 
 \sysname{}, the system that this project proposes, aims at this combination.
 Its prototype covers elicitation, analysis, \gls{specification} and \gls{validation}: it builds \glspl{personaagent} from collected documents, interviews them, and derives a prioritized \gls{backlog}.
@@ -55,6 +57,7 @@ Its \glspl{agent} work in a defined sequence of steps, which can lead back to ea
 
 \sysname{} is weaker in deliberation than \gls{majeval} and \gls{quare}, because its \glspl{personaagent} do not debate with each other.
 Instead, the \gls{agent} that analyzes the interview answers records the conflicts between \glspl{persona}, returns to the interviews when a \gls{persona} can settle a conflict, and asks the user to review the result.
+For this reason, Table~\ref{tab:rw-applications} marks the finding of \gls{stakeholder} conflicts as supported, whereas this table marks deliberation as partial.
 
 The table also says nothing about how well each approach works.
 Several reviewed studies report experiments, whereas the contribution of the \glspl{groundedpersona} of this project has not been measured yet, and its evaluation is planned.
