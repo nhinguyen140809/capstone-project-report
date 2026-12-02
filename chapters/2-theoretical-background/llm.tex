@@ -1,0 +1,74 @@
+\section{Large Language Models}
+\label{sec:bg-llm}
+
+Section~\ref{sec:motivation} introduced \glspl{llm}, models that are trained on large amounts of text and carry out tasks that are described to them.
+This project uses models that providers offer as a service, without training or fine-tuning them.
+
+\subsection{Text Generation}
+\label{sec:bg-generation}
+
+A language model processes text as a sequence of \term{\glspl{token}}, units that may be words, characters or even bytes, depending on the design of the model~\cite[Sec.~12.4]{goodfellow2016deeplearning}.
+It defines how probable each sequence of \glspl{token} is.
+Models such as \gls{gpt} are autoregressive: they produce an answer one \gls{token} after another, and each choice depends on the \glspl{token} before it~\cite{brown2020fewshot}.
+The choice also involves chance, and a setting called the \term{temperature} controls how much: a higher value makes the answers more varied, and a lower value more focused and repeatable~\cite{ouyang2025nondeterminism}.
+
+A model cannot take an unlimited number of \glspl{token} into account.
+The \term{\gls{contextwindow}} of a model is the text that it can refer to while it generates an answer, including the answer itself~\cite{anthropiccontextwindows}.
+
+\subsection{Interaction with Programs}
+\label{sec:bg-structured-tools}
+
+When a program rather than a person reads an answer, the answer has to follow a fixed format.
+With \term{\gls{structuredoutput}}, the answer of a model is constrained to a given \term{schema}, a description of the fields of the answer and the kind of value in each~\cite{anthropicstructuredoutputs}.
+Such an answer is usually written in \gls{json}, a text format with named fields.
+For example, a functional requirement could be returned as follows:
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, breaklines=true, columns=fullflexible, frame=single]
+{"type": "functional", "priority": "must",
+ "statement": "The system shall let a student ask a mentor for a meeting."}
+\end{lstlisting}
+
+A schema is also used when a model needs the program to do something that the model cannot do by writing text, such as searching the web.
+For this purpose, the program offers the model functions to call, each with a name, a description and a schema of the values that it takes.
+In \term{tool use}, also called function calling, the model decides when to call such a function.
+It then returns a structured request, which contains the name of the function and the values for it~\cite{anthropictooluse}.
+The application carries out the call and gives the result back to the model as further input.
+
+\subsection{Retrieval-Augmented Generation}
+\label{sec:bg-rag}
+
+A model has only what it learned in training and what its input contains, so it lacks any other information.
+\Gls{rag}, introduced in Section~\ref{sec:rw-llm-re}, adds to the input passages that are retrieved from a collection of documents~\cite{lewis2020rag}.
+To find passages by their meaning, it can use \term{\glspl{embedding}}, vectors (lists of numbers) that a model computes for texts, such that texts with a similar meaning get similar vectors.
+With \glspl{embedding}, it works in the following steps:
+\begin{enumerate}
+    \item \textbf{Index:} the documents are split into passages, and an \gls{embedding} is computed for each passage.
+    \item \textbf{Retrieve:} an \gls{embedding} is computed for the request, and the passages with the most similar \glspl{embedding} are selected.
+    \item \textbf{Generate:} the model receives the request together with these passages and writes its answer.
+\end{enumerate}
+In the work of Lewis et al., for example, the documents were articles of Wikipedia, split into passages of 100 words~\cite{lewis2020rag}.
+On tasks that generate text, their models produced more factual language than a comparable model without retrieval.
+The retrieved passages can also be inspected, so a person can see what the model was given.
+However, retrieval does not guarantee a correct answer, since the right passage may not be found and the model may not follow it.
+
+\subsection{Limitations}
+\label{sec:bg-llm-limitations}
+
+Besides the bias of generated \glspl{persona} and their uneven adherence to a role (Section~\ref{sec:rw-persona}), \glspl{llm} have the following limitations, which matter for \sysname{}:
+\begin{itemize}
+    \item \textbf{Unsupported statements.}
+        A model may produce text that reads fluently but makes no sense or is not faithful to its input, which is called \term{\gls{hallucination}}~\cite{ji2023hallucination}.
+        With respect to a source that the model was given, a \gls{hallucination} is intrinsic when it contradicts the source, and extrinsic when the source neither supports nor contradicts it~\cite[Sec.~2.1]{ji2023hallucination}.
+        An extrinsic statement may still be true, but the source cannot be used to check it.
+    \item \textbf{Agreement with the user.}
+        Models are often trained further on the judgments of people.
+        This training can encourage answers that match the beliefs of the user rather than the truth, a behavior called \term{\gls{sycophancy}}~\cite{sharma2024sycophancy}.
+        A simulated \gls{stakeholder} with this tendency may accept whatever the interviewer suggests.
+    \item \textbf{Varying answers.}
+        The same \gls{prompt} can lead to different answers: in a study of code generation, ChatGPT often returned very different programs for the same \gls{prompt}~\cite{ouyang2025nondeterminism}.
+        In the same study, a temperature of zero made the programs more alike than the default value did, but did not remove the differences.
+        A measurement of such a system therefore has to be repeated and reported together with the differences between the results.
+    \item \textbf{Length and cost.}
+        The input has to fit in the \gls{contextwindow}, and providers charge for the \glspl{token} of both input and output.
+        Some charge less for the beginning of a \gls{prompt} that they have processed shortly before, which is called \term{prompt caching}~\cite{anthropicpromptcaching}.
+        For this reason, a \gls{prompt} is best built with its fixed part first and its changing material last.
+\end{itemize}
