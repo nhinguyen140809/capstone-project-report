@@ -13,10 +13,11 @@
 \newcommand{\ifglossaryprinted}[1]{\@ifundefined{r@tab:glossary}{}{#1}}
 \makeatother
 
-% Numbered table "0.x" with a "(continued)" mark on the following pages.
+% Numbered table "0.x" with a "(continued)" mark on the following pages. The two column widths plus
+% the padding and rules of the columns add up to the text width.
 \newglossarystyle{report}{%
     \renewenvironment{theglossary}{%
-        \begin{longtable}{|>{\raggedright\arraybackslash}p{0.25\linewidth}|p{0.65\linewidth}|}%
+        \begin{longtable}{|>{\raggedright\arraybackslash}p{0.2\linewidth}|p{\dimexpr0.8\linewidth-4\tabcolsep-3\arrayrulewidth\relax}|}%
             \caption{Abbreviations and terms used in the report.}\label{tab:glossary}\\
             \hline \textbf{Term} & \textbf{Meaning} \\ \hline
             \endfirsthead
