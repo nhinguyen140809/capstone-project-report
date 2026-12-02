@@ -36,7 +36,7 @@ requirements engineering agents, and the README. A term marked "to confirm" was 
 
 | Code term | Meaning in the code | Short form in the report | Full form (first use and glossary) |
 |---|---|---|---|
-| workflow | The definition of the fixed sequence of steps that the agents carry out, from the product idea to the backlog, drawn as a graph | the workflow of the system | the fixed sequence of steps that the agents of the system carry out |
+| workflow | The definition of the steps that the agents carry out and of the moves between them, from the product idea to the backlog, drawn as a graph; a run can return to earlier steps | the workflow of the system | a defined set of steps and of moves between them |
 | run | One execution of the workflow for one product idea, with a status (queued, running, interrupted, succeeded, failed, cancelled) | run | one execution of the workflow, from an idea to its results |
 | node | One unit of the workflow graph, with an agent role; a stage holds one or more nodes | step (for a node that ran) | one action of the workflow, carried out by one agent role |
 | step | A node that ran in a run, with its status, model, notes and produced items | step | one action of an agent in a run |
@@ -57,6 +57,7 @@ requirements engineering agents, and the README. A term marked "to confirm" was 
 | iteration guard (`max_iterations`) | The limit on repeated checks; a run that still fails closes after it | limit on repeated checks | the number of checks after which the run ends even if a problem remains |
 | prompt | The versioned instructions of an agent role | prompt | the text that tells the model of an agent what to do (glossary entry exists) |
 | project, thread | A project owns threads and artifacts. A thread is one conversation of a project: its messages are in order, each written by the user, an agent (with its role) or the system, and may point to artifacts and items. The chat also shows the notes of the steps of a run between the messages; the notes belong to steps, not to the thread (`features/threads`, `run/entities/work`) | project, conversation | one conversation between the user and the agents about a project, made of messages |
+| intent router | An agent that reads the waiting messages of the user and chooses the step that handles them; every run starts with it (read in `definition.v2.json`) | intent routing | the step in which an agent reads a message of the user and decides which step handles it |
 | sink, port, protocol, repository, router, schema | Parts of the software architecture | none | only in the implementation chapter, with a gloss |
 
 ## Ordinary words that the code also uses
@@ -74,7 +75,7 @@ it; if it means the everyday sense, make sure the sentence cannot be read the ot
 | stage | a part of the workflow | "phase" for a period of the project |
 | agent | a model with one role (glossary entry exists) | do not use for a person or a program of another kind |
 | backlog | the ordered list of features and tasks (glossary entry exists) | not "list of work" |
-| workflow | the system's fixed sequence of steps | for a product that is compared, "its steps" or its own term with a gloss |
+| workflow | the defined steps of the system and the moves between them | for a product that is compared, "its steps" or its own term with a gloss |
 
 ## Products named by the sources
 

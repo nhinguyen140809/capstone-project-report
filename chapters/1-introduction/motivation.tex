@@ -21,7 +21,7 @@ This project applies \acrfull{ai} to requirements engineering.
 In general, \acrshort{ai} refers to machine-based systems that produce outputs such as predictions, recommendations or decisions for a given set of objectives~\cite[p.~1]{nist2023airmf}.
 \term{\Glspl{llm}}, in particular, are models that are trained on very large amounts of text and can carry out a task that is described to them in natural language~\cite{brown2020fewshot}.
 Such models have been applied to requirements engineering, for example to conduct elicitation interviews~\cite{korn2025llmrei}.
-An \term{\gls{agent}} is a program in which such a model plays one role, such as analyst, and acts on the messages and documents that it receives~\cite{wang2024agentsurvey}.
+An \term{\gls{agent}} is a program in which an \gls{llm} plays one role, such as analyst, and acts on the messages and documents that it receives~\cite{wang2024agentsurvey}.
 Several studies have built such \glspl{agent}.
 A \term{\gls{maframework}} divides a task among several of them.
 
@@ -42,8 +42,8 @@ Recent \glspl{maframework} for requirements engineering give their \glspl{agent}
 Another framework lets \glspl{agent} negotiate the conflicts between quality requirements, such as security and performance~\cite{cheng2026quare}.
 The \glspl{agent} of the first two frameworks work on shared \term{\glspl{artifact}}, the documents and diagrams that they produce, such as a requirements \gls{specification}~\cite{mare2024, jin2026iredev}.
 The roles of these \glspl{agent} mostly follow the tasks of the engineering process.
-What such an \gls{agent} does is set by its \term{\gls{prompt}}, the text that tells its model what to do.
-In these frameworks, such a \gls{prompt} describes a function more than a particular group of people.
+What each of these \glspl{agent} does is set by its \term{\gls{prompt}}, the text that tells its model what to do.
+In these frameworks, the \gls{prompt} describes a function more than a particular group of people.
 It is therefore hypothesized that such \glspl{agent} may miss expectations that \glspl{stakeholder} leave unsaid, needs that are specific to a domain, and unusual cases.
 
 A particular group of people can be described by \term{\glspl{persona}}, fictional characters that represent groups of the target users of a product~\cite{pruitt2003personas}.
@@ -61,7 +61,7 @@ In practice, however, \glspl{persona} remain difficult to use.
 Practitioners count the following among the main challenges: the professional skills that \glspl{persona} require, and the time and money that \glspl{persona} take under project pressure~\cite{wang2025practitioners}.
 The adoption of \glspl{persona} also differs between companies and projects, and \gls{persona} descriptions often leave out some human aspects.
 \Glspl{agent} built on \glspl{llm} offer an alternative, since they can act as diverse users and be interviewed at a large scale~\cite{ataei2025elicitron}.
-The \glspl{persona} that such a model writes can, however, introduce systematic biases into later tasks~\cite{li2025generatedpersonas}.
+The \glspl{persona} that an \gls{llm} writes can, however, introduce systematic biases into later tasks~\cite{li2025generatedpersonas}.
 Models also differ considerably in how faithfully they stay in an assigned \gls{persona}~\cite{samuel2025personagym}.
 
 A \term{\gls{groundedpersona}} is a \gls{persona} that is based on statements found in documents about the domain, such as surveys or forum discussions.
@@ -104,4 +104,3 @@ The system aims to give these users a first \gls{specification} and a prioritize
 It also aims to show which interview answers and documents each requirement comes from.
 A further aim is that a user who wants to check the intermediate results can correct them before later steps build on them.
 The results of the system are a starting point for work with real \glspl{stakeholder} and do not replace it, because the interviewed \glspl{persona} are simulated and depend on the documents that are found.
-In addition, the quality of the results has not been measured yet, and an evaluation is planned for the next phase of the project.
