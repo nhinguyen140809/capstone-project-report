@@ -32,6 +32,9 @@ passage, leave it as it is, list it and ask.
   cannot be found, put a `@need` note at the place (CLAUDE.md, Missing content), and keep a list
   of what could not be checked.
 - The notes already there (`python3 scripts/check.py --notes`): write the answered ones first.
+- For a passage about the system: [references/code-vocabulary.md](references/code-vocabulary.md),
+  which lists the words that the code uses as terms (work, run, step, item) and how the report
+  words them.
 
 ## 2. State the goal
 
