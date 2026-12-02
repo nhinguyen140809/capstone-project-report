@@ -37,7 +37,7 @@ team considered.
     \end{tabularx}
 \end{table}
 
-The team chose the daily job because only it can send a message on a later day without slowing
+We chose the daily job because only it can send a message on a later day without slowing
 the librarian down. In exchange, a job that fails delays every reminder of that day, so each run
 is recorded and a missed run is repeated at the next start. The prototype does not send
 reminders yet.

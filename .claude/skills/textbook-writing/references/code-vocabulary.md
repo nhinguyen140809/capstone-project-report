@@ -36,7 +36,7 @@ requirements engineering agents, and the README. A term marked "to confirm" was 
 
 | Code term | Meaning in the code | Short form in the report | Full form (first use and glossary) |
 |---|---|---|---|
-| workflow | The definition of the fixed sequence of steps that the agents carry out, from the product idea to the backlog, drawn as a graph | the workflow of the system | the fixed sequence of steps that the agents of the system carry out |
+| workflow | The definition of the steps that the agents carry out and of the moves between them, from the product idea to the backlog, drawn as a graph; a run can return to earlier steps | the workflow of the system | a defined set of steps and of moves between them |
 | run | One execution of the workflow for one product idea, with a status (queued, running, interrupted, succeeded, failed, cancelled) | run | one execution of the workflow, from an idea to its results |
 | node | One unit of the workflow graph, with an agent role; a stage holds one or more nodes | step (for a node that ran) | one action of the workflow, carried out by one agent role |
 | step | A node that ran in a run, with its status, model, notes and produced items | step | one action of an agent in a run |
@@ -75,7 +75,7 @@ it; if it means the everyday sense, make sure the sentence cannot be read the ot
 | stage | a part of the workflow | "phase" for a period of the project |
 | agent | a model with one role (glossary entry exists) | do not use for a person or a program of another kind |
 | backlog | the ordered list of features and tasks (glossary entry exists) | not "list of work" |
-| workflow | the system's fixed sequence of steps | for a product that is compared, "its steps" or its own term with a gloss |
+| workflow | the defined steps of the system and the moves between them | for a product that is compared, "its steps" or its own term with a gloss |
 
 ## Products named by the sources
 

@@ -35,9 +35,12 @@ the work.
       as a result of a source.
 - [ ] A statement about status says what exists and what was measured: implemented, planned,
       demonstrated and evaluated are not interchangeable. What a demonstration covers is stated
-      as it is.
+      as it is. It stands only where SKILL.md, "Where the status of the work is stated", places
+      it.
 - [ ] A statement about users, scope, limits or contributions agrees with the other chapters that
       state it.
+- [ ] A choice of the team is written with "we", not "the team ... it" (SKILL.md, "Which
+      person to write in").
 - [ ] A gap is a `@need` note, never a guess.
 - [ ] Shape each sentence, and its link to the one before, by [sentences.md](sentences.md).
 - [ ] Follow the machine patterns of [machine-patterns.md](machine-patterns.md).

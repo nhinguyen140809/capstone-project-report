@@ -88,8 +88,24 @@ Give each step that needs more than a paragraph its own numbered subsection, wit
 names what it holds. For a new section or a reordering, show the outline to the user before
 drafting.
 
-In a requirements or design passage, describe the whole target design and state which parts the
-prototype implements; keep that status out of the explanation of how the design works.
+### Where the status of the work is stated
+
+State what is built, planned or not yet measured only where a reader would otherwise take
+something as done or measured, and state each point once. Everywhere else, write a design or an
+aim as such ("is designed to", "aims to", "In the design, ..."), never as done.
+
+| Passage | Status it states |
+|---|---|
+| Motivation, objectives, contributions, chapter summaries | None: state the aim and the contribution |
+| Scope | What this phase covers and demonstrates, and what it leaves to the next phase |
+| Comparison of related work or applications | The row of this project is marked, and the text below the table says what its marks rest on |
+| Requirements and design | The whole target design, with the parts that the prototype implements in a status column or one paragraph, outside the explanation of how the design works |
+| Technology of the system | In the role and limitations of the technology concerned |
+| Implementation and demonstration | Only what exists |
+| Next-phase plan | Everything that is still missing |
+
+When a status is removed from a passage, check that its place in this table states it. If that
+place is not written yet, record it in the `cover` field of a note.
 
 ## 5. Draft
 
@@ -107,6 +123,27 @@ prototype implements; keep that status out of the explanation of how the design 
   "done", to make a sentence simpler.
 - Keep `\label`, `\ref` and `\cite` intact. Number a new requirement, use case or research
   question with `\defid{<fr|nfr|uc|rq|evq>}{<key>}` and cite it with `\ref`.
+
+### Which person to write in
+
+The report is written by the team, so the team is never a third party in it.
+
+| What the sentence is about | Write | Example |
+|---|---|---|
+| A choice, action, preference or accepted cost of the team | "we" and "our" | "We compared Next.js with a plain React application", not "The team compared ... It chose ..." |
+| What the system or one of its parts does | "the system", or the name of the part | "The server program stores all results" |
+| The work as a whole: its goal, scope and contributions | "this project", "this phase" | "This project studies grounded personas" |
+| The work of others | the authors or the name of their work | "Gotel and Finkelstein found ..." |
+| Acknowledgement and declaration | "we" | |
+
+- "We" never means the writer together with the reader ("we now present"), and never stands for
+  what the system does.
+- Do not write "I" or "you".
+- "Team" stays as a fact about the project ("our team of three members") or as another team (a
+  product team that uses the system).
+- A `@need` note may say "the team", because it asks the team a question.
+
+Before finishing, read every hit of `grep -rnE '[Tt]he team' chapters` outside the comments.
 
 [references/example.md](references/example.md) shows a passage of this report before and after.
 
