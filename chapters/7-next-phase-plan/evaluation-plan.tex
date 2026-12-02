@@ -1,0 +1,189 @@
+\section{Evaluation Plan}
+\label{sec:eval-plan}
+
+% @need research-questions-location
+% kind: content
+% priority: high
+% need: the place where the research questions of the project are defined
+% why: this section quotes the first research question, and no chapter on main defines it or numbers it
+% ask: In which chapter will the research questions be defined, and with which numbering?
+% cover: the research questions of the project, their numbering and the section that states them
+% checked: the chapters of main; only the introduction has content, and it defines no research question
+% owner: team
+% @end
+The evaluation will answer the first research question of this project: \emph{to what extent can multiple stakeholder agents with different perspectives contribute to requirements elicitation and refinement?}
+Four evaluation questions refine it.
+The first three compare the proposed method with methods that lack one of its parts, and the fourth measures the cost of every method.
+
+\subsection{Evaluation Questions}
+\label{sec:eval-questions}
+
+\begin{itemize}
+    \item \textbf{\defid{evq}{coverage} (coverage and diversity).}
+        Do several \glspl{personaagent} explore a wider set of requirements than one perspective, or than a direct generation from the idea?
+    \item \textbf{\defid{evq}{grounding} (grounding).}
+        Do personas grounded in documents lead to more relevant and more diverse requirements than personas generated from the idea alone?
+    \item \textbf{\defid{evq}{quality} (quality).}
+        Is the quality of the specification and of the backlog higher than that of the compared methods?
+        The study will measure the specification against \acrshort{iso}/\acrshort{iec}/\acrshort{ieee}~29148 and the user stories against \term{\gls{invest}}, which is a checklist for a good user story.
+    \item \textbf{\defid{evq}{cost} (cost).}
+        What does each method cost per run and per agent role?
+        The study will record the \term{\glspl{token}}, the units of text that a model reads and writes, the money and the time that each method uses.
+\end{itemize}
+
+\subsection{Scenarios}
+\label{sec:eval-scenarios}
+
+The study will use eight scenarios written by the authors (Table~\ref{tab:eval-scenarios}).
+Each scenario is a short product idea with its context, constraints and goals, so every method receives the same input.
+The scenarios vary the domain, the number of stakeholder types and the ambiguity of the idea, because these factors can change how much elicitation adds.
+Published benchmark cases of \gls{mare}~\cite{mare2024} and iReDev~\cite{jin2026iredev} may be added, so that the results can be related to published ones.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.15}
+    \caption{Scenarios of the planned evaluation.}
+    \label{tab:eval-scenarios}
+    \begin{tabularx}{\linewidth}{|X|p{2.5cm}|c|c|}
+        \hline
+        \textbf{Scenario} & \textbf{Domain} & \textbf{\makecell{Stakeholder\\types}} & \textbf{Ambiguity} \\
+        \hline
+        Shared \acrshort{it} incident response hub & Information\newline technology & 5 & Medium \\
+        Outpatient care coordination & Healthcare & 5 & Medium \\
+        Small-business bookkeeping assistant & Finance & 4 & Medium \\
+        Course assignment feedback platform & Education & 4 & Low \\
+        Used-goods marketplace with returns & E-commerce & 5 & Medium \\
+        Municipal permit application portal & Public services & 5 & High \\
+        Electric fleet charging coordinator & Transportation & 5 & High \\
+        Inclusive employee onboarding & Human resources & 5 & Medium \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Compared Methods}
+\label{sec:eval-methods}
+
+The study will compare four methods on the same scenarios.
+Each method lacks one part of the proposed method, so a difference between two methods shows the effect of that part.
+\begin{itemize}
+    \item \textbf{Direct prompting.}
+        One \gls{llm} call writes the requirements and the backlog from the scenario.
+        Compared with the other methods, it shows what elicitation adds at all.
+    \item \textbf{Single agent.}
+        One agent interviews one generic user and then writes the specification and the backlog.
+        Compared with the multi-agent methods, it isolates the effect of several perspectives.
+    \item \textbf{Multi-agent, ungrounded.}
+        The full workflow, with personas generated from the idea alone.
+        Compared with the proposed method, it isolates the effect of grounding the personas in documents.
+    \item \textbf{Multi-agent, grounded.}
+        The full workflow with personas grounded in documents, which is the proposed method.
+\end{itemize}
+
+\subsection{Variants of the Proposed Method}
+\label{sec:eval-variants}
+
+% @need variant-values
+% kind: decision
+% priority: medium
+% need: the values of the variants for the maximum turns, the maximum review rounds and the number of research documents
+% why: the text states that each of these parameters is varied once below and once above its default, but the records give only the ranges and defaults
+% ask: Which values should the study use for these three parameters?
+% suggest: the ends of each range: 1 and 20 turns, 0 and 5 review rounds, 1 and 10 documents (not confirmed)
+% checked: run_parameters_schema in definition.v2.json of the system repository
+% owner: team
+% @end
+The proposed method has four run parameters, and each variant changes one of them while the others keep their default values (Table~\ref{tab:eval-parameters}).
+The main ablation varies the number of interviewees at 1, 3, 5 and 7.
+The other three parameters will each be varied once below and once above their default value.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.15}
+    \caption{Run parameters of the proposed method.}
+    \label{tab:eval-parameters}
+    \begin{tabularx}{\linewidth}{|p{4.2cm}|X|c|c|}
+        \hline
+        \textbf{Parameter} & \textbf{What it controls} & \textbf{Range} & \textbf{Default} \\
+        \hline
+        Number of interviewees & how many persona agents take part in the interviews & 1--10 & 3 \\
+        Maximum turns per\newline interviewee & the longest an interview may run, counted in questions and answers & 1--20 & 6 \\
+        Maximum review rounds & how many times a review may send the results back for revision; zero turns this rework loop off & 0--5 & 2 \\
+        Number of research\newline documents & how many documents the research keeps as evidence & 1--10 & 3 \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Metrics}
+\label{sec:eval-metrics}
+
+The metrics of the study fall into three groups, and each group answers one or two evaluation questions.
+The first group measures coverage and diversity for~\ref{evq:coverage} and~\ref{evq:grounding}.
+Its first metric is the number of distinct requirements that a run produces.
+An \term{\gls{embedding}} is a list of numbers that places a text in a space where texts with similar meaning lie close together.
+Three measures describe the spread of the requirement embeddings:
+\begin{itemize}
+    \item the mean distance to the centroid, which is the average distance between an embedding and the center of all embeddings;
+    \item the volume of the convex hull, which is the volume of the smallest shape without dents that contains every embedding;
+    \item the Vendi score, an effective number of different requirements computed from the similarities between their embeddings.
+\end{itemize}
+A larger distance, volume or score means that the requirements spread more widely.
+The study will also count the \term{\glspl{latentneed}}, the needs that users have not put into words, and the stakeholder types that the requirements cover.
+
+The second group measures quality for~\ref{evq:quality}.
+An \term{\gls{llmjudge}} is a model that scores an output against a rubric.
+The judge will score each requirement against the quality characteristics of \acrshort{iso}/\acrshort{iec}/\acrshort{ieee}~29148, such as completeness, consistency and verifiability.
+It will score each user story against the \gls{invest} criteria.
+The judge will use a model from a different family than the models that write the requirements, so that it does not favor outputs of its own family.
+Two human raters will score a sample of the same items, and the study will report the agreement between them and the judge.
+
+The third group measures cost for~\ref{evq:cost}.
+The system records the \glspl{token}, the money and the time of every step, so the study can report them for each run and each agent role.
+
+\subsection{Setup of the Runs}
+\label{sec:eval-setup}
+
+% @need eval-harness-diagram
+% kind: content
+% priority: medium
+% need: a diagram of the evaluation harness
+% why: the harness connects the methods, the checkpoints and the record of a run, and the draft draws it as a TikZ diagram while diagrams on main are draw.io
+% ask: Should the harness be drawn as a draw.io component diagram for this section?
+% cover: the compared methods, the harness, the record of each run and the metrics computed from the record
+% checked: the draft branch, figure figures/evaluation/uml/experiment-harness
+% owner: team
+% @end
+All methods will run through one evaluation harness with the same models, so that a difference between two methods comes from the methods and not from the models.
+The harness will stop at the checkpoints, the points where the workflow asks for a review, and answer them with a fixed review policy.
+It will write one record for each run with the steps, the usage and the artifacts.
+The metrics will be computed from these records after the runs, so a metric can change without running the methods again.
+The configuration of each run, which includes the model of each agent role and the values of the run parameters, will be fixed in advance and stored with the record.
+The decision layer of the system stays off unless a decision provider is configured for the study.
+
+\subsection{Analysis}
+\label{sec:eval-analysis}
+
+The models do not produce the same output twice, so the study will run each method several times on each scenario.
+For every metric, the study will report the mean and the standard deviation over the runs of a scenario.
+The proposed method will be compared with each other method on the same scenarios.
+A paired test compares two methods on the same scenarios, and a non-parametric test does not assume a particular distribution of the results.
+The comparison will report the result of the test and an effect size, which states how large the difference is.
+
+\subsection{Threats to Validity}
+\label{sec:eval-threats}
+
+Several threats can affect the answer to the research question.
+An \gls{llmjudge} may favor longer outputs and outputs from its own model family~\cite{zheng2023llmjudge}.
+The study will therefore use a judge from a different family and check it against human raters.
+The models may already know published scenarios, so the study relies mainly on new ones.
+The outputs vary between runs, so the study will repeat each method.
+The documents that the search returns change over time, so the corpus of every run is stored with its record.
+
+\section{Summary}
+\label{sec:np-summary}
+
+This chapter plans the evaluation of the system for the next phase.
+The study will answer four evaluation questions on eight scenarios, with four methods that each lack one part of the proposed method and with variants that change one run parameter.
+It will measure coverage, diversity, quality and cost, run every method through one harness, and compare the methods in pairs.
+The threats to validity concern the judge, the knowledge of the models, the variation between runs and the documents that the search returns.
