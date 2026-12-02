@@ -6,43 +6,60 @@ A \term{multi-stage} approach supports more than one activity of requirements en
 An \term{end-to-end} approach covers the way from the first statements of the \glspl{stakeholder}, or from a product idea, to the \glspl{artifact} that describe the requirements.
 
 Some studies automate the preparation or the conduct of elicitation interviews.
-G\"orer and Aydemir generate interview scripts for training students, with a \gls{gpt} model that draws on a collection of knowledge about \gls{elicitation} and builds each script through a chain of \glspl{prompt}~\cite{gorer2024interviewscripts}.
-\gls{llmrei} is a chatbot that conducts the interview itself~\cite{korn2025llmrei}.
+G\"orer and Aydemir generate interview scripts for training students with a \gls{gpt} model, which draws on a collection of knowledge about \gls{elicitation} and builds each script through a chain of \glspl{prompt}~\cite{gorer2024interviewscripts}.
+\gls{llmrei}, in contrast, is a chatbot that conducts the interview itself~\cite{korn2025llmrei}.
 In the example of the mentor platform, such a chatbot could ask a student what makes it hard to find a mentor.
-Its authors compare two ways of instructing the model~\cite{korn2025llmrei}.
-\term{\Gls{zeroshot}} prompting gives the model a task without any example~\cite{brown2020fewshot}, whereas \term{\gls{leasttomost}} prompting has it solve easier subproblems before harder ones~\cite{zhou2023leasttomost}.
-In interviews in which students played the stakeholders of two predefined scenarios, the longer \gls{leasttomost} \gls{prompt} avoided common interviewing mistakes better in general, whereas the short \gls{zeroshot} \gls{prompt} elicited more of the target requirements, up to 73.7\% of them fully or partially~\cite{korn2025llmrei}.
+The authors of \gls{llmrei} compare two ways of instructing the model~\cite{korn2025llmrei}.
+\term{\Gls{zeroshot}} prompting gives the model a task without any example~\cite{brown2020fewshot}, whereas \term{\gls{leasttomost}} prompting has the model solve easier subproblems before harder ones~\cite{zhou2023leasttomost}.
+The comparison used interviews in which participants, mostly students, played the stakeholders of two predefined scenarios~\cite{korn2025llmrei}.
+In general, the longer \gls{leasttomost} \gls{prompt} avoided common interviewing mistakes better, but the short \gls{zeroshot} \gls{prompt} elicited more of the target requirements, up to 73.7\% of them fully or partially.
 
 Other studies start from existing text.
-Requirements are commonly divided into \term{\glspl{fr}}, statements of what a system must do, and \term{\glspl{nfr}}, statements of how well it must work, such as how fast~\cite[p.~105]{sommerville2016software}.
-The studies differ in the text they start from and in what they produce: Almeida et al.\ derive requirements of both kinds from interview transcripts~\cite{almeida2025interviews}, Binkhonain and Alfayez assign written requirements to categories such as these two~\cite{binkhonain2025classification}, and Abualhaija et al.\ extract privacy requirements from predefined legal sources, with the \gls{gdpr}, the data protection law of the European Union, as a case study~\cite{abualhaija2025regulatory}.
+The description of these studies uses two common kinds of requirements~\cite[p.~105]{sommerville2016software}.
+\term{\Glspl{fr}} are statements of what a system must do, whereas \term{\glspl{nfr}} are statements of how well it must work, such as how fast.
+The studies differ in the text they start from and in what they produce.
+Almeida et al.\ derive requirements of both kinds from interview transcripts~\cite{almeida2025interviews}.
+Binkhonain and Alfayez assign written requirements to categories such as these two~\cite{binkhonain2025classification}.
+Abualhaija et al.\ extract privacy requirements from predefined legal sources, and their case study uses the \gls{gdpr}, the data protection law of the European Union~\cite{abualhaija2025regulatory}.
 
-They also differ in how they instruct the model.
-Binkhonain and Alfayez compare \gls{zeroshot} \glspl{prompt} with three other kinds~\cite{binkhonain2025classification}.
-\term{\Gls{fewshot}} \glspl{prompt} add a few examples~\cite{brown2020fewshot}.
-\term{\Gls{personaprompting}} tells the model which role to take, such as requirements analyst; a \gls{persona} in this sense is only a role, not the description of a group of users given above~\cite{binkhonain2025classification}.
-\term{\Gls{cot}} prompting has the model write its intermediate reasoning steps~\cite{wei2022cot}.
+The three studies also differ in how they instruct the model.
+Binkhonain and Alfayez compare \gls{zeroshot} \glspl{prompt} with three other kinds of \glspl{prompt}~\cite{binkhonain2025classification}.
+The first kind, \term{\gls{fewshot}} \glspl{prompt}, adds a few examples to the task~\cite{brown2020fewshot}.
+The second, \term{\gls{personaprompting}}, tells the model which role to take, such as requirements analyst~\cite{binkhonain2025classification}.
+A \gls{persona} in this sense is only a role, not a description of a group of users as defined above.
+The third, \term{\gls{cot}} prompting, has the model write its intermediate reasoning steps~\cite{wei2022cot}.
 Almeida et al.\ also use \gls{fewshot} \glspl{prompt} and \gls{personaprompting}~\cite{almeida2025interviews}.
-The approach of Abualhaija et al., \gls{xtrareg}, adds \term{\gls{rag}}, in which passages retrieved from a collection of documents are given to the model together with its input~\cite{lewis2020rag, abualhaija2025regulatory}.
+The approach of Abualhaija et al., called \gls{xtrareg}, also uses \term{\gls{rag}}, in which passages retrieved from a collection of documents are given to the model together with its input~\cite{lewis2020rag, abualhaija2025regulatory}.
 
 Each of the three studies reports its results together with a limit.
-Almeida et al.~\cite{almeida2025interviews} measure \term{\gls{precision}}, the number of correct requirements in a list divided by the number of listed requirements, \term{\gls{recall}}, the number of requirements of a reference of right answers that the model finds divided by the number of requirements in that reference, and the \term{\gls{f1}} score, which combines the two~\cite[Sec.~11.1]{goodfellow2016deeplearning}.
-\gls{gpt}-4 reaches a higher \gls{f1} score than DeepSeek-V3 on both of their data sets, but both models have difficulty with ambiguous statements~\cite{almeida2025interviews}.
-In the classification study, \gls{fewshot} \glspl{prompt} can reach or exceed the results of a model prepared by \term{\gls{finetuning}}, that is, by training an already trained model further for the task~\cite[Sec.~3.2]{devlin2019bert}, although no model is best on every task~\cite{binkhonain2025classification}.
-With the best model of \gls{xtrareg}, more than four in five of the generated requirements are correct or partly correct, but they cover few of the requirements that the researchers wrote by hand~\cite{abualhaija2025regulatory}.
+Almeida et al.\ score their results with three measures~\cite{almeida2025interviews}.
+\term{\Gls{precision}} is the number of correct requirements that a model lists, divided by the number of all requirements that it lists~\cite[Sec.~11.1]{goodfellow2016deeplearning}.
+\term{\Gls{recall}} is the number of requirements of a reference, a list of right answers, that the model finds, divided by the number of all requirements in the reference~\cite[Sec.~11.1]{goodfellow2016deeplearning}.
+The \term{\gls{f1}} score combines the two.
+\gls{gpt}-4 reaches a higher \gls{f1} score than another model, DeepSeek-V3, on both of their data sets, but both models have difficulty with ambiguous statements~\cite{almeida2025interviews}.
+\term{\Gls{finetuning}} is the further training of an already trained model for a task~\cite[Sec.~3.2]{devlin2019bert}.
+In the classification study, \gls{fewshot} \glspl{prompt} can reach or exceed the results of a model prepared in this way, although no model is best on every task~\cite{binkhonain2025classification}.
+With the best model of \gls{xtrareg}, more than four in five of the generated requirements are correct or partly correct, although they cover few of the requirements that the researchers wrote by hand~\cite{abualhaija2025regulatory}.
 
-Two studies put the people who work with the models at the center, in different roles.
-Hymel and Johnson set the model against human experts: an \gls{llm} writes requirements documents from a single \gls{prompt}, and each expert writes one in an hour~\cite{hymel2025llmvsexperts}.
-The people who had submitted the product ideas rate the documents of the model as closer to what they meant, and the model needs far less time and money~\cite{hymel2025llmvsexperts}.
-\gls{rope} instead keeps the person as the author and improves that person's skill: it treats the writing of a \gls{prompt} as a requirements engineering task, in which users state what the output of the model must satisfy and refine these statements, and training them to do so can improve the results~\cite{ma2025rope}.
+Two studies focus on the people who work with the models, but give them different roles.
+Hymel and Johnson compare the model with human experts: an \gls{llm} writes requirements documents from a single \gls{prompt}, and each expert writes one in an hour~\cite{hymel2025llmvsexperts}.
+The people who had submitted the product ideas rate the documents of the model as closer to what they meant.
+The model also needs far less time and money.
+\gls{rope}, an approach of Ma et al., instead keeps the person as the author and improves that person's skill~\cite{ma2025rope}.
+It treats the writing of a \gls{prompt} as a requirements engineering task, in which users state what the output of the model must satisfy and refine these statements.
+Training users to do so can improve the results.
 
 The studies above focus on narrower tasks, while the following frameworks cover a longer part of the process.
-\gls{mare} has five \glspl{agent}, named Stakeholder, Collector, Modeler, Checker and Documenter, which exchange their intermediate results in a shared workspace~\cite{mare2024}.
-They repeat four activities: elicitation; modeling, which draws the requirements as diagrams; \term{\gls{verification}}, which checks the quality of the drafted requirements and diagrams; and \gls{specification}~\cite{mare2024}.
-iReDev is a platform that leads from a one-line description of a project to a requirements \gls{specification}, through elicitation, analysis, \gls{specification} and \gls{validation}~\cite{jin2026iredev}.
-It has seven roles: five \glspl{agent}, named Interviewer, EndUser, Analyst, Archivist and Reviewer, and two roles held by people, the customer and a requirements engineer~\cite{jin2026iredev}.
-Its \term{\gls{hitl}} design asks people for input at chosen points, for example to pick or edit a suggested answer of the customer or to review a draft that an \gls{agent} then revises~\cite{jin2026iredev}.
-After the \gls{specification} is delivered, the user can ask for changes, which are carried through the \glspl{artifact} that depend on them~\cite{jin2026iredev}.
+\gls{mare} is a framework with five \glspl{agent}, named Stakeholder, Collector, Modeler, Checker and Documenter~\cite{mare2024}.
+They exchange their intermediate results in a shared workspace.
+The \glspl{agent} repeat four activities, two of which are elicitation and \gls{specification}.
+The other two are modeling, which draws the requirements as diagrams, and \term{\gls{verification}}, which checks the quality of the drafted requirements and diagrams.
+iReDev is a platform that leads from a one-line description of a project to a requirements \gls{specification}~\cite{jin2026iredev}.
+It does so through elicitation, analysis, \gls{specification} and \gls{validation}.
+Of its seven roles, five are \glspl{agent}, named Interviewer, EndUser, Analyst, Archivist and Reviewer, and two are held by people: the customer and a requirements engineer.
+iReDev follows a \term{\gls{hitl}} design, which asks people for input at chosen points.
+A person may, for example, pick or edit a suggested answer of the customer, or review a draft that an \gls{agent} then revises.
+After the \gls{specification} is delivered, the user can ask for changes, which are then carried through to all dependent \glspl{artifact}.
 
 % @need vibeintent-reference
 % kind: source
@@ -56,7 +73,8 @@ After the \gls{specification} is delivered, the user can ask for changes, which 
 % @end
 % VibeIntent also provides an end-to-end multi-stage workflow, but is specifically oriented toward progressive stakeholder-intent refinement for Agile development. Rather than directly generating a final artifact from an initial project description, it progressively transforms stakeholder intent through product vision, elicitation agenda, stakeholder interview, requirements specification, product backlog, and backlog validation artifacts~\cite{vibeintent2026}.
 
-\gls{quare} supports several activities without covering the whole process: its \glspl{agent} analyze the quality of requirements, negotiate the conflicts between quality aspects, merge the results with the \gls{kaos} method into a goal model, a diagram of the goals of a system and their relations, and check compliance with standards~\cite{cheng2026quare}.
+In contrast to these two, \gls{quare} supports several activities without covering the whole process~\cite{cheng2026quare}.
+Its \glspl{agent} analyze the quality of requirements and negotiate the conflicts between quality aspects.
+The framework then merges the results with the \gls{kaos} method into a goal model, a diagram of the goals of a system and their relations, and it also checks compliance with standards.
 
-Several of these frameworks include a \gls{stakeholder} or end-user role.
-How such a role can be built is the subject of the second stream.
+Several of these frameworks include a \gls{stakeholder} or end-user role, and how such a role can be built is the subject of the second stream.
