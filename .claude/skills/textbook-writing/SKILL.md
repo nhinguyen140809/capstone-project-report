@@ -19,6 +19,10 @@ This skill is the method for meeting them. Where the two differ, CLAUDE.md wins.
 Revising or rewriting keeps every statement. When one looks wrong or contradicts another
 passage, leave it as it is, list it and ask.
 
+For a new section or chapter, follow
+[references/section-checklist.md](references/section-checklist.md) from the start to the
+pull request.
+
 ## 1. Read before writing
 
 - The whole section, the chapter's lead-in and summary, and the passages before and after.
