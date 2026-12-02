@@ -28,7 +28,7 @@
   },
   "undeclared_abbreviations": {
     "skipped_files": ["frontmatter/titlepage.tex"],
-    "allowed": ["II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "VL"]
+    "allowed": ["II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "VL", "BMAD", "METHOD"]
   },
   "label_wording": ["process(?:es|ed|ing)?", "data", "info", "misc", "stuff"],
   "requirement_wording": {
