@@ -7,6 +7,7 @@ They follow from Section~\ref{sec:motivation}: the first two show how much of th
 \emph{Stakeholder or \gls{persona} modeling} means that the work states how it constructs the \glspl{persona} of \glspl{stakeholder} or end users, or evaluates them; support is partial when an \gls{agent} only receives a \gls{stakeholder} role, for example from a role description and the context of the project.
 \emph{Multi-agent coordination} means that the \glspl{agent} of an approach share \glspl{artifact}, are controlled together, combine their results or interact; exchanges with a system under test, and the \glspl{agent} that only evaluate the approach itself, do not count.
 \emph{Deliberation or negotiation} means that conflicts between requirements, \glspl{stakeholder} or viewpoints are handled through debate or negotiation between \glspl{agent}; support is partial when such conflicts are recorded and settled without that exchange.
+iReDev appears in both comparisons: Table~\ref{tab:rw-applications} judges the platform from its repository and a trial, and this table judges the approach from its paper.
 
 % Hidden until the note vibeintent-reference is answered (see rw-llm-re.tex): add its row.
 \begin{table}[H]
@@ -43,6 +44,7 @@ They follow from Section~\ref{sec:motivation}: the first two show how much of th
 The \gls{persona} studies construct or test \glspl{personaagent}, but none of them covers several activities of requirements engineering.
 \gls{majeval} and \gls{quare} are the two with debate or negotiation, and neither covers the process from end to end.
 The gap is therefore that no reviewed study combines end-to-end requirements engineering with \gls{stakeholder} \glspl{persona} that are constructed by a stated method.
+The similar applications of Section~\ref{sec:rw-applications} show the same gap in practice: none of them interviews \glspl{personaagent} grounded in documents and then writes a prioritized requirements document.
 
 \sysname{}, the system that this project proposes, aims at this combination.
 Its prototype covers elicitation, analysis, \gls{specification} and \gls{validation}.
@@ -50,6 +52,7 @@ It builds \glspl{personaagent} from collected documents, interviews them, and de
 
 It is weaker in deliberation than \gls{majeval} and \gls{quare}.
 The \gls{agent} that analyzes the interview answers records the conflicts between \glspl{persona}, returns to the interviews when a \gls{persona} can settle one, and asks the user to review the result; the \glspl{personaagent} do not debate with each other.
+For this reason Table~\ref{tab:rw-applications} marks stakeholder conflicts as supported, while Table~\ref{tab:rw-positioning} marks deliberation as partial.
 
 The table also says nothing about how well each approach works.
 Several reviewed studies report experiments (Appendices~\ref{apx:re-studies} and~\ref{apx:persona-studies}), whereas the contribution of the \glspl{groundedpersona} of this project has not been measured yet; its evaluation is planned.
