@@ -1,0 +1,16 @@
+\section{Objectives}
+\label{sec:objectives}
+
+The goal of this project is to design, build and evaluate a multi-agent system based on \glspl{llm} that supports requirements engineering from a product idea to a validated, prioritized product \gls{backlog}.
+The project pursues the following objectives:
+\begin{itemize}
+    \item To survey requirements engineering based on \glspl{llm}, the modeling of \glspl{stakeholder} and \glspl{persona} with \glspl{llm}, and the ways in which several \glspl{agent} coordinate, and to identify the gap between them.
+    \item To propose \sysname{}, a multi-agent framework driven by \glspl{persona} that models requirements engineering as a \term{\gls{workflow}}, a defined set of steps and of moves between them.
+        In this \gls{workflow}, the process can return to earlier steps.
+    \item To base the \glspl{persona} of the simulated \glspl{stakeholder} on statements found in real documents about the domain of the product.
+    \item To analyze and design the system following software engineering practice: requirements, use cases (descriptions of how a user reaches a goal with a system), architecture, database and user interface.
+    \item To implement the system as a web application with a reusable agent \gls{workflow}.
+        The \gls{workflow} stops at \term{\glspl{reviewpoint}}, points where the system waits until a person has reviewed a result.
+        It also keeps \term{\glspl{tracelink}}, records of where an entry of an \gls{artifact}, such as a requirement, comes from.
+    \item To demonstrate the prototype, and to plan an evaluation for~\ref{rq:multiple-perspectives} that measures how many needs the requirements cover, how much the requirements differ from one another, their quality, and the money and time that they cost.
+\end{itemize}

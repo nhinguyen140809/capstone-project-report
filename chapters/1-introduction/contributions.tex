@@ -1,0 +1,63 @@
+\section{Contributions}
+\label{sec:contributions}
+
+% @need user-friendly-measure
+% kind: decision
+% priority: medium
+% need: what "user-friendly" means for the web interface, and a metric with a threshold or a
+%   pass/fail check for it
+% why: the report claims it and nothing measures it yet
+% ask: Which criteria should the interface meet, and how will the next phase measure them?
+% cover: the criteria, the method of the study with users and the threshold
+% suggest: a task completion rate and a standard usability questionnaire, such as the System
+%   Usability Scale; the draft already requires that the current stage, the pending review and the
+%   changed artifacts are visible without leaving the conversation page (not confirmed)
+% checked: draft branch, non-functional requirements, where that usability requirement is marked
+%   as not assessed
+% owner: team
+% @end
+To address the problems of Section~\ref{sec:problem-statement}, this project proposes \sysname{}, a multi-agent \gls{ai} framework for requirements engineering that is driven by \glspl{persona} and has a user-friendly web interface.
+It aims to close the gap of Section~\ref{sec:rw-gap}.
+The main contributions of this project are as follows:
+\begin{itemize}
+    \item \textbf{A framework that refines requirements step by step.}
+        The \gls{workflow} of \sysname{} does not run its steps once in a fixed order.
+        Instead, \glspl{agent} with specialized roles interview several \glspl{personaagent} with different perspectives, return to earlier steps to correct a result or to settle conflicts between \glspl{persona}, and refine the requirements as new information appears.
+        The user takes part through \glspl{reviewpoint} and \term{\gls{intentrouting}}, in which an \gls{agent} reads a message of the user and decides which step handles it.
+        % @need trustworthy-sources-measure
+        % kind: decision
+        % priority: medium
+        % need: what makes a public source trustworthy in this project, and how that is checked
+        % why: the report claims trustworthy sources and nothing measures it yet
+        % ask: Which criteria should a kept document meet, and which metric will show it?
+        % cover: the criteria and the metric with its threshold
+        % suggest: the share of kept documents that human raters judge to be studies, surveys,
+        %   interviews or forum discussions rather than pages of vendors, and the share of quoted
+        %   passages found word for word in their source (not confirmed)
+        % checked: the instructions of the agent that collects the documents prefer studies,
+        %   surveys, interviews and forum threads and drop pages of vendors; no measurement of the
+        %   kept documents was found
+        % owner: team
+        % @end
+    \item \textbf{\Glspl{persona} built from evidence.}
+        From uploaded documents and trustworthy public sources, the framework builds \glspl{persona} with the goals, concerns and constraints of \glspl{stakeholder}.
+        It keeps \glspl{tracelink} from every \gls{persona} and requirement back to the sources, which are passages of documents and statements made in the interviews.
+        It also records the decisions that the user takes at the \glspl{reviewpoint}, with the entries that the user changes there.
+        % @need revision-decision-link
+        % kind: decision
+        % priority: medium
+        % need: the team's confirmation that the design links each version of an entry to the
+        %   decision that caused it
+        % why: the report states it as design, and the prototype does not hold this link
+        % ask: Is this link part of the target design that the design chapter will describe?
+        % cover: the link in the design chapter, and in the requirements or implementation chapter
+        %   the statement that the prototype does not keep it yet
+        % checked: the data design of the system records the link; the stored versions of the
+        %   prototype have no field for it
+        % owner: team
+        % @end
+        In the design, each version of an entry is further linked to the decision that caused the change.
+    \item \textbf{A prototype as a web application.}
+        In the application, the user follows what the \glspl{agent} do, reviews and edits their \glspl{artifact}, and moves along the \glspl{tracelink} between them.
+        Its technologies are presented in Section~\ref{sec:bg-technology}.
+\end{itemize}

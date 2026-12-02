@@ -1,0 +1,47 @@
+\section{Problem Statement}
+\label{sec:problem-statement}
+
+The task that this project addresses starts from a short description of a product idea.
+From this description, the requirements of the product have to be elicited, refined into clearer and more complete ones, and delivered as a requirements \gls{specification} and a prioritized \gls{backlog} that a development team can build from.
+The task depends on access to a broad and diverse set of \glspl{stakeholder}, but regular and timely access to users can be difficult~\cite[Sec.~1]{karolita2023personamapping}.
+When the task is automated with \glspl{llm} instead, the result is limited by how the \glspl{stakeholder} are represented (Section~\ref{sec:rw-persona}).
+
+The review of related work (Section~\ref{sec:rw-gap}) leads to three problems:
+\begin{itemize}
+    \item \textbf{Ungrounded \glspl{stakeholder}.}
+        In the frameworks \gls{mare} and iReDev, the \gls{stakeholder} and end-user \glspl{agent} are roles within the process.
+        It is therefore hypothesized that the needs stated by such an \gls{agent} stem mainly from the assumptions of its language model rather than from evidence about the domain.
+    \item \textbf{Few perspectives.}
+        Because each of these frameworks has one \gls{agent} that plays a \gls{stakeholder} or an end user, it is hypothesized that the conflicting goals, concerns and constraints of different \glspl{stakeholder} are seldom brought out and negotiated.
+        % @need traceability-problem
+        % kind: source
+        % priority: low
+        % need: a source for the statement that it is unclear at which points of an automated
+        %   process a person should review it
+        % why: the first half of the third problem now has a source, and this half has none
+        % ask: Which study states this open question, or should it stand as the question of the team?
+        % checked: a web search on 2 December 2026 found only preprints and a master's thesis on
+        %   the roles of people and models
+        % owner: team
+        % @end
+    \item \textbf{Weak links to sources and an unclear human role.}
+        \term{\Gls{traceability}} is the ability to follow the history of a requirement from its origin to its later use, and back again~\cite[p.~97]{gotel1994traceability}.
+        In an empirical study involving more than 100 practitioners, Gotel and Finkelstein found that most problems attributed to poor \gls{traceability} stem from insufficient records of the origin and development of a requirement before its inclusion in the \gls{specification}~\cite[p.~94]{gotel1994traceability}.
+        When requirements are delivered only as a document, without links back to the statements and sources that motivated them, they cannot be checked against their origin.
+        As for the role of people, it is unclear at which points of an automated process a person should review it.
+\end{itemize}
+
+\subsection{Research Questions}
+\label{sec:research-questions}
+
+In this report, a stakeholder agent is a \gls{personaagent} whose \gls{persona} stands for a group of \glspl{stakeholder}.
+The project addresses two research questions:
+\begin{itemize}
+    \item \textbf{\defid{rq}{multiple-perspectives}.}
+        To what extent can multiple stakeholder agents with different perspectives contribute to requirements elicitation and refinement?
+    \item \textbf{\defid{rq}{human-involvement}.}
+        At which stages of requirements elicitation and refinement is human involvement most valuable?
+\end{itemize}
+
+The work has two phases: this specialized project and the capstone (thesis) phase that follows it, called the next phase in this report.
+Section~\ref{sec:scope} states which question each phase addresses.
