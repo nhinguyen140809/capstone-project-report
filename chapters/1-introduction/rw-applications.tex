@@ -17,17 +17,17 @@ The third contains only ChatPRD, a commercial editor for product documents.
 % checked: the description of the pull request that added the trial
 % owner: team
 % @end
-% @need application-trial-record
+% @need application-trial-inputs
 % kind: fact
 % priority: medium
-% need: the date of the trial, and which applications received the file of notes
-% why: the applications change often, and the text states the notes only for some of them
-% ask: On which date was each application tried, and did iReDev and ChatPRD receive the notes?
-% cover: the date, and the input of each application
+% need: which applications received the file of notes
+% why: the text states the notes only for some of the applications
+% ask: Did iReDev and ChatPRD receive the notes?
+% cover: the input of each application
 % checked: the text of this section and the description of the pull request
 % owner: team
 % @end
-To compare the applications, we ran each of them on one test idea, CampusPark, a system for reserving spots in the parking lots of a university campus.
+On 2~December 2026, we compared the applications by running each of them on one test idea, CampusPark, a system for reserving spots in the parking lots of a university campus.
 The idea came with a short file of notes from \glspl{stakeholder} of the campus, such as the parking office and the security officers.
 The trial checks which functions each application offers and does not assess the quality of its output.
 
@@ -160,7 +160,7 @@ Conflicts between these needs are also to be found, and the result is to be a re
     \setlength{\tabcolsep}{2.5pt}
     \caption{Comparison of similar applications with this project.}
     \label{tab:rw-applications}
-    \begin{tabular}{|l|*{6}{>{\centering\hspace{0pt}\arraybackslash}p{1.7cm}|}}
+    \begin{tabularx}{\linewidth}{|l|*{6}{>{\centering\hspace{0pt}\arraybackslash}X|}}
         \hline
         \textbf{Application} & \textbf{\Gls{persona} interviews} & \textbf{\Gls{persona} sources} & \textbf{Requirements document} & \textbf{Prioritized stories} & \textbf{\Gls{stakeholder} conflicts} & \textbf{Links to sources} \\
         \hline
@@ -172,7 +172,7 @@ Conflicts between these needs are also to be found, and the result is to be a re
         \hline
         \makecell[l]{\textbf{This project}\\(prototype)} & \yes & \yes & \yes & \yes & \yes & \yes \\
         \hline
-    \end{tabular}
+    \end{tabularx}
 
     \vspace{0.2cm}
     \footnotesize Note: \yes{} = supported; \partly{} = partial, as defined above; \no{} = not found in the trial or the documentation.
