@@ -1,0 +1,128 @@
+\section{Development Plan}
+\label{sec:dev-plan}
+
+Besides the evaluation, the capstone phase will continue the research and the system.
+The work falls into four areas: the research, the quality of the results, the user interface, and the remaining features together with the deployment.
+The results of the evaluation decide the order of the work in the first two areas, because they show where the framework is weakest.
+
+\subsection{Research}
+\label{sec:dev-research}
+
+% @need second-research-question
+% kind: content
+% priority: high
+% need: the wording of the second research question and its label
+% why: this subsection plans the study of the second research question, which is not yet stated
+%   on this branch
+% ask: Is the second research question still the value of human involvement, and where will it
+%   be stated?
+% cover: the second research question created with \defid{rq}{...}, so that this subsection can
+%   cite it with \ref{rq:...}
+% checked: chapters 1 to 8 on main; the draft branch states it as the value of human involvement
+% owner: team
+% @end
+The second research question asks at which stages of elicitation and refinement the involvement of people is most valuable.
+To answer it, the study will compare runs that turn different sets of review checkpoints on.
+The reviews of these runs will be given in three ways: by a fixed script, by an \gls{llm} that simulates a reviewer, and by real people.
+A comparison of the results then shows which reviews change the requirements most for the time that they cost.
+
+The negotiation of conflicts between \glspl{persona} will also be strengthened.
+In the prototype, the \glspl{personaagent} do not debate with each other, and an analyst \gls{agent} records their conflicts instead.
+The next phase will add explicit rounds of debate between the \glspl{personaagent} that are involved in a conflict, and the evaluation will show whether these rounds settle more conflicts.
+
+\subsection{Quality of the Results}
+\label{sec:dev-quality}
+
+The evaluation harness of Section~\ref{sec:eval-setup} will be built as a part of the system, together with its review policies and the computation of the measures.
+With the harness in place, the team will improve the accuracy of the results in small, measured steps.
+Each step changes one of three things: the tools that the \glspl{agent} can call, the \glspl{prompt} that instruct them, or the environment in which they run, such as the models and the settings of a run.
+After each change, the harness runs the same scenarios again, so that a change is kept only when the measures improve.
+
+\subsection{User Interface}
+\label{sec:dev-interface}
+
+The user interface will be developed further, so that a user without a background in requirements engineering can follow a run without reading every document.
+The planned additions are:
+\begin{itemize}
+    \item \textbf{Playground.}
+        A map, similar to the map of a game, on which the \glspl{agent} move and work, so that the user sees which \gls{agent} is doing what.
+        The prototype already has a first version of this map.
+    \item \textbf{Mascot.}
+        A character that gives the application its own identity and guides new users through their first run.
+    \item \textbf{Animated human figures.}
+        \Glspl{agent} and \glspl{persona} shown as moving human figures instead of faces only.
+    \item \textbf{Conversation.}
+        Users talk with the \glspl{agent} by voice, in addition to typing.
+\end{itemize}
+
+% @need interface-usability-measure
+% kind: decision
+% priority: medium
+% need: how the usability of these additions will be assessed, and with how many users
+% why: the plan says the interface helps users who are not specialists, which needs a measure
+% ask: Will the team run a usability test, for example with a questionnaire and a few tasks,
+%   and with how many users?
+% owner: team
+% @end
+Users will try the application, and their feedback will show whether these additions help them follow a run.
+
+\subsection{Remaining Features and Deployment}
+\label{sec:dev-deployment}
+
+Several features of the target design are not built yet and will be completed in this phase.
+Users will store the credentials of their model providers in the application instead of in the configuration of the server.
+A project will have several members, who can comment on its documents and receive notifications.
+A tracing tool will store and show a trace of every step of an \gls{agent}, so that the team can inspect each step.
+The exports will add \gls{pdf} and Microsoft Word files, which the export templates already list but the prototype does not produce yet.
+
+The system will also be deployed in its production layout.
+In this layout, one Linux host runs every service in containers behind a reverse proxy, which is the single public entry point.
+Behind the proxy run the web application, the \gls{api}, a PostgreSQL database for the application data and the state of the runs, an object storage for uploaded and exported files, and the tracing tool.
+The prototype runs only in a development setup, with a single database file instead of PostgreSQL.
+The production layout keeps one \gls{api} process, because the runs execute inside that process, so a restart stops the runs that are in a step.
+A user can retry such a run from its last completed step.
+
+% @need deployment-host
+% kind: decision
+% priority: medium
+% need: where the system will be deployed, and who operates the host
+% why: the plan names one Linux host, but not whose host it is or how users reach it
+% ask: Will the team deploy on a university server, a cloud host, or only for the demonstration?
+% owner: team
+% @end
+
+\section{Work Plan}
+\label{sec:work-plan}
+
+Table~\ref{tab:work-plan} orders the work of the capstone phase in four stages.
+The evaluation comes first, because its results show where the framework needs improvement.
+The features and the user interface are developed alongside it, and the thesis is written in the second half of the semester.
+
+% @need work-plan-weeks
+% kind: decision
+% priority: medium
+% need: the weeks of each stage, agreed with the supervisors
+% why: a timeline lets the committee judge whether the plan fits the semester
+% ask: Which weeks will each stage take?
+% cover: a timeline figure, drawn with draw.io, or a column of weeks in the table
+% checked: the draft branch has a tentative Gantt chart in TikZ, which the rules no longer allow
+% owner: team
+% @end
+\begin{table}[H]
+    \centering
+    \caption{Stages of the work in the capstone phase.}
+    \label{tab:work-plan}
+    \begin{tabularx}{\linewidth}{|p{3.3cm}|X|X|}
+        \hline
+        \textbf{Stage} & \textbf{Work} & \textbf{Expected output} \\
+        \hline
+        1. Preparation & Build the evaluation harness; finalize the scenarios, the rubrics of the judge and the configuration of the runs & A harness that runs every compared method on every scenario \\
+        \hline
+        2. Evaluation & Run the compared methods and the variants; compute the measures; let human raters score a sample & Answers to the four evaluation questions \\
+        \hline
+        3. Improvement & Study the value of human involvement; add debate rounds; improve the accuracy with the harness; develop the user interface & Answer to the second research question; improved framework and interface \\
+        \hline
+        4. Deployment and thesis & Complete the remaining features; deploy the production layout; assess the usability with users; write the thesis & Deployed system and thesis report \\
+        \hline
+    \end{tabularx}
+\end{table}
