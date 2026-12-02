@@ -31,6 +31,11 @@
 \setcounter{secnumdepth}{3}	% number down to subsubsection; \paragraph headings stay unnumbered
 \setcounter{tocdepth}{3}
 
+% tocloft 2025+ calls the tagging sockets of the 2025 LaTeX kernel; older kernels do not
+% define them. The no-ops keep the table of contents working on older TeX installations.
+\providecommand{\UseTaggingSocket}[1]{}
+\providecommand{\SuspendTagging}[1]{}
+\providecommand{\ResumeTagging}[1]{}
 \usepackage{tocloft}
 \renewcommand{\cftfigpresnum}{\figurename~}
 \renewcommand{\cftfignumwidth}{5em}
