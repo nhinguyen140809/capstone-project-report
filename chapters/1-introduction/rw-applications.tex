@@ -48,19 +48,29 @@ The platform runs in a web browser and keeps every generated document in one lis
 %   writes the system requirements specification, not in the review step
 % ask: Which step failed, and was the cause in iReDev or on the computer of the trial?
 % cover: the failed step and its cause, or the removal of the statement
-% checked: the screenshot figures/applications/iredev-final.png before it was cropped
+% checked: the screenshot of the run
 % owner: team
 % @end
 In the trial, the platform asked ten questions in the customer interview and offered two \gls{ai}-generated candidate answers to each of them.
 The platform then identified nine user roles and produced a software requirements \gls{specification}.
 Its review step failed with an error, but the web interface still reported the run as complete.
 The documentation of iReDev describes neither a priority for each requirement nor a link from a requirement back to the interview answer that it comes from~\cite{iredevrepo}.
+% @need screenshot-readability
+% kind: content
+% priority: medium
+% need: new screenshots of iReDev, Kiro and ChatPRD without personal data, with readable text
+% why: the text of the present ones is about 5 pt or less on the page, whereas figures need
+%   9 pt; the one of iReDev shows a folder path of a computer, the one of ChatPRD an account name
+% ask: Can they be taken again with a narrower window, a larger zoom and no personal data?
+% cover: the same parts of each interface; for ChatPRD after the document is finished
+% owner: team
+% @end
 Figure~\ref{fig:rw-iredev} shows the interface after the run, with the artifact pool listing the generated documents.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{applications/iredev-final}
-    \caption{iReDev web interface after a completed run.}
+    \includegraphics[width=\linewidth]{introduction/iredev-final}
+    \caption{iReDev web interface after the run.}
     \label{fig:rw-iredev}
 \end{figure}
 
@@ -108,7 +118,7 @@ Figure~\ref{fig:rw-kiro} shows the requirements document in Kiro, with the three
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{applications/kiro-after}
+    \includegraphics[width=\linewidth]{introduction/kiro-after}
     \caption{Kiro with the generated requirements document.}
     \label{fig:rw-kiro}
 \end{figure}
@@ -124,7 +134,7 @@ Figure~\ref{fig:rw-chatprd} shows the generated \gls{prd} in the editor, with th
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{applications/chatprd-after}
+    \includegraphics[width=\linewidth]{introduction/chatprd-after}
     \caption{ChatPRD editor with the generated CampusPark \gls{prd}.}
     \label{fig:rw-chatprd}
 \end{figure}
