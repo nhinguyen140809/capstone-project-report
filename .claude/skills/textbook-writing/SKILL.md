@@ -19,6 +19,10 @@ This skill is the method for meeting them. Where the two differ, CLAUDE.md wins.
 Revising or rewriting keeps every statement. When one looks wrong or contradicts another
 passage, leave it as it is, list it and ask.
 
+For a new section or chapter, follow
+[references/section-checklist.md](references/section-checklist.md) from the start to the
+pull request.
+
 ## 1. Read before writing
 
 - The whole section, the chapter's lead-in and summary, and the passages before and after.
@@ -32,6 +36,9 @@ passage, leave it as it is, list it and ask.
   cannot be found, put a `@need` note at the place (CLAUDE.md, Missing content), and keep a list
   of what could not be checked.
 - The notes already there (`python3 scripts/check.py --notes`): write the answered ones first.
+- For a passage about the system: [references/code-vocabulary.md](references/code-vocabulary.md),
+  which lists the words that the code uses as terms (work, run, step, item) and how the report
+  words them.
 
 ## 2. State the goal
 

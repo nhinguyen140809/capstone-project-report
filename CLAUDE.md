@@ -268,6 +268,9 @@ finding is wrong, never just to make a check pass, and tell the user.
 
 ## Before finishing a change
 
+For a new section or chapter, also follow
+`.claude/skills/textbook-writing/references/section-checklist.md`.
+
 1. Read the neighboring sections: terms are defined before use and named consistently.
 2. Run `python3 scripts/build.py`; it renders changed PlantUML and DBML diagrams and fails on
    unresolved references and citations and on duplicate labels.
