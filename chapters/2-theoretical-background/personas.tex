@@ -1,0 +1,44 @@
+\section{Personas in Requirements Engineering}
+\label{sec:bg-personas}
+
+Section~\ref{sec:motivation} introduced \glspl{persona}, their use in \gls{re} and the effort that they take.
+
+\subsection{Content and Construction of a Persona}
+\label{sec:bg-persona-content}
+
+\Glspl{persona} are concrete representations of specific groups of target users, made to resemble real people~\cite[p.~238]{sim2014personas}.
+A role mainly describes how a kind of user relates to a system, whereas a \gls{persona} describes the users themselves.
+It can give their names, ages, occupations, education, knowledge, abilities, interests, goals, concerns, usage patterns and environments.
+Karolita et al.\ classify what a \gls{persona} for \gls{re} can contain, based on published \glspl{persona}~\cite{karolita2024personacontent}.
+
+The content of a \gls{persona} should come from information about real users, because a \gls{persona} written without it contains mainly the assumptions of its author.
+In the 78 studies that Karolita et al.\ survey, \glspl{persona} are created and validated mostly with qualitative methods~\cite{karolita2023personamapping}.
+Practitioners collect such information in several ways, such as questionnaires, interviews, feedback on earlier versions of a product and machine learning~\cite{wang2025practitioners}.
+Alvertis et al.\ propose to generate anonymized \glspl{persona} from the profiles of real users and the data of other services, and to share them among software teams~\cite{alvertis2016crowdpersonas}.
+
+\subsection{Roles, Personas and Grounded Personas}
+\label{sec:bg-persona-grounding}
+
+This report distinguishes three ways of representing a \gls{stakeholder} (Table~\ref{tab:bg-representations}).
+A role is only a label, so everyone who holds it is treated alike~\cite{sim2014personas}.
+A \gls{persona} adds concrete content to this label, and a \gls{groundedpersona} adds the evidence for that content.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Three ways of representing a stakeholder.}
+    \label{tab:bg-representations}
+    \begin{tabularx}{\linewidth}{|p{0.2\linewidth}|X|X|}
+        \hline
+        \textbf{Representation} & \textbf{What it holds} & \textbf{Example on the mentor platform} \\
+        \hline
+        Role & A label for a kind of \gls{stakeholder} & ``Student'' \\
+        \hline
+        \Gls{persona} & A concrete fictional person with goals, concerns and behavior & Maya, a third-year biology student who commutes to campus and hopes to work in research \\
+        \hline
+        \Gls{groundedpersona} & A \gls{persona} based on statements in documents and linked to the quoted passages & Maya, whose concern ``I cannot reach a mentor'' links to the passage that reports it \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\sysname{} is designed to use \glspl{groundedpersona}, so that a reader can check which statements of real people support a simulated \gls{stakeholder}.

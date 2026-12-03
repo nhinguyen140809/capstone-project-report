@@ -10,7 +10,6 @@ For each of the main technologies, this section gives an overview, the rationale
 \subsection{Selection Criteria}
 \label{sec:bg-tech-needs}
 
-In this section, a run is one execution of the \gls{workflow}, from a message of the user to its results.
 The selection of the technologies is guided by the following properties of the system:
 \begin{itemize}
     \item The \gls{workflow} moves back to earlier steps and stops at \glspl{reviewpoint}.
@@ -25,7 +24,7 @@ Among the tools that suit these properties, we prefer those that are free of cha
 \label{sec:bg-langgraph}
 
 \paragraph{Overview.}
-LangGraph is a library for the control of long-running programs that keep a state, such as programs built on \glspl{llm}~\cite{langgraph}.
+LangGraph is a library for the control of long-running programs that keep data from one step to the next, such as programs built on \glspl{llm}~\cite{langgraph}.
 It describes a \gls{workflow} as a \term{\gls{stategraph}}, a diagram of steps that all read and update one shared record, called the state~\cite{langgraphgraphapi}.
 In this graph, each step is a node, a function that reads the state, does its task and returns the changes.
 To do its task, a node can call a model or run ordinary program code.
@@ -48,7 +47,7 @@ In \sysname{}, for example, a conditional edge after the analysis of the intervi
 % owner: team
 % @end
 \paragraph{Comparison of Alternatives.}
-The control of the \gls{workflow} can be written as a loop in ordinary program code, or be given to a framework.
+The control of the \gls{workflow} can be written as a loop in ordinary program code, or be handled by a framework.
 Table~\ref{tab:bg-orchestration} compares the alternatives by the way in which they describe the order of the steps and by their support for stopping for a person, according to the documentation of the products.
 
 \begin{table}[H]
@@ -73,7 +72,7 @@ Table~\ref{tab:bg-orchestration} compares the alternatives by the way in which t
     \end{tabularx}
 \end{table}
 
-An own loop adds no dependency, but its branches and loops would be spread over the program code, where they are difficult to see and to test.
+An own loop adds no dependency, but its branches and loops would be placed in many parts of the program code, where they are difficult to see and to test.
 As for the frameworks, the maintainer of AutoGen has archived the project~\cite{autogenrepo}, and the \glspl{agent} of CrewAI add default instructions to the text that the model receives, which a developer has to override to remove them~\cite{crewaiprompts}.
 Of these alternatives, Microsoft Agent Framework is the closest to LangGraph.
 
@@ -114,10 +113,11 @@ The server program is written in Python.
 It offers its operations as an \gls{api}, a set of operations through which one program uses another.
 FastAPI is a library for building \glspl{api} over \gls{http}, the protocol of the web, from the type declarations of the Python code~\cite{fastapifeatures}.
 These declarations state what kind of value each piece of data is, and FastAPI uses them to check the data of each request and to describe the \gls{api} in the OpenAPI format.
-Besides FastAPI, the server program checks data with Pydantic, accesses the database with SQLAlchemy, and changes the structure of the database in versioned steps, called migrations, with Alembic.
+Besides FastAPI, the server program checks data with Pydantic, accesses the database with SQLAlchemy, and changes the structure of the database in versioned steps, called \term{migrations}, with Alembic.
 
 \paragraph{Rationale for Selection.}
-The choice of Python follows from that of LangGraph, which is offered for Python and for JavaScript and TypeScript~\cite{langgraph, langgraphjs} and whose Python version is expected to be better supported.
+The choice of Python follows from that of LangGraph.
+LangGraph is offered for Python and for JavaScript and TypeScript~\cite{langgraph, langgraphjs}, and we chose Python because the Python package is downloaded more often than the JavaScript one~\cite{pypistatslanggraph, npmlanggraph}.
 
 For the server itself, the main alternative was a ready-made server for LangGraph, LangSmith Agent Server, which offers an \gls{api}, saves the state of runs and pauses them for human review~\cite{agentserver}.
 We nevertheless chose to build our own server with FastAPI in order to control the sign-in of users, the structure of the data and the rules of requirements engineering.
@@ -134,8 +134,8 @@ In addition, because the \gls{workflow} runs in the same single process that ser
 A relational database stores data in tables that are linked to one another.
 SQLite is a relational database kept in a single file, without a separate server program~\cite{sqliteabout}.
 PostgreSQL, in contrast, is an open-source database server of the object-relational kind, which extends the relational one with further data types~\cite{postgresqlabout}.
-A vector is a list of numbers, and PostgreSQL can search for similar vectors with its extension pgvector~\cite{pgvector}.
-This search can compare texts by their \term{\glspl{embedding}}, vectors that a model computes for texts so that texts with a similar meaning get similar vectors.
+With its extension pgvector, PostgreSQL can also search for similar vectors~\cite{pgvector}.
+Such a search can compare texts by their \glspl{embedding} (Section~\ref{sec:bg-rag}), because texts with a similar meaning have similar vectors.
 
 \paragraph{Rationale for Selection.}
 We chose SQLite for development because it keeps the setup to one file.
@@ -161,13 +161,13 @@ The use of TypeScript follows from this choice, as Next.js has built-in support 
 Data types are a further reason: in a study of corrected errors in public JavaScript projects, the TypeScript checker reported 15\% of them after types had been added by hand~\cite{gao2017type}.
 
 \paragraph{Role and Limitations.}
-The rules of requirements engineering stay in the server program, so the web interface holds none of them.
-With Next.js, we accept a heavier development server and one more server process in the deployment.
+The rules of requirements engineering are kept in the server program, so the web interface holds none of them.
+With Next.js, we accept a development server that uses more resources and one more server process in the deployment.
 
 \subsection{Supporting Technologies}
 \label{sec:bg-tech-supporting}
 
-The technologies of Table~\ref{tab:bg-supporting} serve single tasks around the main ones and were selected mainly because they are widely used or free of charge.
+The technologies of Table~\ref{tab:bg-supporting} serve single tasks besides those of the main ones and were selected mainly because they are widely used or free of charge.
 
 \begin{table}[H]
     \centering
@@ -180,7 +180,7 @@ The technologies of Table~\ref{tab:bg-supporting} serve single tasks around the 
         \hline
         Model interfaces of LangChain~\cite{langchainmodels} & Call the models of Anthropic, of OpenAI and of services with an interface compatible with that of OpenAI & The model and the provider of each \gls{agent} role are changed in a configuration \\
         \hline
-        Server-Sent Events~\cite{ssestandard} & Send the events of a run to the browser, which connects again after a lost connection & Updates travel in one direction, so the two-way protocol WebSocket~\cite{rfc6455} is not needed \\
+        Server-Sent Events~\cite{ssestandard} & Send the events of a run to the browser, which connects again after a lost connection & Updates are sent in one direction only, so the two-way protocol WebSocket~\cite{rfc6455} is not needed \\
         \hline
         Tailwind \acrshort{css} and shadcn/ui~\cite{shadcndocs} & Styles and components of the web interface & The program code of the components is part of the project and can be changed \\
         \hline

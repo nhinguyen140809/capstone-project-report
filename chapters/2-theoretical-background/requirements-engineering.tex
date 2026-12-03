@@ -1,0 +1,167 @@
+\section{Requirements Engineering}
+\label{sec:bg-re}
+
+Section~\ref{sec:motivation} introduced \gls{re} and its activities of \gls{elicitation} and analysis, \gls{specification} and \gls{validation}.
+In practice these activities are interleaved and repeated in rounds, which Sommerville draws as a spiral~\cite[pp.~111--112]{sommerville2016software}.
+Requirements also change after they are written, for example when a business or its technology changes.
+\term{Requirements management} is the activity of managing and controlling these changes~\cite[p.~134]{sommerville2016software}.
+
+\subsection{Requirements and Their Types}
+\label{sec:bg-requirement-types}
+
+A requirement describes a service that a system has to provide, or a limit that applies to it~\cite[p.~102]{sommerville2016software}.
+\Glspl{fr} state what a system must do, and \glspl{nfr} state how well it must work (Section~\ref{sec:rw-llm-re}).
+Some requirements, however, limit how a system may be built, for example by fixing its programming language.
+Sommerville counts these limits among the \glspl{nfr}~\cite[p.~107]{sommerville2016software}.
+The Volere method of Robertson and Robertson instead keeps the constraint as a third type beside \glspl{fr} and \glspl{nfr}~\cite[p.~3]{robertson2009atomic}, and this project follows this division.
+A constraint is a limit that is imposed from outside on the system, its design or implementation, or its development process~\cite[Sec.~3.1.7]{iso29148}.
+Table~\ref{tab:bg-requirement-types} gives an invented example of each type from the mentor platform.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Types of requirements, with examples from the mentor platform.}
+    \label{tab:bg-requirement-types}
+    \begin{tabularx}{\linewidth}{|p{0.27\linewidth}|X|}
+        \hline
+        \textbf{Type} & \textbf{Example} \\
+        \hline
+        Functional requirement & The system shall let a student ask a mentor for a meeting. \\
+        \hline
+        Non-functional requirement & A search for mentors shall show its results within 2 seconds. \\
+        \hline
+        Constraint & Students shall sign in with the account that their university issues. \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+An \gls{nfr} should contain numbers whenever possible, so that it can be objectively tested~\cite[p.~110]{sommerville2016software}.
+The \term{\gls{fitcriterion}} of a requirement is a measurement with which one can test objectively whether a solution fits the requirement~\cite[p.~4]{robertson2009atomic}.
+In the second example of the table, it is the limit of 2 seconds.
+
+\subsection{Elicitation Techniques}
+\label{sec:bg-elicitation}
+
+The interview is a widely used \gls{elicitation} technique~\cite{zowghi2005elicitation}.
+In a \term{closed interview}, the questions that the \gls{stakeholder} answers are fixed beforehand, whereas an \term{open interview} follows no set plan and explores the issues that arise~\cite[p.~115]{sommerville2016software}.
+Another technique is the scenario, a description of an example session in which a user interacts with the system~\cite[p.~119]{sommerville2016software}.
+Further techniques are observation of people at work (ethnography), workshops, questionnaires and prototyping~\cite{zowghi2005elicitation}.
+
+Interviews and observation may still miss \glspl{latentneed}, which users have not put into words and others do not expect (Section~\ref{sec:rw-persona})~\cite{ataei2025elicitron}.
+Since users do not state such a need, an engineer has to infer it, for example from the problems that they describe.
+An inferred need therefore remains an assumption until users confirm it.
+
+\subsection{Analysis and Negotiation}
+\label{sec:bg-analysis}
+
+Sommerville describes \gls{elicitation} and analysis as a cycle of four activities~\cite[pp.~113--114]{sommerville2016software}:
+\begin{itemize}
+    \item \textbf{Discovery and understanding:} requirements are gathered from \glspl{stakeholder} and documents.
+    \item \textbf{Classification and organization:} related requirements are grouped.
+    \item \textbf{Prioritization and negotiation:} requirements are ranked, and conflicts between them are found and resolved through negotiation.
+    \item \textbf{Documentation:} the requirements are written down as input to the next round.
+\end{itemize}
+One way to classify the input of the \glspl{stakeholder} is to treat each group of similar \glspl{stakeholder} as a viewpoint~\cite[p.~114]{sommerville2016software}.
+Viewpoints often differ, so conflicts are to be expected, and the \glspl{stakeholder} usually have to meet and agree on a compromise.
+In an invented case on the mentor platform, students want to ask for a meeting at any time, whereas mentors want to deal with such requests only during their office hours.
+A compromise could be that a student sends a request at any time and that the mentor answers it during office hours.
+
+\subsection{Specification and Quality}
+\label{sec:bg-specification}
+
+% @need iso29148-characteristics
+% kind: source
+% priority: medium
+% need: the text of clauses 5.2.5 and 5.2.6 of ISO/IEC/IEEE 29148:2018
+% why: the characteristics of a requirement and of a set of requirements, and their descriptions,
+%   have not been compared with the standard
+% ask: Can the team get pages 12 and 13 of the standard, for example through the library?
+% cover: the names and meanings of the characteristics of a requirement and of a set
+% checked: the public preview ends in the definitions and only names both clauses in its
+%   contents list; the textbook of Sommerville does not mention the standard
+% owner: team
+% @end
+According to the standard \gls{iso}/\gls{iec}/\gls{ieee} 29148 on \gls{re}, a well-written requirement is necessary, unambiguous, complete, feasible, verifiable and correct~\cite{iso29148}.
+It also has an appropriate level of detail, states only one thing (it is singular) and follows the agreed template (it is conforming).
+A requirement is verifiable when there is a way to prove that the system satisfies it.
+The whole set of requirements should be complete, consistent, feasible, comprehensible and able to be validated.
+\sysname{} is designed to check its drafted requirements against these characteristics, which also serve as criteria for evaluation (Section~\ref{sec:bg-metrics-judge}).
+
+A requirement written in natural language often fails to be unambiguous because of \term{ambiguity}: a sentence can be read in more than one way.
+Berry et al.\ distinguish four broad classes of linguistic ambiguity~\cite[Sec.~3.3]{berry2003ambiguity}, shown here with invented sentences about the mentor platform:
+\begin{itemize}
+    \item \textbf{Lexical:} a word has several meanings.
+        In ``The system shall list the free mentors'', the word ``free'' can mean available or without charge.
+    \item \textbf{Syntactic:} a sentence has more than one grammatical structure.
+        In ``Students can message mentors with a verified account'', the account can belong to the students or to the mentors.
+    \item \textbf{Semantic:} a sentence has several readings in its context, although no word or structure is ambiguous.
+        ``Every student shall be assigned to a mentor'' can mean one mentor for all students or possibly a different mentor for each.
+    \item \textbf{Pragmatic:} even when the context is known, a reader can understand the sentence in more than one way.
+        In ``The system shall notify mentors and students when they change a meeting'', the word ``they'' can refer to the mentors, to the students or to both.
+\end{itemize}
+Berry et al.\ treat \term{vagueness} as a related phenomenon: a requirement is vague when a reader cannot tell what measurement would show that it is met, as with a ``fast'' response.
+
+\subsection{User Stories and the Product Backlog}
+\label{sec:bg-user-stories}
+
+A \gls{userstory}, introduced in Section~\ref{sec:rw-applications}, consists of a short text, the conversations of the \glspl{stakeholder} about it and its acceptance criteria~\cite[p.~383]{lucassen2016userstories}.
+The most widespread form of the text, popularized by Cohn, is~\cite[p.~383]{lucassen2016userstories}:
+\begin{center}
+    \textit{As a} $\langle$type of user$\rangle$, \textit{I want} $\langle$goal$\rangle$, \textit{so that} $\langle$reason$\rangle$.
+\end{center}
+On the mentor platform, a story could read: \textit{As a student, I want to ask a mentor for a meeting, so that I can get advice on my career.}
+The acceptance criteria are the conditions that are tested to decide whether the story is done.
+They are often written as scenarios in the form that North proposed: a starting situation (Given), an event (When) and the expected outcome (Then)~\cite{north2006bdd}.
+Stories also differ in size.
+An \term{\gls{epic}} is a story that is too large to implement as it is and is therefore broken down into smaller ones~\cite[p.~384]{lucassen2016userstories}.
+To judge the quality of a story, Wake proposed six criteria: \gls{invest}~\cite{wake2003invest,lucassen2016userstories}.
+In the description of Wake, a good story has these properties:
+\begin{itemize}
+    \item \textbf{Independent:} it does not overlap with other stories, so that stories can be built in any order.
+    \item \textbf{Negotiable:} its details are left to be settled between the customer and the developers.
+    \item \textbf{Valuable:} it has value for the customer.
+    \item \textbf{Estimable:} its effort can be estimated well enough to rank and schedule it.
+    \item \textbf{Small:} it takes at most a few weeks of work of one person.
+    \item \textbf{Testable:} it is understood well enough that a test could be written for it.
+\end{itemize}
+
+\Glspl{userstory} are one kind of item in a product backlog~\cite[p.~85]{sommerville2016software}.
+In Scrum, a widely used method of agile development, this backlog is the list of the things that the team has to do on the product.
+Its items are ordered by priority.
+One scheme for these priorities is \gls{moscow}, which Clegg and Baker proposed for requirements in 1994~\cite[Sec.~2]{miranda2022moscow}.
+Its classes are Must Have, Should Have, Could Have and Won't Have.
+
+\subsection{Requirements Validation}
+\label{sec:bg-validation}
+
+\Gls{validation}, introduced in Section~\ref{sec:motivation}, checks the requirements against what the customer wants~\cite[pp.~129--130]{sommerville2016software}.
+It matters because correcting an error that is found only during development or use is costly: the design and the code have to change as well, and the system has to be tested again.
+The checks cover the following points:
+\begin{itemize}
+    \item \textbf{Validity:} the requirements reflect the real needs of the users.
+    \item \textbf{Consistency:} the requirements do not conflict with one another.
+    \item \textbf{Completeness:} they define all the functions and constraints that the users intend.
+    \item \textbf{Realism:} they can be implemented within the budget and the schedule.
+    \item \textbf{Verifiability:} tests can be written that show whether the delivered system meets each of them.
+\end{itemize}
+Several techniques support these checks~\cite[p.~130]{sommerville2016software}.
+In a review, a team of reviewers reads the requirements to find errors and inconsistencies.
+With a prototype, an executable model of the system, users can try whether it meets their needs.
+Writing test cases for the requirements reveals those that are hard to test.
+Even so, a team rarely finds every problem during validation, partly because users find it hard to judge from a written description whether a system will support their work.
+
+\subsection{Traceability}
+\label{sec:bg-traceability}
+
+Section~\ref{sec:problem-statement} defined \gls{traceability} as the ability to follow a requirement from its origin to its later use, and back again~\cite{gotel1994traceability}.
+A reader who follows a requirement backward reaches its origin, such as a \gls{stakeholder} and a statement.
+A reader who follows it forward reaches what is built from it, such as design elements, backlog items, program code and tests.
+In an invented case on the mentor platform, the requirement is that a student can ask a mentor for a meeting.
+A backward link leads to a student who said in an interview that mentors are hard to reach, and forward links lead to the user story and the tests for meeting requests.
+With these links, a team can analyze why a change is proposed and what the change affects~\cite[p.~134]{sommerville2016software}.
+A \term{traceability matrix} is a table that shows the links between requirements, the higher-level requirements or needs behind them and their implementation~\cite[Sec.~3.1.24]{iso29148}.
+
+Gotel and Finkelstein distinguish two kinds of \gls{traceability} by the point at which a requirement enters the \gls{specification}~\cite[p.~97]{gotel1994traceability}.
+\term{Pre-requirements specification traceability} concerns the life of a requirement before this point, such as who stated it and how it was derived.
+\term{Post-requirements specification traceability} concerns its life after this point, such as its use in design and implementation.
+Most problems that their study attributed to poor \gls{traceability} concerned the first kind (Section~\ref{sec:problem-statement}).

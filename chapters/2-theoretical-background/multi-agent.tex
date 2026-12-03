@@ -1,0 +1,36 @@
+\section{LLM-Based Agents and Multi-Agent Systems}
+\label{sec:bg-agents}
+
+An \gls{agent}, as introduced in Section~\ref{sec:motivation}, is a program in which an \gls{llm} plays one role.
+
+\subsection{Parts of an Agent}
+\label{sec:bg-agent-parts}
+
+Wang et al.\ divide the construction of an \gls{llm}-based \gls{agent} into four parts~\cite{wang2024agentsurvey}:
+\begin{itemize}
+    \item \textbf{Profile:} identifies the role of the \gls{agent}, usually in its \gls{prompt}.
+    \item \textbf{Memory:} lets the \gls{agent} recall what it did and observed before.
+    \item \textbf{Planning:} decides on future actions.
+    \item \textbf{Action:} turns the decisions into outputs, such as a text or a call of a function.
+\end{itemize}
+An \gls{agent} that plays a student could, for example, have a description of the student as its profile and the questions asked so far as its memory.
+It would then plan what to mention, and its action would be the text of its answer.
+
+Agents with such parts can also imitate people.
+Park et al.\ built \glspl{agent} that store their experiences, reflect on them and plan from them, and showed that such \glspl{agent} can behave in a way that people find believable~\cite{park2023generativeagents}.
+This finding suggests that a model can play a \gls{stakeholder}, although believable behavior does not show that it matches real people.
+
+\subsection{Communication between Agents}
+\label{sec:bg-communication}
+
+The \glspl{agent} of a \gls{maframework} need a way to communicate.
+Guo et al.\ describe this communication by several aspects~\cite[Sec.~3.3]{guo2024masurvey}.
+One of them, the \term{paradigm}, is the style of the interaction: the \glspl{agent} cooperate towards a shared goal, debate by defending and criticizing viewpoints, or compete for goals of their own.
+Another, the structure, is the organization of the network between them, for which the survey shows four typical forms:
+\begin{itemize}
+    \item \textbf{Layered:} the \glspl{agent} are arranged in levels and mainly talk to adjacent levels.
+    \item \textbf{Decentralized:} the \glspl{agent} talk directly to each other.
+    \item \textbf{Centralized:} a central \gls{agent} coordinates, and the others mainly interact through it.
+    \item \textbf{Shared message pool:} the \glspl{agent} publish messages to a common pool and subscribe to those that are relevant to them.
+\end{itemize}
+If one \gls{agent} hands requirements to a writer and a checker and collects their results, for example, the structure is centralized.

@@ -1,0 +1,130 @@
+\section{Evaluation of Generated Requirements}
+\label{sec:bg-metrics}
+
+Generated requirements can be evaluated by how widely they cover the possible needs and by the quality of each requirement, and for a system built on \glspl{llm}, cost and time matter as well.
+In the next phase, we will evaluate \sysname{} with measures of these kinds.
+
+% The evaluation does not use reference requirements (decided on 2026-12-03), so the reference-based
+% measures are commented out. Embeddings are defined in sec:bg-rag, cosine similarity below.
+%
+% Entry of refs.bib that the commented text needs:
+%   @inproceedings{zhang2020bertscore,
+%       title     = {{BERTScore}: Evaluating Text Generation with {BERT}},
+%       author    = {Zhang, Tianyi and Kishore, Varsha and Wu, Felix and Weinberger, Kilian Q. and Artzi, Yoav},
+%       booktitle = {International Conference on Learning Representations},
+%       year      = {2020},
+%       url       = {https://openreview.net/forum?id=SkeHuCVFDr}
+%   }
+%
+% \subsection{Reference-Based Metrics}
+% \label{sec:bg-metrics-reference}
+%
+% Reference requirements are requirements that people, such as experts, have written for the same product.
+% A generated requirement matches a reference requirement when both mean the same, even in different words.
+% Let $G$ be the set of generated requirements and $R$ the set of reference requirements.
+% Let $M \subseteq G$ hold the generated requirements that match a reference, and $M_R \subseteq R$ the reference requirements that are matched.
+% The \gls{precision}, \gls{recall} and \gls{f1} score of Section~\ref{sec:rw-llm-re} are then
+% \begin{equation}
+%     \mathrm{Precision} = \frac{|M|}{|G|}, \qquad
+%     \mathrm{Recall} = \frac{|M_R|}{|R|}, \qquad
+%     F_1 = \frac{2 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}},
+%     \label{eq:bg-precision-recall}
+% \end{equation}
+% where $|S|$ is the number of elements of a set $S$.
+%
+% These measures count a requirement as either matching or not, whereas BERTScore measures how similar two texts are~\cite{zhang2020bertscore}.
+% It relies on vectors, which are lists of numbers.
+% \term{\Glspl{embedding}} are vectors that a model computes for texts or for their parts, such that a similar meaning gives similar vectors.
+% BERTScore computes an \gls{embedding} for each \gls{token}, which depends on the surrounding \glspl{token}, and scales it to length 1.
+% The similarity of two \glspl{token} is then the inner product of their vectors, called the cosine similarity.
+% Each \gls{token} is matched to the most similar \gls{token} of the other text.
+% For a candidate text $x$ with the \gls{token} vectors $\mathbf{x}_i$ and a reference text $y$ with the vectors $\mathbf{y}_j$,
+% \begin{equation}
+%     P_{\mathrm{BERT}} = \frac{1}{|x|}\sum_{i=1}^{|x|} \max_{j} \mathbf{x}_i^\top \mathbf{y}_j, \qquad
+%     R_{\mathrm{BERT}} = \frac{1}{|y|}\sum_{j=1}^{|y|} \max_{i} \mathbf{x}_i^\top \mathbf{y}_j,
+%     \label{eq:bg-bertscore}
+% \end{equation}
+% where $|x|$ and $|y|$ are the numbers of \glspl{token} of the two texts.
+% BERTScore combines the two values of~\eqref{eq:bg-bertscore} in the same way as the \gls{f1} score combines \gls{precision} and \gls{recall}.
+
+\subsection{Coverage and Diversity Metrics}
+\label{sec:bg-metrics-diversity}
+
+Coverage and diversity metrics describe how varied a set of requirements is.
+They rely on the \glspl{embedding} of Section~\ref{sec:bg-rag}, which are similar for texts with a similar meaning.
+Each of the $n$ requirements of a set is turned into an \gls{embedding} $\mathbf{e}_i \in \mathbb{R}^d$, a vector of $d$ numbers.
+The set then becomes $n$ points $E = \{\mathbf{e}_1, \dots, \mathbf{e}_n\}$ in a space of $d$ dimensions.
+
+The \term{\gls{mdc}} is the average distance of these points to their mean, the \term{centroid} $\bar{\mathbf{e}}$~\cite{ataei2025elicitron}:
+\begin{equation}
+    \mathrm{\acrshort{mdc}} = \frac{1}{n}\sum_{i=1}^{n} \left\lVert \mathbf{e}_i - \bar{\mathbf{e}} \right\rVert, \qquad
+    \bar{\mathbf{e}} = \frac{1}{n}\sum_{i=1}^{n} \mathbf{e}_i,
+    \label{eq:bg-mdc}
+\end{equation}
+where $\lVert \mathbf{v} \rVert$ is the length of a vector $\mathbf{v}$.
+A larger value means that the requirements lie further from their common center.
+
+The \term{\gls{chv}} measures how much space the points enclose, and a larger volume indicates a more diverse set~\cite{ataei2025elicitron}.
+A set is convex when it contains the straight line between any two of its points.
+The smallest convex set that contains all the points of $E$ is called their \term{convex hull}, and the \acrshort{chv} is the volume of this hull.
+The hull consists of all weighted averages of the points~\cite[p.~24]{boyd2004convex}:
+\begin{equation}
+    \operatorname{conv}(E) = \Bigl\{ \sum_{i=1}^{n} \alpha_i \mathbf{e}_i : \alpha_i \geq 0, \ \sum_{i=1}^{n} \alpha_i = 1 \Bigr\},
+    \label{eq:bg-hull}
+\end{equation}
+where $\alpha_i$ is the weight of $\mathbf{e}_i$.
+The $n$ points always lie in a flat space of at most $n - 1$ dimensions, as two points lie on a line and three on a plane.
+Therefore, the volume $\operatorname{vol}_d$ of the hull in $\mathbb{R}^d$ is zero when the points are too few:
+\begin{equation}
+    n \leq d \implies \operatorname{vol}_d \bigl( \operatorname{conv}(E) \bigr) = 0 .
+    \label{eq:bg-hull-zero}
+\end{equation}
+An \gls{embedding} usually has more dimensions than a set has requirements, and by~\eqref{eq:bg-hull-zero} the volume is then zero.
+In that case, the points are first mapped to fewer dimensions by a reduction $\pi \colon \mathbb{R}^d \to \mathbb{R}^m$ with $m < n$.
+One such reduction is a principal component analysis, which keeps the directions in which the points differ most.
+The \acrshort{chv} is then computed from the reduced points:
+\begin{equation}
+    \mathrm{\acrshort{chv}} = \operatorname{vol}_m \bigl( \operatorname{conv}(\pi(E)) \bigr),
+    \label{eq:bg-chv}
+\end{equation}
+where $\pi(E)$ is the set of the reduced points.
+Its value is sensitive to single outlying points~\cite{ataei2025elicitron}.
+
+A third measure, the Vendi Score, can be read as the effective number of distinct elements of a set~\cite{friedman2023vendi}.
+It uses a similarity function that gives 1 for two identical requirements, such as the cosine similarity of their \glspl{embedding}.
+The cosine similarity of two vectors is obtained by scaling each vector to length 1 and then taking their inner product, the sum of the products of their corresponding numbers.
+The similarities of all pairs form a matrix $K$, a table of numbers with $n$ rows and $n$ columns.
+An eigenvalue of a matrix $A$ is a number $\lambda$ for which $A\mathbf{v} = \lambda\mathbf{v}$ holds for some vector $\mathbf{v}$ other than zero.
+The $n$ eigenvalues $\lambda_1, \dots, \lambda_n$ of $K/n$ are not negative and add up to 1, and the score is
+\begin{equation}
+    \mathrm{VS} = \exp\!\left(-\sum_{i=1}^{n} \lambda_i \log \lambda_i\right),
+    \label{eq:bg-vendi}
+\end{equation}
+where a term with $\lambda_i = 0$ counts as 0.
+The score equals $n$ when no two requirements are similar at all and 1 when all are identical.
+The similarity function has to be positive semidefinite, which means that no matrix $K$ that it produces has a negative eigenvalue, and the cosine similarity has this property.
+In an invented case on the mentor platform, ten requirements that all concern the booking of meetings are expected to give lower values of the three measures than ten requirements that concern booking, privacy, payment and accessibility.
+
+\subsection{Evaluation by Raters}
+\label{sec:bg-metrics-judge}
+
+Qualities such as being unambiguous or verifiable cannot be computed from a text.
+A rater judges them with a \term{rubric}, a list of criteria with a description of the possible scores.
+For example, a rater can score each requirement from 1 to 5 for each characteristic of Section~\ref{sec:bg-specification}, and each \gls{userstory} for each \acrshort{invest} criterion.
+
+Ratings by people are slow and expensive, so a model can be used as the rater instead~\cite{zheng2023llmjudge}.
+An \term{\gls{llm} judge} is a model that is asked to rate the output of other models.
+One method that uses an \gls{llm} judge is G-Eval, in which the judge first writes the steps of the evaluation from the criteria and then follows them to rate a text~\cite{liu2023geval}.
+On a text summarization task, its scores agreed better with human ratings than the scores of earlier automatic measures did.
+\Gls{llm} judges also have biases~\cite{zheng2023llmjudge}.
+They tend to prefer longer answers, and some have been observed to favor their own answers, although the evidence for this second bias is not conclusive.
+A judge should therefore differ from the models whose output it rates, and its ratings of a sample should be compared with ratings by people.
+To compare a judge with people, an evaluator can measure the agreement of their numeric scores with an intraclass correlation coefficient, which has several forms for different study designs~\cite{shrout1979icc}.
+
+\subsection{Cost and Duration}
+\label{sec:bg-metrics-cost}
+
+In the rest of this chapter, a run is one execution of the \gls{workflow}, from a message of the user to the results that the system returns.
+Each run of a system built on \glspl{llm} costs \glspl{token}, money and time.
+The numbers of input, output and cached \glspl{token}, the cost and the duration can be recorded for a whole run and for each \gls{agent} role.
+A comparison with the quality of the results then shows whether more \glspl{agent}, more \glspl{persona} or more repetitions of earlier steps are worth their cost.
