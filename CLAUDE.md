@@ -32,6 +32,10 @@ is not a specialist in any field of computer science, including AI and requireme
 engineering. Such a reader must be able to read the report from the first page to the last
 without looking anything up.
 
+UML is the one exception: assume that the reader knows it. Next to a diagram, say what the diagram
+shows and what to notice, not what its symbols mean. Labels and guards inside a diagram must still be
+clear on their own.
+
 ## How to explain
 
 Headings say what each part is about, a definition comes before its details, and steps follow
@@ -50,6 +54,8 @@ up. Chapters may differ in layout to fit their content, so the orders below are 
   abstract and the introduction. Where a passage depends on a term defined far earlier, remind
   the reader of its meaning in a few words.
 - **One name per concept.** Do not vary the name of a thing for style.
+- **User and end user.** A "user" is a person who works with the system of this project. A person who
+  will use the product whose requirements are being written is an "end user".
 - Start a sentence from what the reader already knows and end it with what is new.
 - One idea per paragraph, announced by its first sentence.
 - Follow an abstract statement with a concrete example. Reuse one running example across the
