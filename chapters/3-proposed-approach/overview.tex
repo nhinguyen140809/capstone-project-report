@@ -1,0 +1,63 @@
+\section{Overview and Design Principles}
+\label{sec:pa-overview}
+
+\sysname{} takes a product idea in natural language, with documents that the user may upload, and produces a requirements \gls{specification} and a prioritized \gls{backlog}.
+In this chapter, the user is a person who works with \sysname{}, and an end user is a person who will use the product that the idea describes.
+We divide this task among \glspl{agent} with one role each, and the user reviews some of their results.
+The design follows four principles:
+\begin{itemize}
+    \item \textbf{Grounding before simulation:} each \gls{persona} is built from statements in documents before any \gls{agent} plays it, which addresses the problem of ungrounded \glspl{stakeholder} (Section~\ref{sec:problem-statement}).
+    \item \textbf{Cooperation through \glspl{artifact}:} each \gls{agent} writes its result as an \gls{artifact} that the user can read, and later \glspl{agent} start from that \gls{artifact}.
+        For example, the requirement engineer reads the analysis that the analyst has written.
+        Only in the interviews do two \glspl{agent} talk to each other.
+    \item \textbf{A recorded source:} each \gls{persona}, requirement and \gls{userstory} keeps a link to what it was made from, so that the user can check it.
+    \item \textbf{Limited repetition:} every automatic return to an earlier step has a limit, so that a run, one execution of the \gls{workflow}, ends.
+\end{itemize}
+
+Table~\ref{tab:pa-agents} lists the roles and their results.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Agent roles of the workflow and their results.}
+    \label{tab:pa-agents}
+    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{0.19\linewidth}|X|p{0.23\linewidth}|}
+        \hline
+        \textbf{Role} & \textbf{Responsibility} & \textbf{Result} \\
+        \hline
+        Planner & Sets what the interviews have to find out and from whom & Plan of the interviews \\
+        \hline
+        Corpus builder & Searches for documents and selects those to use & Selected documents \\
+        \hline
+        Stakeholder miner & Extracts from the documents what stakeholders say & Statements of stakeholders \\
+        \hline
+        Persona generator & Writes personas from these statements & Personas \\
+        \hline
+        Interviewer & Asks each persona about the topics of the plan & Interview questions \\
+        \hline
+        Persona agent & Answers as one persona & Interview answers \\
+        \hline
+        Analyst & Derives needs, requirements and open points from the answers & Analysis \\
+        \hline
+        Requirement engineer & Writes the requirements in a standard form & Specification \\
+        \hline
+        Backlog manager & Turns the requirements into epics and user stories & Backlog \\
+        \hline
+        Validator & Checks the specification and the backlog & List of problems \\
+        \hline
+        Intent router & Reads a message of the user & Choice of the next step \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Figure~\ref{fig:pa-workflow} shows the \gls{workflow} as a \gls{uml} activity diagram.
+The paths that lead back upward repeat earlier steps to correct a result, and each such repetition is a \term{\gls{revisionround}}.
+The action \emph{Build grounded personas} is detailed in Figure~\ref{fig:pa-grounding}.
+Messages of the user are not drawn (Section~\ref{sec:pa-routing}).
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{proposed-approach/workflow-activity}
+    \caption{Activity diagram of the workflow of the system.}
+    \label{fig:pa-workflow}
+\end{figure}

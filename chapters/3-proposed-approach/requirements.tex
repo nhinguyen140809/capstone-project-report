@@ -1,0 +1,33 @@
+\section{From Interviews to Requirements}
+\label{sec:pa-requirements}
+
+\subsection{Analysis of the Answers}
+\label{sec:pa-analyst}
+
+The analyst reads all answers and records needs, analyzed requirements, assumptions, ambiguities and conflicts, each linked to its sources.
+A need is stated when a \gls{persona} asked for it, and it is a \gls{latentneed} when the analyst infers it.
+An inferred need remains an assumption (Section~\ref{sec:bg-elicitation}), and the inference alone does not show that it would strongly affect how attractive the product is.
+From the needs the analyst derives the analyzed requirements, testable statements that each have a type and a \gls{moscow} priority.
+It also records the assumptions that no answer settles.
+A conflict lies between requirements or between wishes of \glspl{persona}.
+For Maya, access to a mentor is a stated need, and a notice when a mentor is free could be a latent need.
+
+\subsection{Specification and Backlog}
+\label{sec:pa-specification}
+
+The requirement engineer writes the \gls{specification}: the purpose and scope of the product and the requirements.
+Each requirement is a functional requirement, a non-functional requirement or a constraint (Section~\ref{sec:bg-requirement-types}), and it keeps a link to the analyzed requirements that it comes from.
+When the requirement engineer settles a question that the analysis left open, it records the decision.
+
+The backlog manager then derives \glspl{epic} and \glspl{userstory} (Section~\ref{sec:bg-user-stories}) and gives each a priority.
+Every story implements at least one requirement, and every requirement is implemented by at least one story.
+
+\subsection{Check by a Separate Agent}
+\label{sec:pa-validation}
+
+The validator takes no part in writing the results.
+It checks each requirement against the characteristics of the standard \gls{iso}/\gls{iec}/\gls{ieee} 29148 (Section~\ref{sec:bg-specification}) and each story against the \acrshort{invest} criteria.
+It also checks that the requirements and the stories cover each other.
+It only reports problems, and their correction is left to the \glspl{agent} that write the results.
+Although the \gls{agent} is called a validator, its check of quality is mainly \gls{verification}.
+Whether the requirements describe what is wanted is judged by the user at the reviews.

@@ -1,0 +1,14 @@
+\section{Interviews with Several Personas}
+\label{sec:pa-interviews}
+
+We respond to the problem of few perspectives by interviewing several \glspl{persona} instead of one generic end user.
+What these additional \glspl{persona} contribute is research question~\ref{rq:multiple-perspectives}.
+Each \gls{persona} is interviewed separately and sees only its own interview, so the answers of one do not influence those of another.
+
+An interview combines the closed and open forms of Section~\ref{sec:bg-elicitation}: the plan fixes the topics, and the interviewer chooses follow-up questions from the answers.
+The interviewer asks one neutral question per turn.
+The authors of the interviewing chatbot \gls{llmrei} set a similar rule, because their chatbot overwhelmed interviewees when it asked several questions at once~\cite{korn2025llmrei}.
+The interview ends when the stopping conditions of the plan hold or a maximum number of questions is reached.
+
+A model can give answers that match the beliefs of the person who asks, which is called \gls{sycophancy} (Section~\ref{sec:bg-llm-limitations}).
+Therefore, a \gls{personaagent} should disagree where a question conflicts with its priorities.
