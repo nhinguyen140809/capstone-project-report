@@ -1,0 +1,42 @@
+\section{Iteration, Conflicts and Human Review}
+\label{sec:pa-iteration}
+
+A run that follows a fixed order only once cannot correct an earlier result, so some steps are repeated.
+It is also unclear where a person should take part in such a process (Section~\ref{sec:problem-statement}), which the reviews and messages below address.
+
+\subsection{Revision Rounds and Conflicts}
+\label{sec:pa-rework}
+
+Two kinds of \gls{revisionround} start without the user.
+When an ambiguity or a conflict needs the answer of a \gls{stakeholder}, the \gls{workflow} returns to the interviews.
+There the interviewer puts questions on the open points to the \glspl{persona} who can settle them.
+When the validator reports a problem, the \gls{workflow} returns to the requirement engineer.
+Both returns have a limit on the number of rounds.
+When the validator reaches its limit, the run ends, and the remaining problems stay in its report.
+
+The analyst records each conflict between \glspl{persona}, and a further interview, a recorded decision of the requirement engineer or the user can settle it.
+
+\subsection{Review by the User}
+\label{sec:pa-review}
+
+A person has to judge what the \glspl{agent} cannot check themselves, such as whether the requirements describe what is wanted.
+Therefore, we place a review after each result on which later steps build: the \glspl{persona} before the interviews, the analysis before the \gls{specification}, and the \gls{specification} before the \gls{backlog}.
+These places are a first choice, and research question~\ref{rq:human-involvement} asks which of them helps most.
+
+A run stops at three \glspl{reviewpoint}, each of which can be switched off, and the user can read and edit the result there:
+\begin{itemize}
+    \item \textbf{\Glspl{persona}:} the user approves them before the interviews.
+    \item \textbf{Analysis:} the user accepts it, or asks for a new analysis or new interviews.
+    \item \textbf{\Gls{specification}:} the user accepts it or asks for changes.
+\end{itemize}
+Each review also accepts an answer in the user's own words, which is handled as a message (Section~\ref{sec:pa-routing}).
+No review follows the \gls{backlog}.
+
+\subsection{Messages of the User}
+\label{sec:pa-routing}
+
+With \gls{intentrouting}, the user directs the system by a message, which is read when a run starts or after the current step.
+The intent router sends the message to the \gls{agent} whose result it changes.
+When the message is unclear, the intent router asks the user.
+It never addresses a \gls{personaagent}, because the user does not speak for a \gls{stakeholder}.
+On the mentor platform, the invented message ``Students should also be able to book group sessions'' adds a capability that no \gls{persona} discussed, so it goes to the interviewer.
