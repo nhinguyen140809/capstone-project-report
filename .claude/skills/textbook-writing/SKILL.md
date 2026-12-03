@@ -114,6 +114,8 @@ place is not written yet, record it in the `cover` field of a note.
 - Follow [references/sentences.md](references/sentences.md) for the shape of each sentence and
   for the link between sentences.
 - Say who acts: "the analyst extracts the requirements".
+- Word each statement directly and formally, and use a literal expression rather than an image
+  whenever the reader understands it at once (references/sentences.md, Direct wording).
 - Use verbs rather than noun phrases ("evaluates", not "performs an evaluation of") and break
   long chains of modifiers.
 - Give one concrete instance after an abstract claim. Prefer the product idea used in the
@@ -156,7 +158,8 @@ Before finishing, read every hit of `grep -rnE '[Tt]he team' chapters` outside t
 2. **For truth.** Compare every claim with its source, using citing-sources for cited ones.
    Numbers and citations are unchanged, unless the user asked for a correction.
 3. **For sentences.** Apply [references/sentences.md](references/sentences.md) to every sentence
-   over 25 words and to every sentence that needs a second reading. Then read each paragraph from
+   over 25 words and to every sentence that needs a second reading. Check every sentence, short
+   ones too, for images that a literal expression can replace. Then read each paragraph from
    its start and name the relation of each sentence to the one before.
 4. **For machine patterns.** Follow
    [references/machine-patterns.md](references/machine-patterns.md).
