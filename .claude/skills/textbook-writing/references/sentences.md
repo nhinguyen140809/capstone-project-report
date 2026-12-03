@@ -42,6 +42,27 @@ a pass of their own in a review.
     describes: "models trained on text that can carry out a task" says that the text carries out
     the task. "It", "they", "these" and "also" point to one possible thing only.
 
+## Direct wording
+
+Write each statement as directly as its meaning allows, in formal English, so that the reader
+understands it at the first reading without having to translate an image into its meaning.
+
+- Prefer literal wording to metaphors and other images. An image is allowed only when no literal
+  wording is understood as quickly.
+- Check ordinary words, not only striking images: a verb ("rest on", "draw on", "travel"), an
+  adjective ("heavy") or a preposition ("around") can carry an image.
+- Keep the established terms of the field, even those that began as images ("context window",
+  "technology stack"), and define the ones the reader may not know. Do not invent new images.
+- Direct does not mean casual: no spoken or colloquial words. Keep conditions and uncertainty.
+
+| With an image | Direct |
+|---|---|
+| This content rests on quoted passages. | This content is supported by quoted passages. |
+| Updates travel in one direction. | Updates are sent in one direction only. |
+| We accept a heavier development server. | We accept a development server that uses more resources. |
+| A model can take the place of the raters. | A model can be used as the rater instead. |
+| It is difficult to picture how a system would fit into the work of its users. | Users find it hard to judge whether a system will support their work. |
+
 ## Sentences that connect
 
 Sentences that are each clear can still read as a list of unrelated facts. Adding more linking
