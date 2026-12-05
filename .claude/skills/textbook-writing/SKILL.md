@@ -99,9 +99,9 @@ aim as such ("is designed to", "aims to", "In the design, ..."), never as done.
 | Motivation, objectives, contributions, chapter summaries | None: state the aim and the contribution |
 | Scope | What this phase covers and demonstrates, and what it leaves to the next phase |
 | Comparison of related work or applications | The row of this project is marked, and the text below the table says what its marks rest on |
-| Requirements and design | The whole target design, with the parts that the prototype implements in a status column or one paragraph, outside the explanation of how the design works |
+| Requirements and design | The whole target design, without status marks; the lead-in of the requirements chapter points once to the implementation chapter |
 | Technology of the system | In the role and limitations of the technology concerned |
-| Implementation and demonstration | Only what exists |
+| Implementation and demonstration | Only what exists, and which requirements the prototype meets |
 | Next-phase plan | Everything that is still missing |
 
 When a status is removed from a passage, check that its place in this table states it. If that

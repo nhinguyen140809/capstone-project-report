@@ -85,10 +85,10 @@ up. Chapters may differ in layout to fit their content, so the orders below are 
 ## Truth and sources
 
 - **Design is not implementation.** The requirements and design chapters present the complete,
-  consistent target design, including what the next phase will build, and state which parts the
-  current prototype implements (for example a status column). The implementation chapter, the
-  demonstration and the results describe only what exists. Planned work is written as planned,
-  never as done.
+  consistent target design, including what the next phase will build, without status marks. The
+  lead-in of the requirements chapter says once that the implementation chapter states which
+  requirements the prototype meets. The implementation chapter, the demonstration and the results
+  describe only what exists. Planned work is written as planned, never as done.
 - Report only results that were measured. Facts about the system come from its source
   repository and real runs; when they cannot be checked, ask the user.
 - **No fabricated citations.** Add an entry to `refs.bib` only after checking its title,
