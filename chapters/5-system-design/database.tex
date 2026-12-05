@@ -1,0 +1,58 @@
+\section{Database Design}
+\label{sec:sd-database}
+
+The schema has 24 tables in five groups (Table~\ref{tab:sd-tables}). Figure~\ref{fig:sd-domain-model} shows the main persistent entities and their associations as a \gls{uml} class diagram; tables that only support these entities (sessions, settings, revisions and exports) are left out.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/system-design/uml/domain-model}}
+    \caption{UML class diagram of the main persistent entities.}
+    \label{fig:sd-domain-model}
+\end{figure}
+
+\begingroup\setstretch{1.15}
+\begin{longtable}{|p{0.2\linewidth}|p{0.68\linewidth}|}
+    \caption{Groups of tables of the database.}
+    \label{tab:sd-tables} \\
+    \hline
+    \textbf{Group} & \textbf{Tables and what they hold} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Group} & \textbf{Tables and what they hold} \\
+    \hline
+    \endhead
+    Identity and settings (4) & Users, with their monthly budget; their login sessions; their settings, such as the theme, the default output language and the default run settings; and the model chosen for each agent role. \\ \hline
+    Workspace (4) & Projects with their owner; the counters that number the keys of the items of a project; the uploaded source documents and their versions. \\ \hline
+    Conversation and execution (9) & Threads and their messages, with the delivery status of each message; runs with their status, workflow version and frozen run configuration; the steps of each run with their model, usage and saved state; the ordered event log of each run; the review requests and the human decisions that answer them; the directives that the intent router and the rework control write for the next node; and the usage of the model calls that classify a message before any run exists. \\ \hline
+    Artifacts and trace (5) & Artifacts and their revisions; artifact items and their revisions; and the typed trace links between items, with their quotes. \\ \hline
+    Supporting (2) & Exports with the versions of the artifacts they hold; and the keys that make repeated requests idempotent. \\ \hline
+\end{longtable}
+\endgroup
+
+The design associates users with projects as members (Figure~\ref{fig:sd-domain-model}); the current implementation gives each project a single owner, which is why FR-03 is partly met.
+
+\subsection{Artifact Storage}
+\label{sec:sd-artifact-storage}
+Requirements engineering output has two levels, each in its own generic table: a table of artifacts and a table of artifact items, with the fields of each kind stored in a \gls{json} content field validated against a versioned content schema. The items and the trace links between them form a property graph.
+
+The main design decisions and their trade-offs are summarized in Table~\ref{tab:sd-db-decisions}.
+
+\begin{table}[H]
+    \centering
+    \caption{Main decisions of the database design.}
+    \label{tab:sd-db-decisions}
+    \begin{tabularx}{\linewidth}{|p{2.6cm}|X|X|X|}
+        \hline
+        \textbf{Question} & \textbf{Options considered} & \textbf{Decision} & \textbf{Trade-off} \\
+        \hline
+        Fields of the artifact and item kinds & One table per kind with typed columns; generic tables with a \gls{json} content column & Generic tables, one per level, with a \gls{json} content field validated against a versioned content schema & A field change is a schema change in code, not a migration, which suits fields that change while prompts are tuned; the database does not check the fields, so the application must \\
+        \hline
+        Names of the workflow (roles, nodes, options, kinds, link types) & Database enums; lookup tables; text checked against the workflow definition & Text checked against the versioned workflow definition; every run stores its workflow name and version & A new experiment is a new definition version with no migration, and old runs stay readable; every write must be checked by the application \\
+        \hline
+        Storage of the trace graph & Graph database; relational database & Relational database & The rest of the data (users, runs, events, checkpoints) is relational and the agent runtime can store its checkpoints there; the graph queries needed (trace of an item, matrix, coverage) are shallow \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+The design targets PostgreSQL with the pgvector extension for the embeddings of items. The current implementation runs on SQLite through the same SQLAlchemy models and Alembic migrations, which keeps the development setup to one file; Section~\ref{sec:impl-backend} describes it.

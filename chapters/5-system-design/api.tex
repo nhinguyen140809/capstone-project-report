@@ -1,0 +1,30 @@
+\section{API Design}
+\label{sec:sd-api}
+
+The \gls{api} is a versioned \gls{rest} \gls{api} with \gls{json} bodies, plus one Server-Sent Events (\acrshort{sse}) stream per run. Its design follows from a few drivers:
+\begin{itemize}
+    \item \textbf{The server holds all state.} The browser cannot hold provider keys or run tools, so every screen can be rebuilt from read requests and nothing is kept only in the browser.
+    \item \textbf{A run is a resource, not a request.} A workflow takes minutes and waits for a human, so it must survive a closed tab, a reload and a second device: one request creates a run, and others read or stream it.
+    \item \textbf{Events go through a durable log.} Replay after a reconnection, resume after hours, cost tracking and debugging use the same ordered record of events.
+    \item \textbf{Server to client is a stream, client to server is plain requests.} During a run nearly all data flows down, while the user sends a few separate actions (a message, a decision, a cancellation).
+    \item \textbf{Agent output is structured.} Artifacts and items are typed resources and a review request is a typed event, not a chat message, so that they can be rendered as forms and tables and traced.
+\end{itemize}
+Authentication uses an httpOnly session cookie. A resource the user has no access to answers ``not found'', as one that does not exist, so that identifiers cannot be probed, and every request that changes data must come from the web application's own address, which protects against cross-site request forgery.
+
+\begin{table}[H]
+    \centering
+    \caption{Main resources of the REST API.}
+    \label{tab:sd-api}
+    \begin{tabularx}{\linewidth}{|l|X|}
+        \hline
+        \textbf{Resource} & \textbf{Main operations} \\
+        \hline
+        Account & Register, log in and out, read the profile, read and change the model of each agent role \\
+        Projects & List and read projects, list their artifacts and documents, upload documents \\
+        Threads and runs & Read the messages of a thread, post a message (which starts or feeds a run), read a run, follow its event stream, read and answer its review requests, cancel and retry it \\
+        Artifacts and items & Read the items of an artifact, edit, add, reorder and delete items, read the trace of an item \\
+        Traceability & Read the traceability matrix and the coverage of a project \\
+        Workflow & Read the workflow definition and the formats of the artifact and item kinds \\
+        \hline
+    \end{tabularx}
+\end{table}

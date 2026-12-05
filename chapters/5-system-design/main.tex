@@ -1,15 +1,12 @@
 \chapter{System Design}
 \label{chap:system-design}
-\textit{This chapter covers parts of the design that support the approach of Chapter~\ref{chap:proposed-approach}: the calls of the \glspl{agent}, the entries that they store and two supporting components.}
+\textit{This chapter designs the system that meets the requirements of Chapter~\ref{chap:requirements}: the behavioral models that refine the use cases; the architecture, the alternatives considered and the way it realizes the non-functional requirements; the database, the \gls{api} and the user interface; and, finally, the traceability from every functional requirement to the design.}
 
-% @need system-design-chapter
-% kind: content
-% priority: high
-% need: the rest of the system design, with the sections below merged into it
-% why: these sections were moved here from the proposed approach for the time being and do not
-%   yet form the chapter
-% ask: Under which parts of the full system design does each of these sections belong?
-% owner: team
-% @end
-
+\input{chapters/5-system-design/behavior}
+\input{chapters/5-system-design/architecture}
 \input{chapters/5-system-design/moved-from-approach}
+\input{chapters/5-system-design/database}
+\input{chapters/5-system-design/api}
+\input{chapters/5-system-design/user-interface}
+\input{chapters/5-system-design/traceability}
+\input{chapters/5-system-design/summary}

@@ -55,12 +55,14 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 Convention:
 
 - Mỗi chương là một thư mục `chapters/<order>-<name>/`. File `main.tex` của chapter chứa lệnh `\chapter{}` và `\input` các section, mỗi section nằm trong một file riêng.
+- Diagram theo chuẩn UML (use case, activity, state machine, sequence, class, component, package, deployment) được vẽ bằng TikZ, mỗi diagram một file trong `figures/<chapter name>/uml/<name>.tex` và được `\input` trong environment `figure`. Ký hiệu UML dùng chung khai báo tại `styles/uml.tex`; sequence diagram dùng package `pgf-umlsd`, class diagram dùng `pgf-umlcd`. File `.tex` chính là source, không cần export.
 - Hình minh họa đặt trong `figures/<chapter name>/`. Preamble đã khai báo `\graphicspath{{figures/}}`, vì vậy đường dẫn trong `\includegraphics` chỉ cần tính từ `figures/`.
 - Mọi đường dẫn trong `\input` và `\include` đều tính từ thư mục gốc của repo, kể cả khi lệnh nằm trong file của một chapter.
 - Tên đề tài, giai đoạn, sinh viên, giảng viên và ngày tháng chỉ được khai báo tại `metadata.tex`. Trang bìa, các trang đầu và PDF properties đều lấy thông tin từ file này. Chẳng hạn, trước khi nộp giai đoạn 2, chỉ cần sửa `\newcommand{\reportphase}{Phase 2}` và `\reportdate` thay vì tìm và sửa từng vị trí.
 - Mỗi người được khai báo một lần trong `metadata.tex` bằng `\newstudent` hoặc `\newperson`. Danh xưng trước tên giảng viên là học hàm; nếu không có học hàm thì ghi `Dr.` (tiến sĩ) hoặc `Mr.` (thạc sĩ). Khi viết tên giảng viên, dùng `\covername` (trang bìa), `\fullname` (trang chữ ký) hoặc `\drname` (đoạn văn) kèm key của người đó. Loại report trong đoạn văn được viết bằng `\reportkindintext`.
 - Tên trường và khoa chỉ khai báo trong `glossary.tex`. Tên còn được nhắc lại thì dùng `\gls{...}` (lần đầu in đầy đủ, sau đó in tên tắt); chỗ chỉ cần tên đầy đủ, như trang bìa và trang chữ ký, thì dùng `\glsentrylong{...}`.
 - Với hình vẽ bằng công cụ như draw.io hay Excalidraw, cần commit cả file source để có thể chỉnh sửa về sau (xem mục [Figures và file source của diagram](#figures-và-file-source-của-diagram)).
+- Tên hệ thống đề xuất chỉ khai báo một lần bằng macro `\sysname` trong `metadata.tex`; khi chốt tên, chỉ cần sửa tại đó.
 - Commit message theo Conventional Commits với tập `type` và `scope` riêng cho project, xem [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Ví dụ, để thêm chương 6 về evaluation:
@@ -99,6 +101,10 @@ Một số lưu ý khi export:
 - Excalidraw: export PNG với tùy chọn **Embed scene**. File PNG này vẫn có thể mở lại bằng Excalidraw để chỉnh sửa, nên không cần lưu file source riêng. Cách này chỉ áp dụng cho hình đã có; diagram mới dùng công cụ ở mục [Diagram](#diagram).
 - Không dùng trực tiếp file SVG vì `pdflatex` không đọc được định dạng này. Cần export sang PDF trước.
 - Ảnh chụp màn hình không có file source, chỉ cần đặt file PNG trong `figures/<chapter name>/`.
+
+### Caption của hình và bảng
+
+Định dạng caption được cố định trong `styles/floats.tex` (`\captionsetup{labelfont=bf, labelsep=colon}`): phần nhãn như **Figure 4.1:** hay **Table 4.1:** luôn in đậm, kể cả bảng `longtable` và hình con (`subfigure`). Khi thêm hình hoặc bảng chỉ cần viết `\caption{...}` bình thường, không tự thêm `\textbf` vào caption.
 
 ## Install compiler
 
