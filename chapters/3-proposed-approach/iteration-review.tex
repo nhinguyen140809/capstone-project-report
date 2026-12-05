@@ -2,7 +2,7 @@
 \label{sec:pa-iteration}
 
 A run that follows a fixed order only once cannot correct an earlier result, so some steps are repeated.
-It is also unclear where a person should take part in such a process (Section~\ref{sec:problem-statement}), which the reviews and messages below address.
+It is also unclear where a person should take part in such a process (Section~\ref{sec:problem-statement}), which the reviews, messages and comments below address.
 
 \subsection{Revision Rounds and Conflicts}
 \label{sec:pa-rework}
@@ -40,3 +40,36 @@ The intent router sends the message to the \gls{agent} whose result it changes.
 When the message is unclear, the intent router asks the user.
 It never addresses a \gls{personaagent}, because the user does not speak for a \gls{stakeholder}.
 On the mentor platform, the invented message ``Students should also be able to book group sessions'' adds a capability that no \gls{persona} discussed, so it goes to the interviewer.
+
+\subsection{Additions Requested by the User}
+\label{sec:pa-additions}
+
+The user may notice that a result is incomplete, for example when no \gls{persona} has mentioned a requirement that the product needs.
+The words of the user do not show what a \gls{stakeholder} needs, so \sysname{} records such a request as the origin of what it adds, apart from the documents and the interviews.
+The user can then see which \glspl{persona} and requirements were requested.
+
+For a new requirement, \sysname{} first looks for support, in the documents it has, in further documents or in interviews.
+In the interviews, the interviewer asks the \glspl{persona} concerned how they handle the matter today.
+It does not ask whether they want the capability, because a \gls{personaagent} may agree with a proposal regardless of the needs of its \gls{stakeholder} group (Section~\ref{sec:pa-interviews}).
+For the group sessions, the interviewer could ask Maya how she currently meets a mentor and who else participates.
+If no support is found, the user decides whether the requirement is still added, and it is shown as requested and without support.
+
+A \gls{persona} is added only when statements in documents support it, because every \gls{persona} is built from such statements (Section~\ref{sec:pa-construction}).
+If no statement supports it, the system declines the request and states the reason.
+
+\subsection{Comments of the User}
+\label{sec:pa-comments}
+
+A user who reads a result during a run may want to record a doubt immediately.
+For this purpose, the user can attach a comment to a passage, an entry or a whole \gls{artifact}.
+A comment changes no result and starts no step, so it can be written at any time.
+
+The \glspl{agent} act on a comment only at the request of the user.
+The \gls{workflow} then returns to the earliest step whose result has such a comment, and that step answers the comment with a change, a reason for declining or a question.
+A step may also mention a comment that concerns its result and that the user has not asked it to address, but it does not modify its result on the basis of this comment.
+This restraint depends on the instructions given to a model, so tests on samples can check it but cannot guarantee it.
+A comment is never shown to a \gls{personaagent} and never counts as a statement of a \gls{stakeholder}.
+
+On the mentor platform, suppose that the \gls{specification} says that mentors answer quickly.
+While the \gls{backlog} is being written, the user comments on these words and asks within how many hours.
+The run continues, and when the user later asks for the comment to be addressed, the requirement engineer may reply with a question, because no source gives a number of hours.
