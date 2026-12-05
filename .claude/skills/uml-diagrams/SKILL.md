@@ -61,7 +61,7 @@ change the smallest part of the source, and stop to ask if the file changed unex
 | Long text | Wraps onto several lines of at most about 30 characters; never widens a shape or runs along a line |
 
 In draw.io the style comes from the cells of the gallery, in PlantUML from the shared file
-`styles/sequence.puml`, and for DBML from `scripts/dbml_diagram.py`. Change the style there, not
+`styles/sequence.puml`, and for DBML from `scripts/lib/figures/dbml.py`. Change the style there, not
 in one diagram.
 
 ## 5. Draw
@@ -140,7 +140,7 @@ Table loans {
 ## 6. Size for print
 
 Every diagram is included at one common scale (`\diagramscale` in
-`styles/report-macros.tex`), so its text prints at about 10 pt in every figure. A diagram is
+`styles/preamble/macros/diagrams.tex`), so its text prints at about 10 pt in every figure. A diagram is
 therefore never shrunk to fit: it has to be small enough itself, at most about 490 px wide and
 760 px high in draw.io units. A file whose name ends in `-landscape` is measured against a
 landscape page and is included inside a `landscape` environment.
@@ -166,7 +166,7 @@ python3 scripts/diagrams.py
 ```
 
 `scripts/setup_tools.py` installs PlantUML and the DBML renderer, and `--force` renders every
-source again. While drawing, `python3 scripts/check_drawio.py <file>.drawio` checks one file.
+source again. While drawing, `python3 scripts/diagrams.py --check <file>.drawio` checks one file.
 Then check every diagram:
 
 ```bash

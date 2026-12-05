@@ -1,0 +1,6 @@
+% scripts/lib/figures/layout.py reads \diagramscale from this file. Needs graphicx.
+
+% Diagrams: every exported diagram is included at one scale, so that its text prints at the same
+% size in every figure (about 10 pt). Never set a width for a diagram: split it when too wide.
+\newcommand{\diagramscale}{1.15}
+\newcommand{\diagram}[1]{\includegraphics[scale=\diagramscale]{#1}}

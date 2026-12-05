@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 import check
-import project
+from lib import project
 
 RULES = (project.ROOT / "CLAUDE.md").read_text(encoding="utf-8")
 README = (project.ROOT / "README.md").read_text(encoding="utf-8")

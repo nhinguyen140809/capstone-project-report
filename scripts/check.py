@@ -9,7 +9,7 @@
 returns its problems as messages; the first line of its docstring is its description. List a new
 one in CHECKS.
 
-Exit status 1 when a check finds a problem, except the checks that scripts/tools.json lists as
+Exit status 1 when a check finds a problem, except the checks that scripts/config/tools.json lists as
 warning only.
 """
 
@@ -19,12 +19,9 @@ import argparse
 import sys
 from pathlib import Path
 
-import check_figures
-import check_text
-import check_tools
-import notes
-import project
-import report_text
+from lib import project
+from lib.checks import check_figures, check_text, check_tools
+from lib.report import notes, report_text
 
 SHOWN_PER_CHECK = 25
 

@@ -1,0 +1,19 @@
+% scripts/check.py reads the \newidentifier lines of this file. Needs hyperref.
+
+% Numbered identifiers: \newidentifier{<counter>}{<prefix>}{<digits: 1 or 2>}
+% \defid{<counter>}{<key>} prints the next identifier and labels it <counter>:<key>, so the text
+% cites it with \ref{<counter>:<key>} and never types its number.
+\newcommand{\newidentifier}[3]{%
+    \newcounter{#1}%
+    \expandafter\def\csname the#1\endcsname{#2%
+        \ifnum#3>1 \ifnum\value{#1}<10 0\fi\fi
+        \number\value{#1}}%
+}
+% \leavevmode starts the line first: in a table cell the link anchor would otherwise take a line of
+% its own and push the identifier down.
+\newcommand{\defid}[2]{\leavevmode\refstepcounter{#1}\label{#1:#2}\csname the#1\endcsname}
+\newidentifier{fr}{FR-}{2}    % functional requirements
+\newidentifier{nfr}{NFR-}{2}  % non-functional requirements
+\newidentifier{uc}{UC-}{2}    % use cases
+\newidentifier{rq}{RQ}{1}     % research questions
+\newidentifier{evq}{EQ}{1}    % evaluation questions

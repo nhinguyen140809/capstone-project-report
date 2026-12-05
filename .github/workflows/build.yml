@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Record the build source, commit and build time in the PDF Subject field (see styles/preamble.tex),
+      # Record the build source, commit and build time in the PDF Subject field (see styles/preamble/main.tex),
       # so a downloaded PDF still tells where it came from without printing anything on its pages.
       - name: Write build info
         env:
