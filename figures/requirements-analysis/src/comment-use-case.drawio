@@ -1,0 +1,135 @@
+<mxfile>
+  <diagram id="comment" name="comment">
+    <mxGraphModel grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="subject" value="KhoaiLangGraph" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="62" y="0" width="330" height="308" as="geometry"/>
+        </mxCell>
+        <mxCell id="user" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="124" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="provider" value="&#171;system&#187;&lt;br&gt;Model provider" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="124" width="30" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="comment" value="Write a comment" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="72" y="28" width="140" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="comment-edit" value="Edit a comment" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="72" y="80" width="140" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="comment-delete" value="Delete a comment" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="72" y="132" width="140" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="comment-view" value="View comments" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="72" y="184" width="140" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="review" value="Review a result" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="242" y="28" width="140" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="address" value="Address comments" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="242" y="132" width="140" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="resolve" value="Resolve a comment" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="242" y="184" width="140" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="reopen" value="Reopen a comment" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="242" y="236" width="140" height="44" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a-comment" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="comment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="46" y="154"/>
+              <mxPoint x="46" y="50"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a-comment-edit" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="comment-edit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="46" y="154"/>
+              <mxPoint x="46" y="102"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a-comment-delete" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="comment-delete">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="46" y="154"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a-comment-view" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="comment-view">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="46" y="154"/>
+              <mxPoint x="46" y="206"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a-review" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="review">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="46" y="154"/>
+              <mxPoint x="46" y="292"/>
+              <mxPoint x="227" y="292"/>
+              <mxPoint x="227" y="50"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a-address" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="address">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="46" y="154"/>
+              <mxPoint x="46" y="292"/>
+              <mxPoint x="227" y="292"/>
+              <mxPoint x="227" y="154"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a-resolve" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="resolve">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="46" y="154"/>
+              <mxPoint x="46" y="292"/>
+              <mxPoint x="227" y="292"/>
+              <mxPoint x="227" y="206"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a-reopen" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="reopen">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="46" y="154"/>
+              <mxPoint x="46" y="292"/>
+              <mxPoint x="227" y="292"/>
+              <mxPoint x="227" y="258"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a-provider" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="address" target="provider">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="x-address" value="&#171;extend&#187;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=4;labelBackgroundColor=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="330" y="133" as="sourcePoint"/>
+            <mxPoint x="330" y="71" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n-address" value="condition:&lt;br&gt;{a comment&lt;br&gt;is open}" style="shape=note;size=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="236" y="76" width="86" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="nl-address" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=0;" edge="1" parent="1" source="n-address">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="330" y="102" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
