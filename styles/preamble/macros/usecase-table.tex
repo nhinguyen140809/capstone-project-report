@@ -5,17 +5,22 @@
 % Usage: \begin{usecase}{Title of the use case}{uc-01} ... \end{usecase}
 % The second argument names the table: it is labelled tab:<id>, so the text can cite it with Table~\ref{tab:uc-01}.
 
-% The left column is just wide enough for the widest word of the row labels, so a label of several
-% words wraps; the right column takes the rest of the line.
-\newcommand{\usecasewidestword}{Postconditions}
+% The left column is just wide enough for the word below, so a label of several words wraps and a
+% longer word is hyphenated; the right column takes the rest of the line.
+\newcommand{\usecasewidestword}{requirements}
 \newlength{\usecaselabelwidth}
 \newcommand\tabularhead[2]{
   \settowidth{\usecaselabelwidth}{\usecasewidestword}%
-  \begin{longtable}{|>{\raggedright\arraybackslash}p{\usecaselabelwidth}|p{\dimexpr\linewidth-\usecaselabelwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
-  \caption{Use-case: #1}\label{tab:#2} \\
+  \begin{longtable}{|>{\raggedright\arraybackslash\hspace{0pt}}p{\usecaselabelwidth}|p{\dimexpr\linewidth-\usecaselabelwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
+  \caption{Use case: #1}\label{tab:#2} \\
     \hline
-    \textbf{Use-case} & {\textbf{#1}} \\
-    \hline}
+    \textbf{Use case} & {\textbf{#1}} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Use case} & {\textbf{#1} (continued)} \\
+    \hline
+    \endhead}
 
 % The steps of a flow: numbers at the left edge of the cell, no extra space between steps.
 % The label box also fits step numbers of alternative and exception flows, such as 3a.
@@ -37,6 +42,10 @@
 }
 
 \newcommand\addrow[2]{#1 & #2 \\ \hline}
+
+% The last row of a table. Its rule allows no page break: after \hline a longtable that ends at the
+% foot of a page would repeat the rule at the top of the next one.
+\newcommand\addlastrow[2]{#1 & #2 \\ \noalign{\hrule height \arrayrulewidth}}
 
 % A flow numbered from 1.
 \newcommand\addmulrow[2]{#1 & \setcounter{usecaselaststep}{0}\usecasesteps{#2} \\ \hline}

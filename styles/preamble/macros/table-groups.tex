@@ -1,0 +1,7 @@
+% Usage, inside a longtable: \tablegroup{<number of columns>}{<title>}
+% A row that names the group of rows below it. Its rule forbids a page break, so the title
+% never stands alone at the foot of a page.
+\newcommand{\tablegroup}[2]{%
+  \multicolumn{#1}{|l|}{\textbf{#2}} \\*
+  \multispan{#1}{\leaders\hrule height \arrayrulewidth\hfill}\cr
+  \noalign{\nobreak}}
