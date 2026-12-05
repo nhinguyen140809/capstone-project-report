@@ -86,7 +86,7 @@ and where it comes from.
 7. **Confirmation.** How the team checks that the system follows the decision, such as a test, a
    review or a rule in continuous integration.
 
-Say whether the prototype implements the choice or it is planned.
+Do not say whether the prototype implements the choice; the implementation chapter states that.
 
 ## 6. Describe the parts
 
