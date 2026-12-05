@@ -61,7 +61,7 @@ change the smallest part of the source, and stop to ask if the file changed unex
 | Long text | Wraps onto several lines of at most about 30 characters; never widens a shape or runs along a line |
 
 In draw.io the style comes from the cells of the gallery, in PlantUML from the shared file
-`styles/sequence.puml`, and for DBML from `scripts/dbml_diagram.py`. Change the style there, not
+`styles/sequence.puml`, and for DBML from `scripts/lib/figures/dbml.py`. Change the style there, not
 in one diagram.
 
 ## 5. Draw
@@ -166,7 +166,7 @@ python3 scripts/diagrams.py
 ```
 
 `scripts/setup_tools.py` installs PlantUML and the DBML renderer, and `--force` renders every
-source again. While drawing, `python3 scripts/check_drawio.py <file>.drawio` checks one file.
+source again. While drawing, `python3 scripts/diagrams.py --check <file>.drawio` checks one file.
 Then check every diagram:
 
 ```bash

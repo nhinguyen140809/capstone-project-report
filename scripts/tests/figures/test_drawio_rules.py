@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
 
-import check_drawio
+import diagrams
+from lib.figures.drawio import rules
 
 
 class DiagramTest(unittest.TestCase):
@@ -18,13 +21,21 @@ class DiagramTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / f"{file_name}.drawio"
             path.write_text(text, encoding="utf-8")
-            return [problem for _, _, found in check_drawio.check_file(path) for problem in found]
+            return [problem for _, _, found in rules.check_file(path) for problem in found]
 
     def box(self, style: str, width: int = 100, label: str = "Box") -> str:
         return (
             f"<mxCell id='a' value='{label}' style='whiteSpace=wrap;fontSize=12;{style}' vertex='1' "
             f"parent='1'><mxGeometry width='{width}' height='40' as='geometry'/></mxCell>"
         )
+
+    def test_the_command_fails_for_a_file_it_cannot_check(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as output:
+            path = Path(folder) / "x.drawio"
+            path.write_text("<mxfile><diagram>", encoding="utf-8")
+            status = diagrams.main(["--check", str(path)])
+        self.assertEqual(status, 1)
+        self.assertIn("cannot check", output.getvalue())
 
     def test_plain_box_passes(self):
         self.assertEqual(self.check(self.box("")), [])

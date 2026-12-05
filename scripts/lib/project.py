@@ -8,15 +8,17 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
+# What the scripts install and how the checks are set up.
+CONFIG = SCRIPTS / "config"
 VENV = ROOT / ".venv"
 TOOLS_DIR = ROOT / ".tools"
 SOURCE_FOLDER = "src"
 # Folders whose LaTeX files hold no text of the report: macros, and the output of latexmk.
 SKIPPED_FOLDERS = ("styles", "build")
 # The npm manifest of the DBML renderer, and the folder it is installed into.
-DBML_MANIFEST = SCRIPTS / "dbml"
+DBML_MANIFEST = CONFIG / "dbml"
 DBML_MANIFEST_FILES = ("package.json", "package-lock.json")
 DBML_DIR = TOOLS_DIR / "dbml"
 
@@ -30,7 +32,7 @@ class RenderError(Exception):
 
 
 def tools_config() -> dict:
-    return json.loads((SCRIPTS / "tools.json").read_text(encoding="utf-8"))
+    return json.loads((CONFIG / "tools.json").read_text(encoding="utf-8"))
 
 
 def venv_python() -> Path:

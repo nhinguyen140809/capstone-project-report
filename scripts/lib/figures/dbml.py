@@ -1,4 +1,4 @@
-"""DBML as a kind of diagram, see scripts/diagrams.py: draws it in the style of the report.
+"""DBML as a kind of diagram, see lib/figures/kinds.py: draws it in the style of the report.
 
 The renderer, installed into .tools/ by scripts/setup_tools.py,
 cannot read optional relationships, has fixed colors and puts the cardinality marks on the
@@ -14,8 +14,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
-import layout
-import project
+from lib import project
+from lib.figures import layout
 
 SUFFIX = "dbml"
 # This file holds the style; changing it outdates every export.

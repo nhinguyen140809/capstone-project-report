@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import check_figures
-import labels
+from lib.checks import check_figures
+from lib.figures import labels
 from tests.helpers import diagram_folder
 
 

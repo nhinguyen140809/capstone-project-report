@@ -1,8 +1,6 @@
-"""Check draw.io diagrams against the report's style, size and labeling rules. Reads only.
+"""The style, size and labeling rules of draw.io diagrams. Reads only.
 
-    python3 scripts/check_drawio.py figures/<chapter>/src/<name>.drawio [...]
-
-For every page it reports:
+For every page, check_file reports:
   - text of another size than the common one, or another font
   - a diagram too wide or too high for the page at the common scale
   - hand-numbered identifiers in labels
@@ -13,21 +11,19 @@ A file whose name contains "activity" also needs one initial node, one activity 
 connector letters that appear exactly twice on their page. A file whose name ends in
 "-landscape" is measured against a landscape page.
 
-Exit status 1 when any problem is found. Needs only the Python standard library.
+Needs only the Python standard library.
 """
 
 from __future__ import annotations
 
-import argparse
 import collections
 import re
-import sys
 from pathlib import Path
 
-import drawio
-import layout
-import project
-import report_text
+from lib import project
+from lib.figures import layout
+from lib.figures.drawio import reader
+from lib.report import report_text
 
 ACTIVITY_MARK = "activity"
 # The shared style of the report's diagrams.
@@ -88,7 +84,7 @@ def bounds(table):
 
 def font_sizes(cell, label):
     kind = "edge" if cell.get("edge") == "1" else "vertex"
-    yield float(drawio.style_of(cell).get("fontSize") or DEFAULT_FONT_SIZE[kind])
+    yield float(reader.style_of(cell).get("fontSize") or DEFAULT_FONT_SIZE[kind])
     for size, unit in INLINE_FONT_SIZE.findall(label):
         yield float(size) * (PX_PER_PT if unit.lower() == "pt" else 1)
 
@@ -101,8 +97,8 @@ def is_gray(color: str) -> bool:
 
 def style_problems(cell, label, name):
     """Departures of one cell from the shared style."""
-    style = drawio.style_of(cell)
-    text = drawio.plain_text(label)
+    style = reader.style_of(cell)
+    text = reader.plain_text(label)
     if text:
         family = style.get("fontFamily", FONT_FAMILY)
         if family != FONT_FAMILY:
@@ -121,7 +117,7 @@ def style_problems(cell, label, name):
     if style.get("gradientColor", "none") != "none":
         yield f"gradient on cell {name}"
     if style.get("whiteSpace") != "wrap" or cell.get("edge") == "1":
-        longest = max((drawio.plain_text(part) for part in LINE_BREAK.split(label)), key=len)
+        longest = max((reader.plain_text(part) for part in LINE_BREAK.split(label)), key=len)
         if len(longest) > MAX_UNWRAPPED_LINE:
             yield f"long label does not wrap on cell {name}: '{longest[:40]}'"
 
@@ -131,15 +127,15 @@ def activity_problems(table):
     starts = ends = 0
     connectors = collections.Counter()
     for cell, label in table.values():
-        style = drawio.style_of(cell)
+        style = reader.style_of(cell)
         if cell.get("vertex") != "1" or "ellipse" not in style:
             continue
         if style.get("shape") == "endState":
             ends += 1
         elif "shape" not in style and style.get("fillColor") == "#000000":
             starts += 1
-        elif CONNECTOR_LABEL.fullmatch(drawio.plain_text(label)):
-            connectors[drawio.plain_text(label)] += 1
+        elif CONNECTOR_LABEL.fullmatch(reader.plain_text(label)):
+            connectors[reader.plain_text(label)] += 1
     if starts != 1:
         yield f"{starts} initial nodes; the report uses exactly one per activity diagram"
     if ends != 1:
@@ -151,11 +147,11 @@ def activity_problems(table):
 
 def check_page(model, limits_px, identifiers=None, activity: bool = False):
     """Return (problems, one-line summary) for one page."""
-    table = drawio.cells(model)
+    table = reader.cells(model)
     problems = list(activity_problems(table)) if activity else []
     for cell_id, (cell, label) in table.items():
         problems.extend(style_problems(cell, label, cell_id))
-        text = drawio.plain_text(label)
+        text = reader.plain_text(label)
         for found in identifiers.findall(text) if identifiers else []:
             problems.append(f"identifier {found} in label '{text[:40]}'")
     size = bounds(table)
@@ -172,33 +168,6 @@ def check_file(path: Path, root: Path = project.ROOT):
     landscape = path.stem.endswith(layout.LANDSCAPE_SUFFIX)
     limits_px = [limit / layout.BP_PER_PX - EXPORT_MARGIN_PX for limit in layout.diagram_limits_bp(root, landscape)]
     identifiers = report_text.identifier_pattern(root)
-    for name, model in drawio.models(path):
+    for name, model in reader.models(path):
         problems, summary = check_page(model, limits_px, identifiers, ACTIVITY_MARK in path.stem)
         yield name, summary, problems
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("files", nargs="+", type=Path)
-    args = parser.parse_args()
-    failed = False
-    for path in args.files:
-        try:
-            pages = list(check_file(path))
-        except (project.SourceError, OSError, ValueError) as error:
-            print(f"{path}: cannot check: {error}")
-            failed = True
-            continue
-        if not pages:
-            print(f"{path}: no diagram found")
-            failed = True
-        for name, summary, problems in pages:
-            print(f"{path} [{name}]: {summary}: {'FAIL' if problems else 'ok'}")
-            for problem in problems:
-                print(f"  - {problem}")
-            failed = failed or bool(problems)
-    return 1 if failed else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

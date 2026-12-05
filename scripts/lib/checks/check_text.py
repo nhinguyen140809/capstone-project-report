@@ -5,9 +5,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-import notes
-import project
-import report_text
+from lib import project
+from lib.report import notes, report_text
 
 # Titles and captions also feed the table of contents and the lists, where \gls is not used.
 TITLES = re.compile(r"\\(?:chapter|section|subsection|subsubsection|paragraph|caption)\*?\{(?:[^{}]|\{[^{}]*\})*\}")

@@ -1,4 +1,4 @@
-"""PlantUML as a kind of diagram, see scripts/diagrams.py.
+"""PlantUML as a kind of diagram, see lib/figures/kinds.py.
 
 PlantUML names the fonts in its PDF without putting them inside, so they are embedded afterwards.
 Needs Java and the PlantUML that scripts/setup_tools.py installs into .tools/, and PyMuPDF.
@@ -10,9 +10,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
-import labels
-import layout
-import project
+from lib import project
+from lib.figures import labels, layout
 
 SUFFIX = "puml"
 # The shared style that every source includes; changing it outdates every export.

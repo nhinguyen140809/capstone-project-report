@@ -6,9 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import check_figures
-import diagrams
-import layout
+from lib.checks import check_figures
+from lib.figures import kinds, layout
 from tests.helpers import diagram_folder, make_report
 
 
@@ -56,7 +55,7 @@ class SourceProblemTest(unittest.TestCase):
     def test_sources_that_share_an_export_are_reported(self):
         for name in ("x.puml", "x.dbml", "y.drawio"):
             (self.sources / name).write_text("", encoding="utf-8")
-        clashes = diagrams.export_clashes(self.root)
+        clashes = kinds.export_clashes(self.root)
         self.assertEqual(
             clashes, ["figures/a/src/x.puml and figures/a/src/x.dbml export to the same file figures/a/x.pdf"]
         )

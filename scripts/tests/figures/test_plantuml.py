@@ -8,9 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import diagrams
-import plantuml_diagram
-import project
+from lib import project
+from lib.figures import kinds, plantuml
 
 CAN_DRAW_PLANTUML = bool(shutil.which("java") and project.plantuml_jar().exists() and importlib.util.find_spec("fitz"))
 # One message per font family and style that PlantUML can name, and a dashed reply.
@@ -31,13 +30,13 @@ class PlantumlTest(unittest.TestCase):
             source.write_text(EVERY_FONT, encoding="utf-8")
             work = Path(folder) / "work"
             work.mkdir()
-            drawing, factor = plantuml_diagram.draw(source, work)
+            drawing, factor = plantuml.draw(source, work)
             export = Path(folder) / "messages.pdf"
-            diagrams.rescale(drawing, export, factor)
+            kinds.rescale(drawing, export, factor)
             with fitz.open(work / "messages.pdf") as raw, fitz.open(drawing) as embedded:
                 same = raw[0].get_pixmap(dpi=150).samples == embedded[0].get_pixmap(dpi=150).samples
             with fitz.open(export) as document:
                 extensions = [font[1] for font in document[0].get_fonts()]
         self.assertTrue(same, "embedding changed the picture")
         self.assertTrue(extensions)
-        self.assertNotIn(plantuml_diagram.NOT_EMBEDDED, extensions)
+        self.assertNotIn(plantuml.NOT_EMBEDDED, extensions)

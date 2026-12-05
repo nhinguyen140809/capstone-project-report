@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from sentences import split_sentences
+from lib.report.sentences import split_sentences
 
 
 class SentenceTest(unittest.TestCase):

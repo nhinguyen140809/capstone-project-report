@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 import zlib
 from pathlib import Path
 
-import project
+from lib import project
 
 SUFFIX = "drawio"
 

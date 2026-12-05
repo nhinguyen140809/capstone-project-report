@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-import drawio
+from lib.figures.drawio import reader
 
 # PlantUML lines that show no text of their own: comments, directives and lifeline commands.
 SILENT = re.compile(
@@ -22,9 +22,9 @@ LINE_BREAK = re.compile(r"%n\(\)|\\n")
 
 def drawio_labels(path: Path):
     """Yield (page name, text) for every labeled cell of a draw.io file."""
-    for page, model in drawio.models(path):
-        for _, label in drawio.cells(model).values():
-            text = drawio.plain_text(label)
+    for page, model in reader.models(path):
+        for _, label in reader.cells(model).values():
+            text = reader.plain_text(label)
             if text:
                 yield page, text
 

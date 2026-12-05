@@ -8,9 +8,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import check_tools
 import format_latex
-import project
+from lib import project
+from lib.checks import check_tools
+from lib.report import latex_format
 
 LONG_PARAGRAPH = " ".join(["word"] * 60)
 UNINDENTED = f"\\begin{{itemize}}\n\\item One\n\\end{{itemize}}\n\nFirst. Then {LONG_PARAGRAPH}.\n"
@@ -31,7 +32,7 @@ class FormatLatexTest(unittest.TestCase):
     def test_macro_files_and_build_output_are_left_alone(self):
         for name in ("main.tex", "chapters/a.tex", "refs.bib", "styles/x.tex", "build/a.tex", ".x/a.tex", "a.md"):
             self.write(name)
-        found = [path.relative_to(self.root).as_posix() for path in format_latex.all_files(self.root)]
+        found = [path.relative_to(self.root).as_posix() for path in latex_format.all_files(self.root)]
         self.assertEqual(found, ["chapters/a.tex", "main.tex", "refs.bib"])
 
     @unittest.skipUnless(shutil.which("git"), "needs git")
@@ -42,7 +43,7 @@ class FormatLatexTest(unittest.TestCase):
         identity = ["-c", "user.name=test", "-c", "user.email=test@example.com"]
         for command in (["init", "-q"], [*identity, "commit", "-q", "--allow-empty", "-m", "start"]):
             subprocess.run(["git", "-C", str(self.root), *command], check=True)
-        found = [path.relative_to(self.root).as_posix() for path in format_latex.changed_files(self.root)]
+        found = [path.relative_to(self.root).as_posix() for path in latex_format.changed_files(self.root)]
         self.assertEqual(sorted(found), sorted(names))
 
     @unittest.skipUnless(project.tex_fmt().exists(), "needs tex-fmt")

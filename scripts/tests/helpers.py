@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import project
-import report_text
+from lib import project
+from lib.report import report_text
 
 LAYOUT = r"""
 \def\thesislayout{

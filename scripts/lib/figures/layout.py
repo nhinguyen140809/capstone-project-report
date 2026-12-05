@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-import report_text
+from lib.report import report_text
 
 LAYOUT = "styles/layout.tex"
 A4_MM = (210, 297)

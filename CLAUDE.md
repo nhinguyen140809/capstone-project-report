@@ -204,7 +204,7 @@ Keep both even though general writing advice treats them as repetition.
   Mark the sentence that defines a glossary term with `\term{\gls{key}}`.
   `python3 scripts/check.py undeclared` lists the abbreviations that have no entry. A word it
   reports that needs none, such as a product name in capitals, goes into
-  `undeclared_abbreviations` in `scripts/tools.json`.
+  `undeclared_abbreviations` in `scripts/config/tools.json`.
 - `\gls` is the default. `\acrshort{key}` prints only the short form and does not count as the
   first use, so a later `\gls` still prints the long form. Use it only where that long form
   would be lost or in the way:
@@ -256,20 +256,20 @@ Run these from the repository root. README.md describes them in detail, in Vietn
 
 | Task | Command |
 |---|---|
-| Install the tools, once per machine and after a list in `scripts/` changes | `python3 scripts/setup_tools.py` (`--no-tex` skips the TeX packages) |
+| Install the tools, once per machine and after a list in `scripts/config/` changes | `python3 scripts/setup_tools.py` (`--no-tex` skips the TeX packages) |
 | Build `main.pdf` | `python3 scripts/build.py` (`clean` removes the output; `watch` never ends, so leave it to the user) |
 | Run every check, or some | `python3 scripts/check.py`, `python3 scripts/check.py terms diagrams` (`--help` describes each one) |
 | See where a term appears, in reading order | `python3 scripts/check.py --uses "<term>"` |
 | List broken and waiting notes, or show them in full | `python3 scripts/check.py notes open`, `python3 scripts/check.py --notes` |
 | Format `.tex` and `.bib` files | `python3 scripts/format_latex.py <files>` (`--check` changes nothing; `--all` rewrites many files and conflicts with other branches, so only when asked) |
 | Render PlantUML and DBML diagrams | `python3 scripts/diagrams.py` (`--force` renders all of them) |
-| Check one draw.io file | `python3 scripts/check_drawio.py <file>.drawio` |
+| Check one draw.io file | `python3 scripts/diagrams.py --check <file>.drawio` |
 | After changing a script | `.venv/bin/python -m ruff format scripts`, `.venv/bin/python -m ruff check scripts`, `.venv/bin/python -m unittest discover -s scripts/tests -t scripts` |
 
 A line that the formatter must leave alone ends with `% tex-fmt: skip`; a block goes between
 `% tex-fmt: off` and `% tex-fmt: on`. Do not write `\begin{verbatim}` inside a comment: tex-fmt
 then stops indenting the rest of the file. Word lists, warning-only checks and the fields of notes are
-set in `scripts/tools.json`, spelling exceptions in `.codespellrc`. Change them only when a
+set in `scripts/config/tools.json`, spelling exceptions in `.codespellrc`. Change them only when a
 finding is wrong, never just to make a check pass, and tell the user.
 
 ## Before finishing a change

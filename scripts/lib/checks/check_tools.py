@@ -7,9 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-import format_latex
-import project
-import report_text
+from lib import project
+from lib.report import latex_format, report_text
 
 PROSE_FOLDERS = ("chapters", "frontmatter", "backmatter")
 # chktex warnings that only add noise here: spacing after commands, before page references,
@@ -31,8 +30,8 @@ def check_spelling(root: Path) -> list:
 def check_format(root: Path) -> list:
     """Files that scripts/format_latex.py would change."""
     if not project.tex_fmt().exists():
-        return [format_latex.MISSING]
-    names = [path.relative_to(root).as_posix() for path in format_latex.unformatted(format_latex.all_files(root))]
+        return [latex_format.MISSING]
+    names = [path.relative_to(root).as_posix() for path in latex_format.unformatted(latex_format.all_files(root))]
     return [f"{name} is not formatted: run python3 scripts/format_latex.py {name}" for name in names]
 
 

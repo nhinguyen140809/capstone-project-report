@@ -9,10 +9,9 @@ import unittest
 from pathlib import Path
 
 import check
-import check_text
-import format_latex
-import notes
-import project
+from lib import project
+from lib.checks import check_text
+from lib.report import latex_format, notes
 from tests.helpers import make_report
 
 
@@ -83,7 +82,7 @@ class NoteTest(unittest.TestCase):
         root = self.report(
             "\\begin{itemize}\n" + block("daily-job", "draft: One. Two,", "  three.") + "\\end{itemize}\n"
         )
-        format_latex.format_files([root / "chapters/one.tex"])
+        latex_format.format_files([root / "chapters/one.tex"])
         found, problems = notes.read(root)
         self.assertEqual(problems, [])
         self.assertEqual(found[0].fields["draft"], "One. Two, three.")

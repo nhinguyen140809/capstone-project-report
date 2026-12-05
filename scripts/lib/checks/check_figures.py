@@ -5,10 +5,9 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-import diagrams
-import layout
-import project
-import report_text
+from lib import project
+from lib.figures import kinds, layout
+from lib.report import report_text
 
 # Smallest printed text, in TeX points.
 MIN_FIGURE_PT = 9.0
@@ -30,7 +29,7 @@ def read_sources(root: Path, reader):
     source that cannot be read.
     """
     found, unreadable = [], []
-    for kind, source in diagrams.kind_sources(root):
+    for kind, source in kinds.kind_sources(root):
         try:
             found += reader(kind)(source, root)
         except project.SourceError as error:
@@ -41,9 +40,9 @@ def read_sources(root: Path, reader):
 def check_diagrams(root: Path) -> list:
     """Style, export and size of the diagrams, and how the text includes them."""
     found, unreadable = read_sources(root, lambda kind: kind.problems)
-    problems = [*unreadable, *found, *diagrams.export_clashes(root)]
+    problems = [*unreadable, *found, *kinds.export_clashes(root)]
     exports = {}
-    for source in diagrams.sources(root):
+    for source in kinds.sources(root):
         export = project.export_of(source)
         if export.exists():
             exports[export.relative_to(root / "figures").as_posix()] = export

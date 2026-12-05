@@ -11,7 +11,7 @@ A note is a block of comment lines, so it never appears in the PDF:
     %   A line indented by two more spaces continues the field above it.
     % @end
 
-The fields of a note and their allowed values are under "notes" in scripts/tools.json.
+The fields of a note and their allowed values are under "notes" in scripts/config/tools.json.
 """
 
 from __future__ import annotations
@@ -20,8 +20,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import project
-import report_text
+from lib import project
+from lib.report import report_text
 
 START = re.compile(r"^\s*%\s*@need\b\s*(.*?)\s*$")
 END = re.compile(r"^\s*%\s*@end\s*$")

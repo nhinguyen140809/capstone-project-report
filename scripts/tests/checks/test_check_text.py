@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import check_text
-import project
-import report_text
+from lib import project
+from lib.checks import check_text
+from lib.report import report_text
 from tests.helpers import make_report
 
 

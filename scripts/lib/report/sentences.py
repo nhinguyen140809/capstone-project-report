@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-import report_text
+from lib.report import report_text
 
 # The punctuation that ends a sentence, with closing marks, then the start of the next one: a
 # capital letter or a command, possibly after an opening quote or parenthesis.
