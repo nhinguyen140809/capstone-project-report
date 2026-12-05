@@ -1,0 +1,40 @@
+\subsection{Review of a Result}
+\label{sec:ra-uc-review}
+
+The reviews let the user judge a result before later steps use it (Section~\ref{sec:pa-review}).
+Table~\ref{tab:uc-review} specifies one review, and Figure~\ref{fig:ra-review-activity} shows its decisions.
+In the figure, every choice of the user, including a free answer, leads to a defined continuation of the run.
+Two cases are not shown: the cancellation of the run during the review and the request to address comments.
+
+\begin{usecase}{Review a result}{uc-review}
+    \addrow{Use case ID}{\ref{uc:review}}
+    \addrow{Actors}{User; model provider}
+    \addrow{Description}{The user judges a result and decides how the run continues.}
+    \addrow{Related requirements}{\ref{fr:versions}--\ref{fr:request-changes}, \ref{fr:notify}}
+    \addrow{Preconditions}{A run has stopped at a review point, and the user is the owner of the project.}
+    \addrow{Trigger}{The user opens the run that waits at the review point.}
+    \addmulrow{Normal flow}{
+    \item The system shows the result under review and the choices of this review.
+    \item The user reads the result.
+    \item The user accepts the result.
+    \item The system records the decision and continues the run.
+    }
+    \addmulrow{Alternative flows}{
+    \item[2a.] The user comments on a part of the result (\ref{uc:comment}) and continues with step 3.
+    \item[3a.] The user chooses a change that the review offers and, if the choice needs it, adds a written instruction: the system carries out the change, rewrites the result and stops for a new review.
+    \item[3b.] The user answers in free text: the system treats the answer as a message (\ref{uc:message}, \ref{uc:addition}).
+    \item[3c.] The user asks the agents to address comments (\ref{uc:address}): the system continues from the earliest step whose result has such a comment.
+    }
+    \addmulrow{Exception flows}{
+    \item[3e.] The choice needs a written instruction and none is given: the system rejects the decision, and the review stays open.
+    \item[3f.] The run was cancelled while the review was open: the system rejects the decision.
+    }
+    \addlastrow{Postconditions}{The decision is recorded, and the run continues.}
+\end{usecase}
+
+\begin{figure}[H]
+    \centering
+    \diagram{requirements-analysis/review-activity.pdf}
+    \caption{UML activity diagram of the review of a result.}
+    \label{fig:ra-review-activity}
+\end{figure}

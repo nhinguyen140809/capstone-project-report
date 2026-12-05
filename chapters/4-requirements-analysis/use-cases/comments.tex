@@ -1,0 +1,37 @@
+\subsection{Addressing of Comments}
+\label{sec:ra-uc-address}
+
+A comment is a remark that the user attaches to a result, and the \glspl{agent} act on it only when the user asks (Section~\ref{sec:pa-comments}).
+Table~\ref{tab:uc-address} specifies what happens after the user has asked.
+
+\begin{usecase}{Address comments}{uc-address}
+    \addrow{Use case ID}{\ref{uc:address}}
+    \addrow{Actors}{User; model provider}
+    \addrow{Description}{The user asks the agents to act on comments, and the system answers each of them.}
+    \addrow{Related requirements}{\ref{fr:input-links}--\ref{fr:input-versions}, \ref{fr:single-run}, \ref{fr:comment-request}--\ref{fr:comment-confirm}}
+    \addrow{Preconditions}{The project has a comment that is \textit{open}, and the user is the owner of the project.}
+    \addrow{Trigger}{The user asks for comments to be addressed, by an action on the comments or by a message.}
+    \addmulrow{Normal flow}{
+    \item The user chooses comments that are \textit{open}, all of them or some, and asks the agents to address them.
+    \item The system marks the chosen comments as \textit{pending}.
+    \item The system continues from the earliest step that writes an artifact with a chosen comment, and then runs the later steps.
+    \item Each step answers the chosen comments on its artifact with a change, a reason for declining them or a question.
+    \item The system moves each answered comment to the state \textit{addressed} and links each changed version to its comment.
+    }
+    \addmulrow{Alternative flows}{
+    \item[1a.] A run waits at a review point or ends, and comments are still \textit{open}: the system shows the number of comments in each state and offers to address them.
+    \item[3a.] Addressing the comments would repeat the interviews: the system asks the user to confirm first.
+        % Not a requirement of this chapter: kept for the design chapters.
+        % \item[3b.] The user asks for further comments to be addressed while comments are being addressed: the system addresses them too, without interrupting the running step.
+    \item[3b.] The project has no unfinished run: the system starts a new run to address the comments.
+        % Not a requirement of this chapter: kept for the design chapters.
+        % \item[4a.] A step writes again an artifact that carries comments which are \textit{open} or marked \textit{needs more work}: the system shows these comments to the user and changes nothing because of them.
+    }
+    \addmulrow{Exception flows}{
+    \item[3e.] The user does not confirm the repetition of the interviews: no step starts, and the chosen comments are \textit{open} again.
+    \item[3f.] Another conversation of the project holds an unfinished run: no step starts, the chosen comments are \textit{open} again, and the system states which conversation holds the run.
+        % Not a requirement of this chapter: kept for the design chapters.
+        % \item[4e.] The run ends before a comment is answered: the system returns the comment to its earlier state, and a retry of a failed run addresses it again.
+    }
+    \addlastrow{Postconditions}{Each chosen comment is answered and waits for the user to resolve or reopen it (\ref{uc:resolve}, \ref{uc:reopen}), or is \textit{open} again.}
+\end{usecase}

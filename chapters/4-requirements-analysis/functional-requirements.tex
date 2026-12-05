@@ -1,0 +1,247 @@
+\section{Functional Requirements}
+\label{sec:ra-functional}
+
+An \gls{fr} states what the system must do (Section~\ref{sec:bg-requirement-types}).
+Each requirement of Table~\ref{tab:sd-fr} has a priority of the \gls{moscow} scheme (Section~\ref{sec:bg-user-stories}).
+We assign it by the following criteria:
+\begin{itemize}
+    \item \textbf{Must Have:} it is needed to produce from a product idea a checked \gls{backlog} whose entries can be traced to their sources.
+        This includes the basic functions of accounts and projects and the \glspl{revisionround} that start without the user.
+    \item \textbf{Should Have:} it is important in regular use, but that \gls{backlog} can be produced without it, so it can be implemented after the requirements of Must Have.
+    \item \textbf{Could Have:} it adds convenience, and without it the user reaches the same result with little additional effort.
+\end{itemize}
+No requirement of the table is in the class Won't Have.
+
+The table uses the terms of Chapter~\ref{chap:proposed-approach} and the following ones:
+\begin{itemize}
+    \item \textbf{Result and entry:} a result is an \gls{artifact} that a run produces, and an entry is one element of an \gls{artifact}, such as a requirement or a \gls{persona}.
+    \item \textbf{Step:} one action of an \gls{agent} in a run.
+    \item \textbf{Stage:} a named part of the \gls{workflow}, such as the interviews, in which one or more \glspl{agent} act.
+    \item \textbf{Open point:} a question about the product that is not yet decided.
+    \item \textbf{Request:} an instruction of the user that asks the system to add an entry.
+        A requested entry is an entry that is added because of a request.
+        A message or comment that asks to change or delete an entry is not a request in this sense.
+    \item \textbf{States of a comment:}
+        \begin{itemize}
+            \item \textit{open}: the comment is new or reopened, and no one has been asked to address it;
+            \item \textit{pending}: the user has asked for it to be addressed, and no \gls{agent} has answered it yet;
+            \item \textit{addressed}: an \gls{agent} has answered it, and the user has not yet resolved or reopened it;
+            \item \textit{resolved}: the user has closed it.
+        \end{itemize}
+    \item \textbf{User input:} a review decision, a message or a comment of the user.
+        A review decision is the choice that the user makes at a \gls{reviewpoint}, with its written instruction.
+    \item \textbf{Coverage:} the lists of the requirements that no \gls{userstory} implements and of the requirements that no source supports.
+    \item \textbf{Session:} the period during which one device stays logged in.
+    \item \textbf{Member:} a user who has access to a project: its owner, who created it, or a viewer, whom the owner invited.
+    \item \textbf{Budget:} the amount that the calls to language models made in the projects of one user may cost in one calendar month.
+        The development team sets this amount.
+\end{itemize}
+
+Where a requirement says that the user does something in a project, it means the owner, and~\ref{fr:viewer-rights} states what a viewer can do.
+
+% Not used: a project is shared for viewing and export only.
+% Table~\ref{tab:ra-roles} states what each role allows in a project.
+% Where a requirement says that the user does something in a project, it holds for the roles that the table allows.
+%
+% \begin{table}[H]
+%     \centering
+%     \footnotesize
+%     \caption{Rights of the roles in a project.}
+%     \label{tab:ra-roles}
+%     \begin{tabularx}{\linewidth}{|X|p{0.1\linewidth}|p{0.1\linewidth}|p{0.1\linewidth}|}
+%         \hline
+%         \textbf{Action in the project} & \textbf{Owner} & \textbf{Editor} & \textbf{Viewer} \\
+%         \hline
+%         View its conversations, runs, results, entries, versions, trace links, traceability matrix, coverage, documents, comments and usage & Yes & Yes & Yes \\ \hline
+%         Export its content and ask the assistant & Yes & Yes & Yes \\ \hline
+%         Create and delete conversations, and upload and delete documents & Yes & Yes & No \\ \hline
+%         Start, cancel and retry runs, answer open points, send messages that ask for a change or an addition, review results, edit entries and trace links, and restore versions & Yes & Yes & No \\ \hline
+%         Add, reply to, edit, delete, resolve and reopen comments, mark them as needing more work and ask the agents to address them & Yes & Yes & No \\ \hline
+%         Rename and delete it, choose its models and the language of its results, invite and remove members and change their roles & Yes & No & No \\ \hline
+%     \end{tabularx}
+% \end{table}
+
+\begingroup\setstretch{1.15}\small
+\begin{longtable}{|p{3em}|p{\dimexpr\linewidth-6.3em-6\tabcolsep-4\arrayrulewidth\relax}|p{3.3em}|}
+    \caption{Functional requirements.}
+    \label{tab:sd-fr} \\
+    \hline
+    \textbf{ID} & \textbf{Requirement} & \textbf{Prio.} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{ID} & \textbf{Requirement} & \textbf{Prio.} \\
+    \hline
+    \endhead
+    \tablegroup{3}{Account and project}
+    \defid{fr}{register} & The user can register an account, log in and log out. & Must \\ \hline
+    \defid{fr}{sessions} & The user can view their open sessions and end any of them. & Should \\ \hline
+    \defid{fr}{projects} & A user who creates a project is its owner. The owner can rename and delete the project. & Must \\ \hline
+    \defid{fr}{conversations} & The user can create conversations in a project and delete a conversation that has no unfinished run. & Should \\ \hline
+    % Before shortening: \defid{fr}{invite} & The owner of a project can invite a registered user as a viewer by giving the email address of that user. The invited user has access at once, without accepting the invitation. If no account has that email address, the system adds no member and states that no account has it. & Should \\ \hline
+    \defid{fr}{invite} & The owner of a project can invite a registered user as a viewer by their email address. & Should \\ \hline
+    \defid{fr}{remove-member} & The owner can remove a viewer from a project. & Should \\ \hline
+    % Not used: a project is shared for viewing and export only.
+    % \defid{fr}{role-change} & The owner can change an editor into a viewer and a viewer into an editor. & Should \\ \hline
+    \defid{fr}{viewer-rights} & A viewer can view the conversations, runs, results, entries, versions, trace links, coverage, documents, comments and usage of a project, and can export its content. & Should \\ \hline
+    % @need upload-size-limit
+    % kind: decision
+    % priority: medium
+    % need: confirmation of the largest size of an uploaded document
+    % why: the requirement is tested against this number
+    % ask: Is 10 MB the limit that the team wants?
+    % suggest: 10 MB, which is the default value in the code of the prototype
+    % owner: team
+    % @end
+    \defid{fr}{upload} & The user can upload to a project a document of at most 10 MB in plain text, Markdown, HTML, \gls{json}, PDF or DOCX format. & Should \\ \hline
+    % Before shortening: \defid{fr}{documents} & The user can view the uploaded documents of a project and delete any of them. A later run does not use a deleted document, and the system keeps its text for the trace links that point to it. & Should \\ \hline
+    \defid{fr}{documents} & The user can view the uploaded documents of a project and delete any of them. The passages that trace links quote from a deleted document remain visible. & Should \\ \hline
+    % Before merging run-account: \defid{fr}{provider-keys} & The user can store their own access keys of model providers. & Should \\ \hline
+    \defid{fr}{provider-keys} & The user can store their own access keys of model providers, and the runs in their projects use these keys. & Should \\ \hline
+    \defid{fr}{key-delete} & The user can delete any of their stored access keys. & Should \\ \hline
+    \defid{fr}{role-models} & The owner of a project can choose for it a model for each agent role in place of the default one. & Should \\ \hline
+    \tablegroup{3}{Run}
+    \defid{fr}{start-run} & The user can start a new project by describing a product idea. After the user confirms the project, the system creates it and starts a run from the idea. & Must \\ \hline
+    \defid{fr}{progress} & While a run is in progress, the system shows its current stage, a short description of each action of the agents and each result when it changes. & Should \\ \hline
+    \defid{fr}{open-points} & During a run, when an open point can be decided only by the user, the system asks the user about it, and the user may leave the question unanswered. & Should \\ \hline
+    \defid{fr}{run-settings} & The user can set for a run which review points are enabled and the cost limit. & Should \\ \hline
+    \defid{fr}{language} & The owner of a project can choose English or Vietnamese as the language of its results. & Should \\ \hline
+    \defid{fr}{cancel} & The user can cancel a run that has not finished. & Should \\ \hline
+    % Before shortening (covered by nfr resume): \defid{fr}{retry} & The user can retry a failed run from its last completed step. & Should \\ \hline
+    \defid{fr}{retry} & The user can retry a failed run. & Should \\ \hline
+    % @need single-run-priority
+    % kind: decision
+    % priority: low
+    % need: confirmation of the priority of the rule that a project has one unfinished run
+    % why: the rule decides whether results of two runs can conflict
+    % ask: Is Should the priority that the team wants?
+    % suggest: Should, like the conversations that make a second run possible
+    % owner: team
+    % @end
+    \defid{fr}{single-run} & The system keeps at most one unfinished run in a project. While a run is unfinished, the system starts no other run in the project and tells the user which conversation holds the run. & Should \\ \hline
+    % Not used: a project is shared for viewing and export only.
+    % The cost of a run includes the cost that the actions of other members cause. A retried run counts as started by the user who retries it.
+    % Before merging run-account: \defid{fr}{run-account} & If the user who starts a run has stored an access key of a model provider, the run uses that key. The cost of a run counts against the budget of the user who started it. & Should \\ \hline
+    % Not used: a project is shared for viewing and export only.
+    % \defid{fr}{member-run-cancel} & When the owner removes a member or changes an editor into a viewer, the system cancels the unfinished runs of the project that this member started. & Should \\ \hline
+    \tablegroup{3}{Elicitation}
+    % Before shortening: \defid{fr}{plan} & The system writes an elicitation plan that sets the topics of the interviews, the types of stakeholders and the stopping conditions of the interviews. & Must \\ \hline
+    \defid{fr}{plan} & The system writes an elicitation plan from the product idea. & Must \\ \hline
+    % Before shortening: \defid{fr}{collect-documents} & The system collects up to a maximum number of documents about the domain from the uploads of the user and from a search of the web and of academic publications. & Must \\ \hline
+    \defid{fr}{collect-documents} & The system collects documents about the domain from the uploads of the user and from a search of the web and of academic publications. & Must \\ \hline
+    \defid{fr}{no-documents} & If neither the uploads nor the search provides a document, the system stops the run and states the reason. & Must \\ \hline
+    \defid{fr}{verbatim} & The system keeps a stakeholder statement only if its passage appears verbatim in its source document. & Must \\ \hline
+    \defid{fr}{personas} & The system writes personas from the stakeholder statements, and every persona that it keeps is linked to at least one of them. & Must \\ \hline
+    \defid{fr}{persona-assumptions} & The system marks as an assumption each detail of a persona that no stakeholder statement supports. & Must \\ \hline
+    % Before shortening: \defid{fr}{interviews} & The system interviews each persona separately and asks one question per turn. & Must \\ \hline
+    \defid{fr}{interviews} & The system interviews each persona separately. & Must \\ \hline
+    % Not a requirement of this chapter: kept for the design chapters.
+    % \defid{fr}{interview-end} & The system ends an interview when the stopping conditions of the plan hold or when the interview reaches the maximum number of questions. & Must \\ \hline
+    \tablegroup{3}{Analysis, specification, backlog and check}
+    \defid{fr}{analysis} & From the interviews, the system derives stated needs, latent needs, analyzed requirements, assumptions, ambiguities and conflicts. & Must \\ \hline
+    \defid{fr}{reinterview} & When an ambiguity or a conflict needs the answer of a stakeholder, the system conducts further interviews with the personas who can settle it. & Must \\ \hline
+    \defid{fr}{specification} & The system writes a specification that states the purpose and scope of the product and its functional requirements, non-functional requirements and constraints. Each requirement and constraint of the specification has acceptance criteria. & Must \\ \hline
+    \defid{fr}{backlog} & The system derives from the specification a backlog of epics and user stories with priorities. Each user story has acceptance criteria and an estimate of its effort. & Must \\ \hline
+    % Not used (covered by record-links and check): \defid{fr}{backlog-links} & The system derives the backlog so that every requirement is implemented by at least one user story and every user story implements at least one requirement. & Must \\ \hline
+    % Before shortening: \defid{fr}{check} & The system checks each requirement against the quality characteristics of \gls{iso}/\gls{iec}/\gls{ieee} 29148 and each user story against the \acrshort{invest} criteria. It also checks whether the requirements and the user stories cover each other. It reports the problems without changing any result. & Must \\ \hline
+    % Before naming the validator: \defid{fr}{check} & The system checks each requirement against the quality characteristics of \gls{iso}/\gls{iec}/\gls{ieee} 29148 and each user story against the \acrshort{invest} criteria. It also checks whether the requirements and the user stories cover each other, and reports the problems that it finds. & Must \\ \hline
+    \defid{fr}{check} & After the system derives the backlog, the validator, the agent that checks the results, checks each requirement against the quality characteristics of \gls{iso}/\gls{iec}/\gls{ieee} 29148 and each user story against the \acrshort{invest} criteria. It also checks whether the requirements and the user stories cover each other, and reports the problems that it finds. & Must \\ \hline
+    % Before naming the validator: \defid{fr}{revision} & When the check reports a problem, the system writes the specification again, up to a maximum number of revision rounds. The report of the check lists the problems that remain after the last round. & Must \\ \hline
+    \defid{fr}{revision} & When the validator finds that the specification and the backlog do not meet its criteria, the system writes them again and has the validator check them again, a limited number of times. The report of the validator lists the problems that remain. & Must \\ \hline
+    \tablegroup{3}{Traceability and versions}
+    \defid{fr}{record-links} & The system records a trace link from each new entry to every entry and document that it was made from. & Must \\ \hline
+    \defid{fr}{versions} & The system creates a new version for each change of an entry and keeps the earlier versions, even after the entry is deleted. & Must \\ \hline
+    % Before splitting: \defid{fr}{input-links} & When a version of an entry results from a review decision, a message or a comment of the user, the system links the version to that input. The history of the entry shows the input, and the user can open the version from the input. & Should \\ \hline
+    \defid{fr}{input-links} & The user can view the user input that led to a version of an entry. & Should \\ \hline
+    \defid{fr}{input-versions} & The user can open, from a user input, each version of an entry that it led to. & Should \\ \hline
+    \tablegroup{3}{Review and messages}
+    \defid{fr}{review-points} & The system stops a run for review after it has written the personas, after it has written the analysis and after it has written the specification. & Should \\ \hline
+    \defid{fr}{accept-review} & At a review point, the user can accept the result so that the run continues. & Should \\ \hline
+    % Before generalizing: \defid{fr}{request-changes} & At the review of the analysis or of the specification, the user can ask for changes with a written instruction. At the review of the analysis, the user can also ask for new interviews. & Should \\ \hline
+    \defid{fr}{request-changes} & At a \gls{reviewpoint}, the user can ask for changes with a written instruction, either by one of the choices that the review offers or in free text. & Should \\ \hline
+    % Merged into request-changes: \defid{fr}{free-answer} & At a review point, the user can answer in free text, and the system treats the answer as a message. & Should \\ \hline
+    \defid{fr}{messages} & The user can send a message during or after a run. The system applies it from the step that writes the result concerned: during a run, after the current step ends, and after a run, in a new run. & Should \\ \hline
+    \defid{fr}{message-status} & The system marks each message of the user as delivered or not delivered, according to whether the agents have read it. & Should \\ \hline
+    \defid{fr}{unclear-message} & If the system cannot determine which result a message asks to change, it asks the user before it changes any result. & Should \\ \hline
+    \tablegroup{3}{Comments}
+    \defid{fr}{comment-add} & The user can add a comment on a passage of an entry, on an entry or on an artifact, even while a run is in progress. & Should \\ \hline
+    \defid{fr}{comment-reply} & The user can reply to a comment, and can edit and delete a comment of their own that no step has answered. & Should \\ \hline
+    \defid{fr}{comment-status} & Only the user can resolve a comment that is not \textit{resolved}, or reopen a comment that is \textit{addressed} or \textit{resolved}, which then becomes \textit{open} again. & Should \\ \hline
+    \defid{fr}{comment-list} & The user can view the comments of a project with the state of each: \textit{open}, \textit{pending}, \textit{addressed} or \textit{resolved}. & Should \\ \hline
+    % Before shortening: \defid{fr}{comment-anchor} & A comment stays with its entry when the entry receives a new version, and moves to the new entry when another entry replaces it. The system marks a comment whose passage no longer exists. If a comment led to a change of an entry and the entry changes again, the system marks the comment. & Should \\ \hline
+    \defid{fr}{comment-anchor} & When an entry is changed or replaced by a new entry, its comments are shown on the current entry. The system marks a comment whose quoted passage no longer appears in that entry. The comments of a deleted entry remain in the list of comments of the project. & Should \\ \hline
+    \defid{fr}{comment-passive} & Until the user asks for a comment to be addressed, the system starts no step and changes no entry because of the comment, even when the user writes, edits or replies to it. & Should \\ \hline
+    \defid{fr}{comment-request} & The user can ask the agents to address comments that are \textit{open}, all of them or chosen ones, by an action on the comments or by a message. & Should \\ \hline
+    \defid{fr}{comment-offer} & When a run waits at a review point or ends, and comments are still \textit{open}, the system shows the number of comments in each state and offers to address them. & Should \\ \hline
+    % Not a requirement of this chapter: kept for the design chapters.
+    % \defid{fr}{comment-order} & When the user asks the agents to address comments, the system continues from the earliest step that writes an artifact with a chosen comment. If the project has no unfinished run, the system starts a new run for this. & Should \\ \hline
+    \defid{fr}{comment-answer} & The system answers each comment that it was asked to address with a change, a reason for declining it or a question. & Should \\ \hline
+    % Not a requirement of this chapter: kept for the design chapters.
+    % \defid{fr}{comment-more} & When the user asks the agents to address another comment while comments are being addressed, the system addresses it too, without interrupting the step that is running. & Should \\ \hline
+    \defid{fr}{comment-confirm} & When addressing comments would repeat the interviews, the system asks the user to confirm first. & Should \\ \hline
+    % Not a requirement of this chapter: kept for the design chapters.
+    % \defid{fr}{comment-mention} & When the system writes an artifact again, it shows the user the comments on that artifact that are \textit{open} or marked \textit{needs more work}. & Should \\ \hline
+    % Not a requirement of this chapter: kept for the design chapters.
+    % \defid{fr}{comment-run-end} & When a run ends before a comment is answered, the system returns the comment to its earlier state, and a retry of a failed run addresses it again. & Should \\ \hline
+    \tablegroup{3}{Requested additions}
+    \defid{fr}{request-not-evidence} & The system does not record a request or a comment of the user as a document, a stakeholder statement, a quoted passage, an interview message, a stated need or a latent need. & Must \\ \hline
+    % Before merging the persona rules: \defid{fr}{request-interviews} & Before it adds a requested requirement or entry of the backlog, the system looks for support for it in documents and in interviews with the \glspl{persona} whom the request concerns, and can search for further documents or add a \gls{persona} for this. & Should \\ \hline
+    \defid{fr}{request-interviews} & Before it adds a requested \gls{persona}, requirement or entry of the \gls{backlog}, the system looks for support for it. & Should \\ \hline
+    \defid{fr}{request-skip} & The user can ask the system to add a requested requirement or entry of the backlog without interviews. & Should \\ \hline
+    % Before merging the persona rules: \defid{fr}{request-unsupported} & If the system finds no support for a requested requirement or entry of the backlog, it adds this entry only if the user confirms. & Should \\ \hline
+    \defid{fr}{request-unsupported} & If the system finds no support for a requested requirement or entry of the backlog, it adds this entry only if the user confirms, but it never adds a \gls{persona} without support. & Should \\ \hline
+    \defid{fr}{request-direct} & The system adds a requested assumption, ambiguity, conflict or entry of the elicitation plan without interviews. & Should \\ \hline
+    % Before removing direct editing: \defid{fr}{request-origin} & For each persona, requirement and entry of the backlog, the system indicates whether documents and interviews support it and whether the user requested it or added it by hand. & Must \\ \hline
+    \defid{fr}{request-origin} & For each persona, requirement and entry of the backlog, the system indicates whether documents and interviews support it and whether the user requested it. & Must \\ \hline
+    \defid{fr}{request-existing} & When an existing entry already covers a request, the system identifies that entry and adds no new entry. & Should \\ \hline
+    \defid{fr}{request-keep} & The system adds a requested entry without discarding existing entries or completed interviews. & Should \\ \hline
+    % Merged into request-unsupported: \defid{fr}{persona-search} & When neither the collected documents nor those that the user uploads with the request support a requested persona, the system searches for further documents about its group and, if it still finds no support, asks the user to upload a document. & Should \\ \hline
+    % Merged into request-unsupported: \defid{fr}{persona-decline} & If neither the documents of the project, a further search nor an upload of the user provides a statement that supports a requested persona, or if the statements contradict the request, the system creates no persona and states the reason. & Should \\ \hline
+    \tablegroup{3}{Results and entries}
+    \defid{fr}{view-results} & The user can view the elicitation plan, the document set, the personas, the interview transcripts, the analysis, the specification, the backlog and the report of the validator. & Must \\ \hline
+    % Not used: results are changed through comments and messages, not edited directly.
+    % \defid{fr}{edit-entries} & While a run waits at a review point, the user can edit, add, reorder and delete the entries of the result under review, except that a persona is added only by a message. & Should \\ \hline
+    \defid{fr}{delete-confirm} & Before it deletes an entry, the system lists the entries that depend on this entry, indicates whether documents and interviews support it and waits for the user to confirm. & Should \\ \hline
+    % Not used: results are changed through comments and messages, not edited directly.
+    % \defid{fr}{edit-links} & While a run waits at a review point, the user can add and remove trace links of the entries under review. & Should \\ \hline
+    % Before the change of the restore rule: \defid{fr}{history} & The user can view the earlier versions of an entry. While a run waits at the review point of the result that contains the entry, the user can also restore one of them. & Should \\ \hline
+    \defid{fr}{history} & The user can view the earlier versions of an entry, and can restore one of them while no step is running in the project. & Should \\ \hline
+    \defid{fr}{restore-review} & After a restore, the user can ask the agents to review the restored entry against its sources and to update the results that depend on it. The agents change the restored entry only if the user confirms. & Should \\ \hline
+    \defid{fr}{trace-views} & The user can view the trace links of an entry, backward to its origin and forward to what is built from it, and the coverage of a project. & Must \\ \hline
+    \tablegroup{3}{Export and usage}
+    % Before moving the formats to a table: \defid{fr}{export} & The user can export the specification as Markdown, PDF or DOCX; the backlog as Markdown, CSV or \gls{json}; the traceability matrix as CSV or Markdown; the interview transcripts as Markdown or PDF; and the whole project as \gls{json} or Markdown. & Should \\ \hline
+    \defid{fr}{export} & The user can export the contents of Table~\ref{tab:ra-export}, each in the formats that the table lists for it. & Should \\ \hline
+    \defid{fr}{usage} & The user can view the number of tokens and the cost per run, per project and per agent role. & Should \\ \hline
+    \tablegroup{3}{Assistant and notification}
+    \defid{fr}{ask} & The user can ask in a conversation about the use of the system, the steps of the workflow, and the meaning of a term or concept that the system or an artifact uses. The system answers the question. & Should \\ \hline
+    % Before generalizing: \defid{fr}{ask-project} & The user can ask in a conversation about the results of the project: the content of the artifacts and entries, the origin of an entry, the open problems that the validator reported and the comments. The user can also ask about the state of the latest run, the settings of a run and the used and remaining budget. The system answers these questions as well. & Should \\ \hline
+    \defid{fr}{ask-project} & The user can ask in a conversation about the results, comments and runs of the project and about their remaining budget, and the system answers. & Should \\ \hline
+    % Before merging run-account: \defid{fr}{ask-effect} & When the system answers a question, it starts no run and changes no run, artifact, entry or comment. The cost of the answer counts against the budget of the user who asked. & Should \\ \hline
+    \defid{fr}{ask-effect} & When the system answers a question, it starts no run and changes no run, artifact, entry or comment. & Should \\ \hline
+    % Not a requirement of this chapter: kept for the design chapters.
+    % \defid{fr}{open-targets} & When an answer refers to a document, an entry, a review or the settings of a run, the user can open it from the answer. & Should \\ \hline
+    \defid{fr}{unverified} & In an answer, the system marks the parts that do not come from the project: statements that it could not check, and explanations of terms that the project does not define. & Should \\ \hline
+    % Not a requirement of this chapter: kept for the design chapters.
+    % \defid{fr}{change-in-question} & The system applies a message that asks for a change to a result, even when the message also contains a question. & Should \\ \hline
+    \defid{fr}{off-topic} & When a message concerns neither the system nor the project, the system states that it answers only questions about the system and the project, and it changes no run, artifact, entry or comment. & Should \\ \hline
+    \defid{fr}{domain-questions} & Except for the meaning of a term, the system answers a question about the domain of the product only from the artifacts of the project. If the artifacts do not contain the information that the question asks for, the answer states that this information is not available. & Should \\ \hline
+    \defid{fr}{notify} & The system notifies the user who started a run when the run waits at a review point, ends successfully or fails. & Could \\ \hline
+\end{longtable}
+\endgroup
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Contents that the user can export and their formats.}
+    \label{tab:ra-export}
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Content} & \textbf{Formats} \\
+        \hline
+        Specification & Markdown, PDF, DOCX \\ \hline
+        Backlog & Markdown, CSV, \gls{json} \\ \hline
+        Traceability matrix & Markdown, CSV \\ \hline
+        Interview transcripts & Markdown, PDF \\ \hline
+        Whole project & Markdown, \gls{json} \\ \hline
+    \end{tabular}
+\end{table}
