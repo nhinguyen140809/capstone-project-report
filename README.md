@@ -17,17 +17,24 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 ├── glossary.tex              # chữ viết tắt và term (xem mục Glossary)
 ├── refs.bib                  # tài liệu tham khảo (biblatex + biber, style IEEE)
 ├── styles/
-│   ├── preamble.tex          # nạp các file bên dưới theo đúng thứ tự, link và PDF properties
-│   ├── language.tex          # font, encoding, ngôn ngữ, công thức, tên các mục tự sinh
-│   ├── bibliography.tex      # biblatex
-│   ├── floats.tex            # hình, bảng, caption, listing, TikZ
-│   ├── layout.tex            # lề trang, giãn dòng, heading, mục lục
-│   ├── report-macros.tex     # macro \term, \defid và \diagram
-│   ├── people.tex            # lệnh khai báo và in tên sinh viên, giảng viên
-│   ├── glossary.tex          # định dạng bảng glossary
-│   ├── sequence.puml         # style chung của sequence diagram
-│   ├── usecase.tex           # environment cho use case detail
-│   └── uml.tex               # ký hiệu UML cho diagram vẽ bằng TikZ
+│   ├── preamble/             # phần được nạp vào preamble của report
+│   │   ├── main.tex          # file duy nhất main.tex ở gốc input: nạp setup/ rồi macros/
+│   │   ├── setup/            # thiết lập document
+│   │   │   ├── main.tex      # nạp các file bên dưới đúng thứ tự
+│   │   │   ├── language.tex      # font, encoding, ngôn ngữ, công thức, tên các mục tự sinh
+│   │   │   ├── bibliography.tex  # biblatex
+│   │   │   ├── floats.tex        # hình, bảng, caption, listing, TikZ
+│   │   │   ├── layout.tex        # lề trang, giãn dòng, heading, mục lục
+│   │   │   └── links.tex         # hyperref và PDF properties
+│   │   └── macros/           # lệnh và environment cho các chapter
+│   │       ├── main.tex      # nạp các file bên dưới đúng thứ tự
+│   │       ├── usecase-table.tex # environment cho bảng use case specification
+│   │       ├── uml-tikz.tex      # ký hiệu UML cho diagram vẽ bằng TikZ
+│   │       ├── diagrams.tex      # macro \diagram và scale chung của diagram
+│   │       ├── identifiers.tex   # ID đánh số: \newidentifier và \defid
+│   │       ├── terms.tex         # macro \term và định dạng bảng glossary
+│   │       └── people.tex        # khai báo và in tên sinh viên, giảng viên, do metadata.tex nạp
+│   └── sequence.puml         # style chung của sequence diagram
 ├── frontmatter/              # trang bìa, lời cam đoan, lời cảm ơn, tóm tắt, glossary
 │   └── attachments/          # các file PDF được include nguyên trang (phiếu giao đề tài, trang chữ ký)
 ├── chapters/

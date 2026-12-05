@@ -1,0 +1,7 @@
+% Links and the properties of the PDF. hyperref comes after the packages it changes.
+\usepackage{hyperref}
+\hypersetup{urlcolor=blue,linkcolor=black,citecolor=black,colorlinks=true}
+\hypersetup{pdftitle={\reporttitle},pdfauthor={\reportauthor}} % values come from metadata.tex
+% CI writes the build source, commit and build time to buildinfo.tex (see .github/workflows/build.yml),
+% which goes into the PDF Subject field without printing anything on the pages. Local builds have no such file.
+\IfFileExists{buildinfo.tex}{\input{buildinfo}\hypersetup{pdfsubject={\buildinfo}}}{}

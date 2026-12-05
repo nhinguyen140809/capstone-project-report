@@ -11,7 +11,8 @@ from pathlib import Path
 
 from lib.report import report_text
 
-LAYOUT = "styles/layout.tex"
+LAYOUT = "styles/preamble/setup/layout.tex"
+DIAGRAMS = "styles/preamble/macros/diagrams.tex"
 A4_MM = (210, 297)
 BP_PER_MM = 72 / 25.4
 # One draw.io pixel in PDF points, measured on cropped draw.io exports. PlantUML exports are
@@ -26,10 +27,10 @@ CAPTION_BP = 45
 
 
 def diagram_scale(root: Path) -> float:
-    macros = report_text.uncommented(root / report_text.MACROS)
+    macros = report_text.uncommented(root / DIAGRAMS)
     found = re.search(r"\\newcommand\{\\diagramscale\}\{([\d.]+)\}", macros)
     if not found:
-        raise ValueError(f"\\diagramscale is not defined in {report_text.MACROS}")
+        raise ValueError(f"\\diagramscale is not defined in {DIAGRAMS}")
     return float(found.group(1))
 
 

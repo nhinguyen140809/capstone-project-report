@@ -8,7 +8,7 @@ from pathlib import Path
 MAIN_FILE = "main.tex"
 # Files that set up the document and hold no text the reader reads.
 SKIPPED_PREFIXES = ("styles/", "metadata")
-MACROS = "styles/report-macros.tex"
+IDENTIFIERS = "styles/preamble/macros/identifiers.tex"
 GLOSSARY = "glossary.tex"
 INCLUDE = re.compile(r"\\(?:input|include)\{([^}#\\]+)\}")
 COMMENT = re.compile(r"(?<!\\)%.*")
@@ -157,7 +157,7 @@ def early_uses(lines: list, entries: dict = None) -> list:
 
 def identifier_prefixes(root: Path) -> dict:
     """{counter: prefix} of the identifiers declared with \\newidentifier."""
-    return dict(NEW_IDENTIFIER.findall((root / MACROS).read_text(encoding="utf-8")))
+    return dict(NEW_IDENTIFIER.findall((root / IDENTIFIERS).read_text(encoding="utf-8")))
 
 
 def requirement_rows(root: Path, lines: list) -> list:

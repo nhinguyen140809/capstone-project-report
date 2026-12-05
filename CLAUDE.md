@@ -181,7 +181,7 @@ Keep both even though general writing advice treats them as repetition.
 
 - Table captions go above, figure captions below. Write `\caption{...}` only; number by
   chapter. A table outside the chapters is numbered `0.x`.
-- The label (`Figure 4.1:`) is bold. Set that once in `styles/floats.tex` with
+- The label (`Figure 4.1:`) is bold. Set that once in `styles/preamble/setup/floats.tex` with
   `\captionsetup`, never with `\textbf` in a caption.
 - Refer to every figure and table in the text and say why it is there and what to notice.
 - A table speaks for itself: do not explain it row by row.
@@ -190,7 +190,7 @@ Keep both even though general writing advice treats them as repetition.
 - Refer to figures, tables, sections and formulas with `\ref` or `\eqref`; never type their
   numbers. The same holds for requirements, use cases and research questions: create them with
   `\defid{<fr|nfr|uc|rq|evq>}{<key>}` and cite them with `\ref{<type>:<key>}`. A new kind of
-  identifier is declared with `\newidentifier` in `styles/report-macros.tex`.
+  identifier is declared with `\newidentifier` in `styles/preamble/macros/identifiers.tex`.
 - On the printed A4 page, after scaling, text inside a figure is **at least 9 pt, ideally
   10 pt**, and any other small text, such as a table or listing, is at least 8 pt. If a figure
   does not fit, split it or use a landscape page. This includes ER and class diagrams. Report
