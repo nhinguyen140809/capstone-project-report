@@ -93,7 +93,7 @@
         <mxCell id="write-backlog" value="Write the backlog" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="75" y="528" width="190" height="28" as="geometry"/>
         </mxCell>
-        <mxCell id="validate" value="Validate the results" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="validate" value="Check the results" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="75" y="572" width="190" height="28" as="geometry"/>
         </mxCell>
         <mxCell id="decide-valid" value="" style="rhombus;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
