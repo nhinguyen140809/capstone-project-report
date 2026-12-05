@@ -1,5 +1,5 @@
 # Settings of tex-fmt, the formatter of the LaTeX and BibTeX files, run by scripts/format_latex.py.
-# Lines are not wrapped at a width: scripts/sentences.py first puts each sentence on its own line,
+# Lines are not wrapped at a width: scripts/lib/report/sentences.py first puts each sentence on its own line,
 # so a diff shows the sentences that changed.
 wrap = false
 tabsize = 4

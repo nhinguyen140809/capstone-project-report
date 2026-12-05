@@ -19,4 +19,4 @@
 *.drawio linguist-language=XML
 
 # Written by npm, so a pull request shows it collapsed.
-scripts/dbml/package-lock.json linguist-generated=true
+scripts/config/dbml/package-lock.json linguist-generated=true

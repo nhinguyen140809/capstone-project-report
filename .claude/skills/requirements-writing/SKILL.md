@@ -122,7 +122,7 @@ The whole set:
 - Counts written in the text, such as "eighteen functional requirements", are still true.
 
 Then build the report and run `python3 scripts/check.py`. Its `requirements` check reports vague
-words and open lists in requirement rows; the words are listed in `scripts/tools.json`. It only
+words and open lists in requirement rows; the words are listed in `scripts/config/tools.json`. It only
 warns, so judge each hit.
 
 ## 11. Report

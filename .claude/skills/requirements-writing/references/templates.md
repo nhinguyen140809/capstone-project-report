@@ -66,7 +66,7 @@ needs are:
 
 ## Use case specification
 
-`styles/usecase.tex` defines the `usecase` environment. Its first argument is the name, its
+`styles/preamble/macros/usecase-table.tex` defines the `usecase` environment. Its first argument is the name, its
 second the key: the table is labeled `tab:<key>`. If the branch has no such file, say so
 instead of inventing another environment.
 
