@@ -220,7 +220,7 @@ Sequence diagram được viết bằng PlantUML, database diagram được vi�
 - DBML: `scripts/build.py` render file `.dbml` giống file `.puml`. Layout do renderer tự sắp từ trái sang phải; dấu `?` của quan hệ optional không được vẽ (cột không có `(!)` đã thể hiện điều đó), note không được vẽ và màu trong source bị thay bằng màu xám. Toàn bộ schema không vừa một trang, do đó mỗi file chỉ chứa một số bảng và các cột mà phần chữ cần đến.
 - draw.io: export bằng `drawio -x -f pdf --crop -o <file>.pdf <file>.drawio`.
 - `python3 scripts/diagrams.py --check <file>.drawio` check riêng một file draw.io; `python3 scripts/diagrams.py --force` render lại toàn bộ file `.puml` và `.dbml`.
-- Trong LaTeX, mọi diagram được include bằng `\diagram{<chapter name>/<name>.pdf}`. Macro này dùng một scale chung nên chữ của mọi diagram có cùng cỡ khi in (khoảng 10 pt); không đặt `width` cho diagram. Diagram quá khổ cần được tách thành nhiều hình.
+- Trong LaTeX, mọi diagram được include bằng `\diagram{<chapter name>/<name>.pdf}`. Macro này dùng một scale chung nên chữ của mọi diagram có cùng cỡ khi in (khoảng 9 pt); không đặt `width` cho diagram. Diagram quá khổ cần được tách thành nhiều hình.
 
 ## Glossary
 
