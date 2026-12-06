@@ -1,27 +1,14 @@
-\section{Development Plan}
-\label{sec:dev-plan}
+\section{Implementation Plan}
+\label{sec:impl-plan}
 
-Besides the evaluation, the capstone phase will continue the research and the system.
+The capstone phase will continue the research and the system alongside the evaluation of Section~\ref{sec:eval-plan}.
 The work falls into four areas: the research, the quality of the results, the user interface, and the remaining features together with the deployment.
 The results of the evaluation decide the order of the work in the first two areas, because they show where the framework is weakest.
 
 \subsection{Research}
-\label{sec:dev-research}
+\label{sec:impl-research}
 
-% @need second-research-question
-% kind: content
-% priority: high
-% need: the wording of the second research question and its label
-% why: this subsection plans the study of the second research question, which is not yet stated
-%   on this branch
-% ask: Is the second research question still the value of human involvement, and where will it
-%   be stated?
-% cover: the second research question created with \defid{rq}{...}, so that this subsection can
-%   cite it with \ref{rq:...}
-% checked: chapters 1 to 8 on main; the draft branch states it as the value of human involvement
-% owner: team
-% @end
-The second research question asks at which stages of elicitation and refinement the involvement of people is most valuable.
+The second research question, \ref{rq:human-involvement}, asks at which stages of requirements elicitation and refinement human involvement is most valuable.
 To answer it, the study will compare runs that turn different sets of review checkpoints on.
 The reviews of these runs will be given in three ways: by a fixed script, by an \gls{llm} that simulates a reviewer, and by real people.
 A comparison of the results then shows which reviews change the requirements most for the time that they cost.
@@ -31,15 +18,15 @@ In the prototype, the \glspl{personaagent} do not debate with each other, and an
 The next phase will add explicit rounds of debate between the \glspl{personaagent} that are involved in a conflict, and the evaluation will show whether these rounds settle more conflicts.
 
 \subsection{Quality of the Results}
-\label{sec:dev-quality}
+\label{sec:impl-quality}
 
-The evaluation harness of Section~\ref{sec:eval-setup} will be built as a part of the system, together with its review policies and the computation of the measures.
-With the harness in place, the team will improve the accuracy of the results in small, measured steps.
+The evaluation needs an \term{evaluation harness}, a program that runs each compared method on each scenario in the same way and with the same models (Section~\ref{sec:eval-setup}).
+Once \sysname{} is connected to the harness, we will also use it to improve the accuracy of the results in small, measured steps.
 Each step changes one of three things: the tools that the \glspl{agent} can call, the \glspl{prompt} that instruct them, or the environment in which they run, such as the models and the settings of a run.
 After each change, the harness runs the same scenarios again, so that a change is kept only when the measures improve.
 
 \subsection{User Interface}
-\label{sec:dev-interface}
+\label{sec:impl-interface}
 
 The user interface will be developed further, so that a user without a background in requirements engineering can follow a run without reading every document.
 The planned additions are:
@@ -67,7 +54,7 @@ The planned additions are:
 Users will try the application, and their feedback will show whether these additions help them follow a run.
 
 \subsection{Remaining Features and Deployment}
-\label{sec:dev-deployment}
+\label{sec:impl-deployment}
 
 Several features of the target design are not built yet and will be completed in this phase.
 Users will store the credentials of their model providers in the application instead of in the configuration of the server.
@@ -116,9 +103,9 @@ The features and the user interface are developed alongside it, and the thesis i
         \hline
         \textbf{Stage} & \textbf{Work} & \textbf{Expected output} \\
         \hline
-        1. Preparation & Build the evaluation harness; finalize the scenarios, the rubrics of the judge and the configuration of the runs & A harness that runs every compared method on every scenario \\
+        1. Preparation & Connect \sysname{} to the evaluation harness; build the version of \sysname{} without grounding and the \gls{llm} judge; remove the expected \gls{stakeholder} types from the input of the methods; finalize the rating sheets with the supervisors & A harness that runs every compared method on every scenario \\
         \hline
-        2. Evaluation & Run the compared methods and the variants; compute the measures; let human raters score a sample & Answers to the four evaluation questions \\
+        2. Evaluation & Run every compared method on every scenario; compute the measures; let the \gls{llm} judge rate every run and people rate a sample of the results & Answers to the six evaluation questions \\
         \hline
         3. Improvement & Study the value of human involvement; add debate rounds; improve the accuracy with the harness; develop the user interface & Answer to the second research question; improved framework and interface \\
         \hline
