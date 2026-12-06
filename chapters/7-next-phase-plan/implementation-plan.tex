@@ -85,16 +85,6 @@ Table~\ref{tab:work-plan} orders the work of the capstone phase in four stages.
 The evaluation comes first, because its results show where the framework needs improvement.
 The features and the user interface are developed alongside it, and the thesis is written in the second half of the semester.
 
-% @need work-plan-weeks
-% kind: decision
-% priority: medium
-% need: the weeks of each stage, agreed with the supervisors
-% why: a timeline lets the committee judge whether the plan fits the semester
-% ask: Which weeks will each stage take?
-% cover: a timeline figure, drawn with draw.io, or a column of weeks in the table
-% checked: the draft branch has a tentative Gantt chart in TikZ, which the rules no longer allow
-% owner: team
-% @end
 \begin{table}[H]
     \centering
     \caption{Stages of the work in the capstone phase.}
@@ -134,3 +124,24 @@ Table~\ref{tab:work-division} divides this work among the three members of the t
         \hline
     \end{tabularx}
 \end{table}
+
+Figure~\ref{fig:np-work-plan-gantt} proposes a schedule that places the stages and the work of each member on the sixteen weeks of the semester; the weeks will be adjusted with the supervisors as the work progresses.
+The black bar of a stage spans the work in it, a gray bar is one piece of work with the member who leads it, and a diamond marks a milestone.
+Stage 3 starts in week 4, because the work on the interface does not depend on the evaluation and runs alongside it, while the study of human involvement and the debate rounds wait for the evaluation results in week 9.
+The thesis is written from week 10, so that the deployment and the usability test of the last weeks can still be added to it.
+
+% @need work-plan-weeks
+% kind: decision
+% priority: medium
+% need: the weeks of each piece of work, agreed with the supervisors
+% why: the figure shows a proposed schedule, and the text must not present it as agreed
+% ask: Do the supervisors agree with these weeks, and does the semester have sixteen weeks?
+% suggest: keep the figure as the proposed schedule and update it in the thesis
+% owner: team
+% @end
+\begin{figure}[H]
+    \centering
+    \diagram{next-phase-plan/work-plan-gantt.pdf}
+    \caption{Proposed schedule of the capstone phase by week of the semester.}
+    \label{fig:np-work-plan-gantt}
+\end{figure}
