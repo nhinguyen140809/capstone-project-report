@@ -21,10 +21,10 @@
         <mxCell id="a-user" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="system">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="d-provider" value="calls to&lt;br&gt;language models" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=right;spacingRight=8;labelBackgroundColor=none;exitX=0.125;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="system" target="provider">
+        <mxCell id="d-provider" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0.125;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="system" target="provider">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="d-search" value="search queries" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=8;labelBackgroundColor=none;exitX=0.875;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="system" target="search">
+        <mxCell id="d-search" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0.875;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="system" target="search">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
       </root>
