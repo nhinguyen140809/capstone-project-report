@@ -1,0 +1,139 @@
+<mxfile>
+  <diagram id="workflow-definition" name="workflow-definition">
+    <mxGraphModel grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="registry" value="Workflow Registry" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="185" y="0" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="registry-ops" value="+ find(name, version)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="registry">
+          <mxGeometry y="24" width="160" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="definition" value="Workflow Definition" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="195" y="90" width="140" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="definition-name" value="- name" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="definition">
+          <mxGeometry y="24" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="definition-version" value="- version" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="definition">
+          <mxGeometry y="44" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="definition-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="definition">
+          <mxGeometry y="64" width="140" height="6" as="geometry"/>
+        </mxCell>
+        <mxCell id="definition-ops" value="+ next_step(state)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="definition">
+          <mxGeometry y="70" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="The main workflow and the assistant workflow are two definitions of this kind" style="shape=note;size=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="390" y="90" width="140" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="note-line" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;" edge="1" parent="1" source="note" target="definition">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step" value="Step" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="195" y="250" width="140" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="step-name" value="- name" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="step">
+          <mxGeometry y="24" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="step-stage" value="- stage" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="step">
+          <mxGeometry y="44" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="review" value="Review Point" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="260" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="review-choices" value="- choices" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="review">
+          <mxGeometry y="24" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="move" value="Move" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="390" y="250" width="140" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="move-condition" value="- condition" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="move">
+          <mxGeometry y="24" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="move-limit" value="- limit" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="move">
+          <mxGeometry y="44" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="role" value="&#171;interface&#187;&lt;br&gt;&lt;b&gt;Agent Role&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="185" y="380" width="160" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="role-ops" value="+ execute(context)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="role">
+          <mxGeometry y="36" width="160" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a-registry-definition" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;html=1;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="registry" target="definition">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-registry-definition-s" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-registry-definition">
+          <mxGeometry x="-0.75" relative="1" as="geometry"><mxPoint x="12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="a-registry-definition-t" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-registry-definition">
+          <mxGeometry x="0.75" relative="1" as="geometry"><mxPoint x="16" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="a-definition-step" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;html=1;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="definition" target="step">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-definition-step-s" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-definition-step">
+          <mxGeometry x="-0.8" relative="1" as="geometry"><mxPoint x="12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="a-definition-step-t" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-definition-step">
+          <mxGeometry x="0.8" relative="1" as="geometry"><mxPoint x="16" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="a-step-move" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="step" target="move">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-step-move-s" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-step-move">
+          <mxGeometry x="-0.55" relative="1" as="geometry"><mxPoint y="10" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="a-step-move-t" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-step-move">
+          <mxGeometry x="0.7" relative="1" as="geometry"><mxPoint y="10" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="a-move-step" value="leads to" style="endArrow=open;endSize=10;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.75;entryY=0;" edge="1" parent="1" source="move" target="step">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="222"/>
+              <mxPoint x="300" y="222"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a-move-step-s" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-move-step">
+          <mxGeometry x="-0.85" relative="1" as="geometry"><mxPoint x="10" y="0" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="a-move-step-t" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-move-step">
+          <mxGeometry x="0.85" relative="1" as="geometry"><mxPoint x="10" y="0" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="a-step-review" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step" target="review">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-step-review-s" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-step-review">
+          <mxGeometry x="-0.6" relative="1" as="geometry"><mxPoint y="-10" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="a-step-review-t" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-step-review">
+          <mxGeometry x="0.6" relative="1" as="geometry"><mxPoint y="-10" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="a-step-role" value="carried out by" style="endArrow=open;endSize=10;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;verticalAlign=middle;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step" target="role">
+          <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint x="32" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="a-step-role-s" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-step-role">
+          <mxGeometry x="-0.75" relative="1" as="geometry"><mxPoint x="10" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="a-step-role-t" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-step-role">
+          <mxGeometry x="0.75" relative="1" as="geometry"><mxPoint x="10" as="offset"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
