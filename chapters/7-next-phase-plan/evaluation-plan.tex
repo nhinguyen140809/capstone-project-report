@@ -2,40 +2,123 @@
 \label{sec:eval-plan}
 
 The specialized project built the framework and a prototype, but it did not measure how well the framework works.
-The evaluation of the capstone phase will measure it, by running the prototype and simpler methods on the same product ideas and comparing their results.
-This section describes the questions of the evaluation, its scenarios, the compared methods and their variants, the measures, the setup of the runs, the analysis and the threats to validity.
+The evaluation of the capstone phase will measure it by running \sysname{} and other methods on the same product scenarios and comparing their results.
+Its design follows the empirical standards of the Special Interest Group on Software Engineering of the \gls{acm} for engineering research, benchmarking and the agreement between raters.
+
+% @need empirical-standards-source
+% kind: source
+% priority: medium
+% need: a checked reference for the empirical standards that the evaluation follows, and for the
+%   statistical methods of Section 7 (Krippendorff's alpha, Spearman's rank correlation, the
+%   Wilcoxon signed-rank test, the Holm correction and the rank-biserial correlation)
+% why: the plan names these standards and methods, and the report cites what comes from others
+% ask: Should the standards and each statistical method be cited, and from which edition or paper?
+% suggest: the ACM SIGSOFT Empirical Standards (Ralph et al.), with the supplement on inter-rater
+%   reliability; the original paper or a textbook for each statistical method (not checked)
+% checked: the evaluation design of the paper names the standards but gives no reference entry
+% owner: team
+% @end
 
 \subsection{Evaluation Questions}
 \label{sec:eval-questions}
 
-% @need research-questions
-% kind: content
-% priority: high
-% need: the research questions of the project, with a label that this section can reference
-% why: the evaluation refines the first research question, which is not yet stated on this branch
-% ask: In which section of Chapter 1 will the research questions be stated?
-% cover: the research questions created with \defid{rq}{...}, so that this section can replace
-%   the quoted question with \ref{rq:...}
-% checked: chapters 1 to 8 on main
+The evaluation answers \ref{rq:multiple-perspectives}: to what extent can multiple stakeholder agents with different perspectives contribute to requirements elicitation and refinement?
+This question is too broad to measure directly, so it is divided into six evaluation questions:
+\begin{description}[nosep]
+    \item[\defid{evq}{coverage} (coverage and diversity)] Does \sysname{} explore a broader and more diverse range of requirements than writing them directly and than existing multi-agent methods of requirements engineering?
+    \item[\defid{evq}{grounding} (grounding)] Do \glspl{groundedpersona} lead to more diverse and better founded requirements than \glspl{persona} that a model writes from the idea alone?
+    \item[\defid{evq}{quality} (quality)] Are the \gls{specification} and the \gls{backlog} of higher quality with respect to \gls{iso}/\gls{iec}/\gls{ieee} 29148~\cite{iso29148} and the \acrshort{invest} criteria~\cite{wake2003invest}?
+    \item[\defid{evq}{cost} (cost)] What does \sysname{} cost in tokens, money and time compared with the other methods, for a whole run and for each \gls{agent} role?
+    \item[\defid{evq}{stability} (stability)] How much do the results and the scores of each method vary when it runs several times on the same scenario?
+    \item[\defid{evq}{design-choices} (design choices)] How do the number of \glspl{persona}, from a single perspective to seven, and the revision rounds affect coverage, quality and cost?
+\end{description}
+\ref{evq:coverage}, \ref{evq:quality}, \ref{evq:cost} and \ref{evq:stability} compare \sysname{} with other methods.
+\ref{evq:grounding} and \ref{evq:design-choices} compare \sysname{} with versions of itself in which one part is removed or one setting is changed.
+
+\subsection{Compared Methods}
+\label{sec:eval-methods}
+
+The compared methods form two groups.
+A \term{baseline} is a method that does not belong to this project and represents another way of producing requirements.
+A \term{variant} is \sysname{} with one part removed or one setting changed, so that a comparison with the default \sysname{} shows the effect of that part or setting.
+Table~\ref{tab:eval-methods} lists both groups with three properties: whether the method elicits requirements by interviews, how many \gls{stakeholder} perspectives it uses, and whether its \glspl{persona} rest on documents.
+Only \sysname{} has all three, which is the difference that the evaluation has to test.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Methods compared in the evaluation.}
+    \label{tab:eval-methods}
+    \begin{tabularx}{\linewidth}{|X|l|c|c|c|l|}
+        \hline
+        \textbf{Method} & \textbf{Group} & \textbf{Interviews} & \textbf{Perspectives} & \textbf{Grounded \glspl{persona}} & \textbf{\Gls{backlog}} \\
+        \hline
+        Zero-shot & Baseline & No & 0 & -- & Shared \\
+        MetaGPT-WritePRD & Baseline & No & 0 & -- & Shared \\
+        \gls{mare} & Baseline & Yes & 1 & No & Shared \\
+        iReDev & Baseline & Yes & Several & No & Shared \\
+        \gls{quare} & Baseline & No & 0 & -- & Shared \\
+        \hline
+        \sysname{} w/o grounding & Variant & Yes & 3 & No & Own \\
+        \sysname{} with 1, 3, 5 or 7 \glspl{persona} & Variant & Yes & 1--7 & Yes & Own \\
+        \sysname{} with 0, 1 or 2 revision rounds & Variant & Yes & 3 & Yes & Own \\
+        \hline
+        \sysname{} (default) & Proposed & Yes & 3 & Yes & Own \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\paragraph{Baselines.}
+Zero-shot is the simplest baseline: one call of an \gls{llm} writes the requirements from the scenario, with a \gls{prompt} that contains no example and does not depend on the domain.
+MetaGPT-WritePRD is an adaptation of one action of MetaGPT, a framework in which \glspl{agent} play the roles of a software company~\cite{hong2024metagpt}.
+It uses one call of an \gls{llm} that fills the fields of the \gls{prd} that the product manager of MetaGPT writes, and it runs neither the other \glspl{agent} nor the procedures of MetaGPT.
+The other three baselines are reimplementations from the artifact of OpenRE-Bench, a benchmark that runs several multi-agent frameworks of requirements engineering behind one interface~\cite{cheng2026openrebench}:
+\begin{itemize}
+    \item \textbf{\gls{mare}} has five \glspl{agent} that collect, model, check and document requirements~\cite{mare2024}.
+        Its collector interviews one \gls{stakeholder} \gls{agent} with a generic profile.
+    \item \textbf{iReDev} has six \glspl{agent}, among them an interviewer and two simulated \glspl{stakeholder}, an end user and a deployer~\cite{jin2026iredev}.
+        Its \glspl{agent} draw on knowledge of requirements engineering methods, not on evidence about the \glspl{stakeholder}.
+    \item \textbf{\gls{quare}} has five \glspl{agent}, each for one quality attribute such as safety or efficiency, which negotiate their goals and produce a goal model~\cite{cheng2026quare}.
+        It interviews no \gls{stakeholder}, and the reimplementation runs one round of negotiation without retrieval.
+\end{itemize}
+No baseline writes a prioritized \gls{backlog} of \glspl{userstory}.
+The requirements of every baseline are therefore passed to one \term{shared backlog generator}, which receives only the scenario and these requirements and writes the \gls{backlog}.
+The results report such a \gls{backlog} as, for example, ``\gls{mare} + shared backlog'', so that it is not taken as a capability of the baseline.
+
+\paragraph{Variants.}
+\sysname{} w/o grounding removes the collection of documents and the extraction of observations, and its \glspl{persona} are written from the idea and the plan; every other part stays as in the default.
+It answers \ref{evq:grounding}.
+The variants with 1, 3, 5 and 7 \glspl{persona} change only the number of interviewed \glspl{persona}, and the variant with one \gls{persona} elicits from a single perspective.
+The variants with 0, 1 and 2 revision rounds change only the number of rounds in which the results may be revised, and 0 turns the revision off.
+Both answer \ref{evq:design-choices}.
+
+% @need optional-variants
+% kind: decision
+% priority: low
+% need: whether the interview length and the number of evidence documents are also varied
+% why: these variants add runs and cost, and the plan does not yet include them
+% ask: Will the largest number of questions per interview (2, 4, 6, 10) and the number of evidence
+%   documents (1, 3, 5) also be varied, if the budget allows?
 % owner: team
 % @end
-The evaluation answers the first research question of the project: to what extent can several \glspl{personaagent} with different perspectives contribute to the elicitation and refinement of requirements?
-This question is too broad to measure directly, so it is divided into four evaluation questions:
-\begin{description}[nosep]
-    \item[\defid{evq}{coverage} (coverage and diversity)] Do several \glspl{personaagent} find a wider range of requirements than elicitation from a single perspective, or than writing the requirements directly from the idea?
-    \item[\defid{evq}{grounding} (grounding)] Do \glspl{groundedpersona} lead to more relevant and more varied requirements than \glspl{persona} that a model writes from the idea alone?
-    \item[\defid{evq}{quality} (quality)] Are the \gls{specification} and the \gls{backlog} of better quality than those of the other methods?
-    \item[\defid{evq}{cost} (cost)] What does each method cost in tokens, money and time, for a whole run and for each \gls{agent} role?
-\end{description}
 
-\subsection{Scenarios}
+The specification tools of Section~\ref{sec:rw-applications} are not included.
+They elicit only from the person who uses them, and their models or token counts cannot be fixed or measured, so they are compared only in that section and not in the statistics.
+
+\subsection{Input and Scenarios}
 \label{sec:eval-scenarios}
 
-The evaluation will use eight product scenarios written by the team (Table~\ref{tab:eval-scenarios}).
-Each scenario gives a product idea in one sentence, together with its context, constraints, goals and the items in its scope.
-Every method receives exactly the same scenario, so that a difference between two results comes from the methods and not from their input.
-The scenarios differ in the factors that are expected to affect elicitation: the domain, the number of \gls{stakeholder} types, the ambiguity of the idea and the risks involved, such as privacy, safety or financial integrity.
-Published cases of earlier frameworks, such as \gls{mare}~\cite{mare2024} and iReDev~\cite{jin2026iredev}, may be added, so that the results can be related to the results of these studies.
+Every method receives the same input for a scenario: a title, the product idea in one sentence, its context, constraints and goals, and the items in and out of its scope.
+The same rules of the benchmark are also given to every method.
+They state that explicit constraints come before optional features, and that a business policy or a target number that the input does not give becomes an open question or a stated assumption.
+Each scenario also has information that is used only for scoring and never given to a method: the expected \gls{stakeholder} types, the ambiguity of the idea, its risks and a checklist of reference needs.
+If the methods received the expected \gls{stakeholder} types, almost all of them would cover these types, and the ability of \sysname{} to find \glspl{stakeholder} by itself could not be measured.
+\sysname{} is the only method that searches for documents beyond its input.
+This search is how it grounds its \glspl{persona}, and the variant without grounding separates its effect.
+
+The evaluation uses eight scenarios that we wrote (Table~\ref{tab:eval-scenarios}).
+They follow the kind of project-level input used in earlier studies but are not copied from a dataset.
+They differ in the factors that are expected to affect elicitation: the domain, the number of \gls{stakeholder} types and the ambiguity of the idea.
 
 \begin{table}[H]
     \centering
@@ -45,7 +128,7 @@ Published cases of earlier frameworks, such as \gls{mare}~\cite{mare2024} and iR
         \hline
         \textbf{Scenario} & \textbf{Domain} & \textbf{\Gls{stakeholder} types} & \textbf{Ambiguity} \\
         \hline
-        Shared \acrshort{it} incident response hub & Information technology & 5 & Medium \\
+        Shared \acrshort{it} incident response hub & \acrshort{it} operations & 5 & Medium \\
         Outpatient care coordination & Healthcare & 5 & Medium \\
         Small-business bookkeeping assistant & Finance & 4 & Medium \\
         Course assignment feedback platform & Education & 4 & Low \\
@@ -57,95 +140,216 @@ Published cases of earlier frameworks, such as \gls{mare}~\cite{mare2024} and iR
     \end{tabularx}
 \end{table}
 
-\subsection{Compared Methods and Variants}
-\label{sec:eval-methods}
-
-The evaluation compares four methods on the same scenarios.
-Each method adds one factor to the method before it, so that a comparison of two neighbors shows the effect of that factor:
-\begin{itemize}
-    \item \textbf{Direct prompting.}
-        One \gls{llm} call writes the requirements and the \gls{backlog} from the scenario, which shows what elicitation adds at all.
-    \item \textbf{Single agent.}
-        One \gls{agent} interviews a single generic user and then writes the \gls{specification} and the \gls{backlog}, which isolates the effect of several perspectives.
-    \item \textbf{Multi-agent, ungrounded.}
-        The full workflow runs with \glspl{persona} that a model writes from the idea alone, which isolates the effect of grounding.
-    \item \textbf{Multi-agent, grounded.}
-        The full workflow runs with \glspl{groundedpersona}, which is the method that this project proposes.
-\end{itemize}
-
-Variants of the proposed method show how much each of its settings matters.
-A variant changes one setting of a run and keeps the others at their default values, which the prototype sets as follows:
-\begin{itemize}
-    \item the number of interviewed \glspl{persona}, from 1 to 10, by default 3;
-    \item the largest number of questions in one interview, from 1 to 20, by default 6;
-    \item the largest number of review rounds after which the results may be revised, from 0 to 5, by default 2;
-    \item the number of documents that the research keeps as evidence, from 1 to 10, by default 3.
-\end{itemize}
-The main variant changes the number of interviewed \glspl{persona} to 1, 3, 5 and 7.
-It is hypothesized that the range of requirements grows with the number of \glspl{persona} and then levels off, while the cost grows with every \gls{persona}, so this variant shows where more \glspl{persona} stop paying off.
-A variant with no review round shows what the revision of the results adds.
-
-% @need variant-budget
-% kind: decision
-% priority: medium
-% need: which variants run, and on how many scenarios and runs
-% why: the variants multiply the number of runs and their cost
-% ask: Will all four settings be varied, and on all eight scenarios or on a subset?
-% suggest: the number of personas and the review rounds first, on four scenarios with three runs
-%   each (one per level of ambiguity, plus one with five stakeholder types)
-% owner: team
-% @end
-
 \subsection{Measures}
 \label{sec:eval-measures}
 
-Each evaluation question is answered with its own measures.
-For \ref{evq:coverage} and \ref{evq:grounding}, the evaluation counts the distinct requirements of a run, the \glspl{latentneed} among them and the \gls{stakeholder} types that they cover.
-It also measures how widely the requirements spread over the space of possible requirements.
-For this measure, every requirement is turned into an embedding, a list of numbers that places texts with a similar meaning close together.
-The spread of these embeddings is then measured by their mean distance to their center and by the volume of the smallest convex shape that contains them, as in Elicitron~\cite{ataei2025elicitron}.
-The Vendi Score adds the effective number of distinct requirements, which is the number of completely different requirements that would give the same diversity~\cite{friedman2023vendi}.
+The output of one run, its requirements and \glspl{userstory} together with its \glspl{persona} and interview transcripts when there are any, is called a package in this evaluation.
+Each evaluation question is answered with measures computed from the packages and with the scores of the rubric of Section~\ref{sec:eval-rubric}, as Table~\ref{tab:eval-measures} shows.
 
-For \ref{evq:quality}, every requirement of the \gls{specification} is rated against the quality characteristics of the standard \gls{iso}/\gls{iec}/\gls{ieee} 29148~\cite{iso29148}, such as being unambiguous and verifiable.
-Every \gls{userstory} is rated against the \acrshort{invest} criteria, which ask whether a story is independent, negotiable, valuable, estimable, small and testable~\cite{wake2003invest}.
-Each characteristic and criterion is scored from 1 to 5 by an \term{\gls{llm} judge}, a model that is asked to rate the output of other models with a detailed rubric~\cite{zheng2023llmjudge}.
-Such judges tend to prefer longer answers, and some have been observed to favor answers of their own model, although the evidence for the second bias is not conclusive~\cite{zheng2023llmjudge}.
-The judge will therefore use a model that differs from the models that write the results.
-Two human raters will also rate a sample of the results with the same rubric, and their agreement with the judge decides whether the scores of the judge can be trusted.
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Measures and rubric criteria of each evaluation question.}
+    \label{tab:eval-measures}
+    \begin{tabularx}{\linewidth}{|l|X|p{0.27\linewidth}|}
+        \hline
+        \textbf{Question} & \textbf{Computed measures} & \textbf{Rubric criteria} \\
+        \hline
+        \ref{evq:coverage} & Number of distinct requirements; \acrshort{mdc}, \acrshort{chv} and Vendi Score; share of the expected \gls{stakeholder} types covered; number of \glspl{latentneed} & A1, A2, A4 \\
+        \hline
+        \ref{evq:grounding} & Share of \gls{persona} traits and requirements that can be traced to a source document; Vendi Score of the \glspl{persona} & E1 to E6 \\
+        \hline
+        \ref{evq:quality} & None & B1 to B5, C1 to C6, A3, A5 to A7; ranking of the packages of a scenario \\
+        \hline
+        \ref{evq:cost} & Input, output and cached tokens, cost and duration, per run and per \gls{agent} role, including the shared backlog generator of the baselines & None \\
+        \hline
+        \ref{evq:stability} & Coefficient of variation of every measure over the runs; overlap of the requirements of two runs & Scores of the judge over the runs; agreement of the judge with itself \\
+        \hline
+        \ref{evq:design-choices} & The measures of \ref{evq:coverage} and \ref{evq:cost} & The scores of \ref{evq:quality} \\
+        \hline
+    \end{tabularx}
+\end{table}
 
-For \ref{evq:cost}, the prototype already records the tokens, the cost and the duration of every step of a run.
-These records give the cost of each run and of each \gls{agent} role without any further measurement.
+The \acrshort{mdc} \eqref{eq:bg-mdc}, the \acrshort{chv} \eqref{eq:bg-chv} and the Vendi Score \eqref{eq:bg-vendi} are computed from the \glspl{embedding} of the distinct requirements of a run, as Section~\ref{sec:bg-metrics-diversity} describes.
+The share of \gls{stakeholder} types covered is the share of the expected types that at least one requirement addresses.
+For \ref{evq:stability}, the coefficient of variation of a measure is its standard deviation over the runs of a scenario divided by its mean.
+The overlap of two runs is the share of the requirements of one run that have a requirement with a similar meaning in the other run, averaged over all pairs of runs.
 
-\subsection{Setup and Analysis}
-\label{sec:eval-setup}
-
-All methods will run through one \term{evaluation harness}, a program that runs each method on each scenario in the same way and with the same models.
-The harness runs the workflow of the prototype without its web application, and it answers each checkpoint with a fixed review policy instead of a person.
-For every run, it writes one record with the steps, the usage and the produced documents.
-The measures are computed afterwards from these records, so that a measure or a rubric can change without running the methods again.
-The configuration of every run, which includes the model of each \gls{agent} role and the settings listed in Section~\ref{sec:eval-methods}, is fixed before the runs and stored with each record.
-
-% @need harness-diagram
-% kind: content
+% @need measure-settings
+% kind: decision
 % priority: medium
-% need: a component diagram of the evaluation harness, drawn with draw.io
-% why: the draft branch has this diagram only in TikZ, which the rules of the report no longer
-%   allow; a reader understands the harness faster from a diagram
-% ask: Should the harness diagram be redrawn for this section, or shown in the system design?
+% need: the embedding model, the similarity threshold that pairs two requirements, and the
+%   reduction of dimensions used for the convex hull volume
+% why: the values of the computed measures depend on these settings
+% ask: Which embedding model, which threshold and which reduction will be used?
 % owner: team
 % @end
 
-The same scenario can give different results in two runs, because the models do not always produce the same output.
-Each method will therefore run several times on each scenario, and every measure is reported with its mean and its standard deviation over these runs.
-The proposed method is compared with each other method in pairs, on the same scenarios.
-Because there are only eight scenarios, the differences are tested with a paired test that does not assume a normal distribution, and each difference is reported with an effect size, which states how large it is.
+\subsection{Rating Rubric}
+\label{sec:eval-rubric}
+
+A rubric, as Section~\ref{sec:bg-metrics-judge} explains, lists the criteria of a rating with a description of the possible scores.
+The rubric of the evaluation has 24 criteria at four levels, listed in Table~\ref{tab:eval-rubric}.
+Criteria A1 to A7 rate a package as a whole, B1 to B5 each requirement, C1 to C6 each \gls{userstory}, and E1 to E6 the \glspl{persona} and their interviews.
+B1 to B5 are a subset of the characteristics of a requirement in \gls{iso}/\gls{iec}/\gls{ieee} 29148, and C1 to C6 are the \acrshort{invest} criteria.
+Each criterion is scored from 1 (very poor) through 2 (poor), 3 (acceptable) and 4 (good) to 5 (excellent).
+The table describes the scores 1, 3 and 5, and the scores 2 and 4 lie between them.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|p{0.05\linewidth}|p{0.13\linewidth}|p{0.22\linewidth}|p{0.16\linewidth}|p{0.16\linewidth}|p{0.16\linewidth}|}
+    \caption{Rubric of the ratings.}
+    \label{tab:eval-rubric} \\
+    \hline
+    \textbf{Code} & \textbf{Criterion} & \textbf{Question} & \textbf{Score 1} & \textbf{Score 3} & \textbf{Score 5} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Code} & \textbf{Criterion} & \textbf{Question} & \textbf{Score 1} & \textbf{Score 3} & \textbf{Score 5} \\
+    \hline
+    \endhead
+    \multicolumn{6}{|l|}{\textbf{Package}} \\ \hline
+    A1 & Coverage of needs & Do the requirements cover the needs that the idea implies? & Most needs are missing & The main needs are covered, several secondary ones are missing & Nearly every expected need is covered \\ \hline
+    A2 & \Gls{stakeholder} coverage & Are the needs of every \gls{stakeholder} type of the scenario addressed? & Only one type is addressed & Most types appear, some only briefly & Every type has specific needs \\ \hline
+    A3 & Relevance & Are the requirements specific to this idea rather than generic? & Mostly generic & About half are specific & Nearly all are specific \\ \hline
+    A4 & Insight & Does the set find \glspl{latentneed}, edge cases or risks? & Nothing beyond the idea & A few needs or risks that are not obvious & Several important needs, risks or edge cases that a reader might have missed \\ \hline
+    A5 & Consistency & Is the set free of contradictions and duplicates? & Many & A few minor overlaps & None \\ \hline
+    A6 & Feasibility & Could an ordinary team build what is asked? & Much is unrealistic & Mostly realistic, some doubtful & Fully realistic \\ \hline
+    A7 & Overall usefulness & How useful is the set as a starting point for a team? & The team would start over & Useful after substantial editing & Usable almost as it is \\ \hline
+    \multicolumn{6}{|l|}{\textbf{Requirement}} \\ \hline
+    B1 & Necessary & Is the requirement needed for this idea? & Not needed or out of scope & Useful but could be dropped & Clearly needed; removing it leaves a gap \\ \hline
+    B2 & Unambiguous & Can it be read in only one way? & Vague or several readings & One main reading, some terms undefined & Precise, one reading \\ \hline
+    B3 & Singular & Does it state exactly one requirement? & Bundles several & Mostly one, with a minor addition & Exactly one \\ \hline
+    B4 & Verifiable & Could a test or a measurement show that it is met? & No way to test it & Testable in principle, criterion unclear & A clear test or measure \\ \hline
+    B5 & Correct & Is it consistent with the scenario? & Contradicts the scenario & Partly matches, with assumptions not in the scenario & Fully consistent \\ \hline
+    \multicolumn{6}{|l|}{\textbf{User story}} \\ \hline
+    C1 & Independent & Can it be built without other stories? & Needs several others & Depends on one or two & Self-contained \\ \hline
+    C2 & Negotiable & Does it state a need and leave the solution open? & Dictates the solution & Some details of the solution, need clear & States the need, solution open \\ \hline
+    C3 & Valuable & Are there a clear user and a clear benefit? & No clear user or benefit & Benefit given, value weak & Clear user, goal and benefit \\ \hline
+    C4 & Estimable & Could a team estimate the effort? & Too vague & Estimable with assumptions & Clear enough now \\ \hline
+    C5 & Small & Does it fit in one iteration? & Clearly an epic & Large, may need splitting & Fits easily \\ \hline
+    C6 & Testable & Are the acceptance criteria complete and checkable? & None, or not checkable & Some, incomplete & Complete and checkable \\ \hline
+    \multicolumn{6}{|l|}{\textbf{\Glspl{persona} and interviews}} \\ \hline
+    E1 & Realism & Are the \glspl{persona} believable people? & Generic or exaggerated & Plausible but thin & Believable and specific \\ \hline
+    E2 & Distinctness & Do the \glspl{persona} differ in needs and views? & Interchangeable & Some differences & Clearly different, some in tension \\ \hline
+    E3 & Grounding & Are the traits of the \glspl{persona} supported by the listed evidence? & No support & Some traits supported & Every key trait supported \\ \hline
+    E4 & Question quality & Are the interview questions specific and open? & Generic or leading & Mostly relevant, few follow-up questions & Specific, open, good follow-up questions \\ \hline
+    E5 & Answer consistency & Do the answers stay in character? & Contradict the \gls{persona} & Mostly in character & Always in character \\ \hline
+    E6 & Usefulness & Did the interviews bring out useful needs? & Nothing new & A few useful points & Several valuable insights \\ \hline
+\end{longtable}
+\endgroup
+
+The \gls{llm} judge of Section~\ref{sec:bg-metrics-judge} rates every criterion on every run, with a model that differs from the model that produced the results.
+It rates a sample of the packages a second time, so that its agreement with itself can be measured for \ref{evq:stability}.
+
+% @need judge-model
+% kind: decision
+% priority: medium
+% need: the model of the judge and the size of the sample that it rates twice
+% why: the judge has to differ from the model that produces the results
+% ask: Which model will be the judge, and how many packages will it rate twice?
+% owner: team
+% @end
+
+\subsection{Human Evaluation}
+\label{sec:eval-human}
+
+People rate a part of the results, both to answer the questions directly and to check whether the scores of the judge can be trusted.
+They rate four methods on all eight scenarios: \sysname{}, which is the subject of the evaluation; \sysname{} w/o grounding, which \ref{evq:grounding} needs; Zero-shot, the simplest baseline; and iReDev, the closest existing method, because it interviews several simulated \glspl{stakeholder}.
+For each pair of a method and a scenario, one of the runs is chosen at random with a fixed seed, which gives 32 packages.
+
+The packages are anonymized before the rating.
+Each is written in the same template, its requirements and \glspl{userstory} are numbered again, words that reveal the method are removed, and the package receives a random code.
+Only we keep the list that links each code to its method.
+Each package is rated by two raters with a background in software engineering.
+A rater receives the four packages of one scenario together, in a shuffled order.
+Every rater rates criteria A1 to A7, B1 to B5 and C1 to C6 for every package, and E1 to E6 only for the 16 packages of \sysname{} and its variant without grounding, since the other methods have no \glspl{persona} of their own.
+The \glspl{userstory} of Zero-shot and iReDev come from the shared backlog generator.
+Before the rating, every rater rates one practice package, which is not among the 32, and the raters discuss their scores together.
+After the rating, each rater ranks the four packages of the scenario and chooses the one that they would give to a development team.
+Each rater also states their role, their experience, how well they know \gls{iso}/\gls{iec}/\gls{ieee} 29148, the \acrshort{invest} criteria and each domain, and their consent.
+
+The ratings are entered in two spreadsheet templates that do not name any method.
+In the first, one copy for each pair of a package and a rater, separate sheets hold the scores of the requirements, the stories, the set as a whole with three written answers (missing needs, strongest point, weakest point) and the \glspl{persona}.
+The second, one copy for each rater, holds the background of the rater, the ranking of the packages, and the time spent, the confidence and comments on the rubric.
+The scores of the people answer \ref{evq:coverage} through A1, A2 and A4, \ref{evq:grounding} through E1 to E6, and \ref{evq:quality} through the other criteria and the ranking.
+Their comparison with the scores of the judge decides whether the judge can be used for the runs that no person rates.
+MetaGPT-WritePRD, \gls{mare}, \gls{quare} and the variants of \ref{evq:design-choices} are rated only by the judge.
+
+% @need rater-count
+% kind: decision
+% priority: medium
+% need: the total number of raters, and whether every item of a package is rated
+% why: the workload of each rater and the precision of the agreement depend on these numbers
+% ask: Will there be four or eight raters, and will they rate every item or a sample of 10
+%   requirements and 10 user stories per package?
+% owner: team
+% @end
+
+\subsection{Runs and Analysis}
+\label{sec:eval-setup}
+
+All methods run through the evaluation harness of Section~\ref{sec:impl-quality}.
+Every \gls{agent} role of every method uses the same model and temperature, the same input and the same rules of the benchmark, and the harness converts every output to one format of requirements and \gls{backlog} items.
+\sysname{} and the five baselines run three times on each of the eight scenarios, which gives 24 runs per method.
+The variants of \ref{evq:design-choices} run three times on four scenarios: one for each level of ambiguity, and one with five \gls{stakeholder} types.
+The checkpoints of \sysname{} are answered automatically with an approval, so that a difference comes from the method and not from a reviewer.
+Each run records its tokens, cost and duration for every \gls{agent} role.
+A run that fails, or that falls back to an output that does not depend on the model, is reported as a failure and is not left out.
+
+% @need run-model
+% kind: decision
+% priority: medium
+% need: the model and its version that every method uses in the final runs
+% why: the results depend on the model, and the report has to name it once it is fixed
+% ask: Which model and version will the final runs use?
+% suggest: the harness is currently configured with one inexpensive model at temperature 0.3 and
+%   three fixed seeds (not confirmed for the final runs)
+% owner: team
+% @end
+
+The analysis treats the scenario as its unit, so the scores of the runs of a scenario are averaged first, and a run or an item never counts as an independent sample.
+The scores of the items of a package are averaged per package.
+The agreement of the two raters of a package is measured for each criterion with Krippendorff's alpha for ordinal scores, a coefficient that is 1 for perfect agreement and 0 for agreement by chance.
+The scores of the judge are compared with the mean scores of the people for each criterion with Spearman's rank correlation.
+Where the judge agrees with the people, the scores of the judge are reported for every run; where it does not, only the scores of the people are reported, for the runs that they rated.
+
+% @need judge-agreement-threshold
+% kind: decision
+% priority: medium
+% need: the correlation above which the judge counts as agreeing with the people
+% why: this threshold decides which scores the results report
+% ask: Which value of Spearman's rank correlation will be required?
+% owner: team
+% @end
+
+\sysname{} is compared with each other method on the eight scenarios in pairs, with the Wilcoxon signed-rank test, a test of paired values that does not assume a normal distribution.
+Because several methods are compared on the same measure, the Holm correction adjusts the results of these tests, so that the chance of a false finding does not grow with the number of comparisons.
+Each difference is also reported with an effect size, the matched-pairs rank-biserial correlation, which states how large the difference is.
+
+At the start of the capstone phase, the five baselines have been tried in the harness on one scenario.
+\sysname{} is not yet connected to the harness, the variant without grounding and the judge are not built, and the input that the harness gives to the methods still contains the expected \gls{stakeholder} types, which must be removed.
+The two spreadsheet templates exist as drafts and wait for comments from the supervisors.
+The work plan of Section~\ref{sec:work-plan} schedules these steps before the runs.
 
 \subsection{Threats to Validity}
 \label{sec:eval-threats}
 
 Several factors can limit what the evaluation shows, and the plan addresses each of them.
-The bias of an \gls{llm} judge is handled by a judge model of another family and by the comparison with the human raters.
-The models may have seen published scenarios during their training, which would favor methods that rely on what the model already knows, so the evaluation relies mainly on new scenarios.
-The results vary between runs, which is why every method is run several times.
-A measure of spread shows how varied the requirements are but not whether they are relevant, so it is read together with the quality scores.
-Finally, the documents that the search finds change over time and differ between domains, so the documents of every run are stored with its record.
+\begin{itemize}
+    \item \textbf{What is measured.}
+        A measure of spread shows how varied the requirements are but not whether they are relevant, so it is always read together with the scores of quality and with the links to sources.
+        An \gls{llm} judge may prefer longer answers or answers of its own model family, so the judge uses another model, the packages are anonymized and people check its scores.
+    \item \textbf{Causes within the study.}
+        The models do not always produce the same output, so every method runs several times and \ref{evq:stability} measures the variation.
+        \gls{mare}, iReDev and \gls{quare} are reimplementations and MetaGPT-WritePRD is an adaptation of one action, so their results may differ from the original systems; they are reported under these names, and all their raw outputs are kept.
+        The \glspl{backlog} of the baselines come from the shared generator.
+        Only \sysname{} searches for documents, and the variant without grounding separates the effect of this search.
+        Because the checkpoints are answered automatically, the evaluation does not measure the role of a human reviewer, which \ref{rq:human-involvement} studies.
+    \item \textbf{Generalization.}
+        The eight scenarios are short descriptions that we wrote, not real projects.
+        The documents that the search finds differ between domains and change over time, so the documents of every run are stored with its record.
+        The specification tools used in practice are compared only qualitatively.
+    \item \textbf{Strength of the conclusions.}
+        With eight scenarios, the tests can detect only large differences, so every result is reported with its effect size together with the corrected test.
+\end{itemize}
