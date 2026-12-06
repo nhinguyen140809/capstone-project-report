@@ -4,53 +4,28 @@
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
+
         <mxCell id="user" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="0" y="20" width="30" height="60" as="geometry"/>
+          <mxGeometry x="20" y="0" width="30" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="ball-web" value="" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="100" y="38" width="16" height="16" as="geometry"/>
+        <mxCell id="system" value="&#171;system&#187;&lt;br&gt;&lt;b&gt;KhoaiLangGraph&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="5" width="240" height="50" as="geometry"/>
         </mxCell>
-        <mxCell id="l-web" value="Web&lt;br&gt;interface" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=center;" vertex="1" parent="1">
-          <mxGeometry x="79" y="10" width="58" height="26" as="geometry"/>
+        <mxCell id="provider" value="&#171;system&#187;&lt;br&gt;&lt;b&gt;Model provider&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="140" height="50" as="geometry"/>
         </mxCell>
-        <mxCell id="system" value="&#171;component&#187;&lt;br&gt;&lt;b&gt;KhoaiLangGraph&lt;/b&gt;" style="shape=component;align=center;verticalAlign=middle;spacingLeft=24;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="144" y="0" width="286" height="92" as="geometry"/>
+        <mxCell id="search" value="&#171;system&#187;&lt;br&gt;&lt;b&gt;Search service&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="240" y="150" width="140" height="50" as="geometry"/>
         </mxCell>
-        <mxCell id="as-model" value="" style="shape=providedRequiredInterface;html=1;verticalLabelPosition=bottom;sketch=0;fillColor=#FFFFFF;strokeColor=#000000;direction=north;" vertex="1" parent="1">
-          <mxGeometry x="188" y="130" width="24" height="24" as="geometry"/>
-        </mxCell>
-        <mxCell id="as-search" value="" style="shape=providedRequiredInterface;html=1;verticalLabelPosition=bottom;sketch=0;fillColor=#FFFFFF;strokeColor=#000000;direction=north;" vertex="1" parent="1">
-          <mxGeometry x="368" y="130" width="24" height="24" as="geometry"/>
-        </mxCell>
-        <mxCell id="l-model" value="Language model API" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;" vertex="1" parent="1">
-          <mxGeometry x="220" y="134" width="130" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="l-search" value="Search API" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;" vertex="1" parent="1">
-          <mxGeometry x="400" y="134" width="70" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="provider" value="&#171;external component&#187;&lt;br&gt;&lt;b&gt;Model provider&lt;/b&gt;" style="shape=component;align=center;verticalAlign=middle;spacingLeft=24;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="120" y="220" width="160" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="search" value="&#171;external component&#187;&lt;br&gt;&lt;b&gt;Search service&lt;/b&gt;" style="shape=component;align=center;verticalAlign=middle;spacingLeft=24;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="300" y="220" width="160" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="use-web" style="dashed=1;endArrow=open;endSize=10;html=1;strokeColor=#000000;exitX=1;exitY=0.333;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="ball-web">
+
+        <mxCell id="a-user" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="system">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="p-web" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ball-web" target="system">
+        <mxCell id="d-provider" value="calls to&lt;br&gt;language models" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=right;spacingRight=8;labelBackgroundColor=none;exitX=0.125;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="system" target="provider">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="c-model-top" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="200" y="92" as="sourcePoint"/><mxPoint x="200" y="130" as="targetPoint"/></mxGeometry>
-        </mxCell>
-        <mxCell id="c-model-bot" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="200" y="154" as="sourcePoint"/><mxPoint x="200" y="220" as="targetPoint"/></mxGeometry>
-        </mxCell>
-        <mxCell id="c-search-top" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="380" y="92" as="sourcePoint"/><mxPoint x="380" y="130" as="targetPoint"/></mxGeometry>
-        </mxCell>
-        <mxCell id="c-search-bot" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="380" y="154" as="sourcePoint"/><mxPoint x="380" y="220" as="targetPoint"/></mxGeometry>
+        <mxCell id="d-search" value="search queries" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=8;labelBackgroundColor=none;exitX=0.875;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="system" target="search">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>
