@@ -8,7 +8,8 @@ They differ from the \glspl{stakeholder} of a product idea, who include the end 
 \label{sec:ra-context}
 
 A context model shows where the boundary of a system lies and which other systems are in its environment~\cite[pp.~141--142]{sommerville2016software}.
-Figure~\ref{fig:ra-context} shows the context of \sysname{} as a \gls{uml} component diagram, which also includes the person who works with the system.
+Figure~\ref{fig:ra-context} shows the context of \sysname{} as a \gls{uml} component diagram, in which a circle marks an interface that a component provides and a half circle marks an interface that a component requires.
+The diagram also includes the person who works with the system.
 
 \begin{figure}[H]
     \centering
@@ -17,7 +18,7 @@ Figure~\ref{fig:ra-context} shows the context of \sysname{} as a \gls{uml} compo
     \label{fig:ra-context}
 \end{figure}
 
-Besides the user, Figure~\ref{fig:ra-context} shows two external systems on which \sysname{} depends, and Table~\ref{tab:ra-actors} lists these three actors.
+Besides the user, Figure~\ref{fig:ra-context} shows two external components, the interfaces of which \sysname{} requires, and Table~\ref{tab:ra-actors} lists these three actors.
 A \term{\gls{modelprovider}} is a service that runs language models and answers the calls that programs make to it.
 Each call carries an access key, a secret string by which the provider identifies the account that pays for the call.
 A \term{\gls{searchservice}} is a service that finds web pages or academic publications that match a query, and the system uses it to find documents about the domain of a product.
