@@ -3,21 +3,7 @@
 
 The specialized project built the framework and a prototype, but it did not measure how well the framework works.
 The evaluation of the capstone phase will measure it by running \sysname{} and other methods on the same product scenarios and comparing their results.
-Its design follows the empirical standards of the Special Interest Group on Software Engineering of the \gls{acm} for engineering research, benchmarking and the agreement between raters.
-
-% @need empirical-standards-source
-% kind: source
-% priority: medium
-% need: a checked reference for the empirical standards that the evaluation follows, and for the
-%   statistical methods of Section 7 (Krippendorff's alpha, Spearman's rank correlation, the
-%   Wilcoxon signed-rank test, the Holm correction and the rank-biserial correlation)
-% why: the plan names these standards and methods, and the report cites what comes from others
-% ask: Should the standards and each statistical method be cited, and from which edition or paper?
-% suggest: the ACM SIGSOFT Empirical Standards (Ralph et al.), with the supplement on inter-rater
-%   reliability; the original paper or a textbook for each statistical method (not checked)
-% checked: the evaluation design of the paper names the standards but gives no reference entry
-% owner: team
-% @end
+Its design follows the empirical standards of the Special Interest Group on Software Engineering of the \gls{acm} for engineering research, benchmarking and the agreement between raters~\cite{ralph2021empiricalstandards}.
 
 \subsection{Evaluation Questions}
 \label{sec:eval-questions}
@@ -310,8 +296,8 @@ A run that fails, or that falls back to an output that does not depend on the mo
 
 The analysis treats the scenario as its unit, so the scores of the runs of a scenario are averaged first, and a run or an item never counts as an independent sample.
 The scores of the items of a package are averaged per package.
-The agreement of the two raters of a package is measured for each criterion with Krippendorff's alpha for ordinal scores, a coefficient that is 1 for perfect agreement and 0 for agreement by chance.
-The scores of the judge are compared with the mean scores of the people for each criterion with Spearman's rank correlation.
+The agreement of the two raters of a package is measured for each criterion with Krippendorff's alpha for ordinal scores, a coefficient that is 1 for perfect agreement and 0 for agreement by chance~\cite{hayes2007krippendorff}.
+The scores of the judge are compared with the mean scores of the people for each criterion with Spearman's rank correlation~\cite{spearman1904association}.
 Where the judge agrees with the people, the scores of the judge are reported for every run; where it does not, only the scores of the people are reported, for the runs that they rated.
 
 % @need judge-agreement-threshold
@@ -323,9 +309,9 @@ Where the judge agrees with the people, the scores of the judge are reported for
 % owner: team
 % @end
 
-\sysname{} is compared with each other method on the eight scenarios in pairs, with the Wilcoxon signed-rank test, a test of paired values that does not assume a normal distribution.
-Because several methods are compared on the same measure, the Holm correction adjusts the results of these tests, so that the chance of a false finding does not grow with the number of comparisons.
-Each difference is also reported with an effect size, the matched-pairs rank-biserial correlation, which states how large the difference is.
+\sysname{} is compared with each other method on the eight scenarios in pairs, with the Wilcoxon signed-rank test, a test of paired values that does not assume a normal distribution~\cite{wilcoxon1945ranking}.
+Because several methods are compared on the same measure, the Holm correction adjusts the results of these tests, so that the chance of a false finding does not grow with the number of comparisons~\cite{holm1979sequential}.
+Each difference is also reported with an effect size, the matched-pairs rank-biserial correlation, which states how large the difference is~\cite{kerby2014simple}.
 
 At the start of the capstone phase, the five baselines have been tried in the harness on one scenario.
 \sysname{} is not yet connected to the harness, the variant without grounding and the judge are not built, and the input that the harness gives to the methods still contains the expected \gls{stakeholder} types, which must be removed.
