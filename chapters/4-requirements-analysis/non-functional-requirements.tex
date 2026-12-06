@@ -156,17 +156,8 @@ A score on the scale ranges from 0 to 100.
     \defid{nfr}{one-page} & The page of a conversation shows the current stage, the review point at which the run waits and the results that the run has changed, so that the user need not open another page to see them. & D \\ \hline
     \defid{nfr}{usability-study} & In a study with 5 or more participants from outside the team, the mean score on the System Usability Scale is 68 or higher. & U \\ \hline
     \tablegroup{3}{Functional suitability}
-    % @need entry-structure-definition
-    % kind: content
-    % priority: medium
-    % need: the structure of each kind of entry and the kinds of entries that a trace link may join
-    % why: without them the requirement cannot be tested
-    % ask: Will the design chapter list the structures and the permitted links?
-    % cover: a table in the design chapter that the requirement can refer to
-    % checked: this chapter does not list them
-    % owner: team
-    % @end
-    \defid{nfr}{entry-structure} & The system saves an entry only if it has the structure that its kind requires and its trace links join permitted kinds of entries. & T \\ \hline
+    % Before removing the tables: \defid{nfr}{entry-structure} & The system saves an entry only if it has the structure that its kind requires (Table~\ref{tab:sd-entry-kinds}) and its trace links join permitted kinds of entries (Table~\ref{tab:sd-link-types}). & T \\ \hline
+    \defid{nfr}{entry-structure} & The system saves an entry only if it has the structure that its kind requires, and its trace links join only the kinds of entries that the type of the link permits. & T \\ \hline
     \defid{nfr}{no-cycles} & No entry is derived from itself or depends on itself through a chain of trace links. & T \\ \hline
     \defid{nfr}{stale-change} & A change that is based on an outdated version of an entry is rejected. & T \\ \hline
     \tablegroup{3}{Maintainability}
