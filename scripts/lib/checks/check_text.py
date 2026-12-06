@@ -13,8 +13,13 @@ TITLES = re.compile(r"\\(?:chapter|section|subsection|subsubsection|paragraph|ca
 
 
 def check_terms(root: Path) -> list:
-    r"""Terms used before the sentence that defines them with \term."""
-    lines = report_text.reading_order(root)
+    r"""Terms used before the sentence that defines them with \term.
+
+    The files in `terms.skipped_files` of tools.json are not content of the report (the thanks of the team,
+    the declaration, the cover), so a word of ordinary use there does not count as a use of a term.
+    """
+    skipped = project.tools_config().get("terms", {}).get("skipped_files", [])
+    lines = [line for line in report_text.reading_order(root) if line[0] not in skipped]
     return [
         f"{report_text.where(*used)} uses '{term}' before its definition at {report_text.where(*defined)}"
         for term, used, defined in report_text.early_uses(lines, report_text.glossary(root))

@@ -26,6 +26,12 @@
       "owner": ["team", "supervisor"]
     }
   },
+  "terms": {
+    "skipped_files": [
+      "frontmatter/titlepage.tex", "frontmatter/supervisor-signature.tex",
+      "frontmatter/declaration.tex", "frontmatter/acknowledgement.tex"
+    ]
+  },
   "undeclared_abbreviations": {
     "skipped_files": ["frontmatter/titlepage.tex"],
     "allowed": [

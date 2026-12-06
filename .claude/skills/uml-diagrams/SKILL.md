@@ -140,9 +140,9 @@ Table loans {
 ## 6. Size for print
 
 Every diagram is included at one common scale (`\diagramscale` in
-`styles/preamble/macros/diagrams.tex`), so its text prints at about 10 pt in every figure. A diagram is
-therefore never shrunk to fit: it has to be small enough itself, at most about 490 px wide and
-760 px high in draw.io units. A file whose name ends in `-landscape` is measured against a
+`styles/preamble/macros/diagrams.tex`), so its text prints at about 9 pt in every figure. A diagram is
+therefore never shrunk to fit: it has to be small enough itself, at most about 530 px wide and
+820 px high in draw.io units. A file whose name ends in `-landscape` is measured against a
 landscape page and is included inside a `landscape` environment.
 
 When it does not fit: turn the layout, shorten labels, or split into an overview and detail

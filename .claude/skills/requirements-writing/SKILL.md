@@ -79,6 +79,12 @@ The examples use a library system; their numbers are not values for this report.
 Group rows by quality characteristic and keep the grouping and the verification methods the
 report already defines.
 
+Where a number comes from decides whether it can be defended. Before proposing a threshold,
+read [references/thresholds.md](references/thresholds.md): it lists the sources in order of
+preference (a published figure, a limit of perception, a need turned into a figure, the
+expected load, a limit that bounds a cost) and says why a web application has no store to set
+them. The `suggest` field of the note names the source.
+
 ## 7. Priority
 
 - Define each priority level with a criterion before the table that uses it.

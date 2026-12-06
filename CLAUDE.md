@@ -191,10 +191,11 @@ Keep both even though general writing advice treats them as repetition.
   numbers. The same holds for requirements, use cases and research questions: create them with
   `\defid{<fr|nfr|uc|rq|evq>}{<key>}` and cite them with `\ref{<type>:<key>}`. A new kind of
   identifier is declared with `\newidentifier` in `styles/preamble/macros/identifiers.tex`.
-- On the printed A4 page, after scaling, text inside a figure is **at least 9 pt, ideally
-  10 pt**, and any other small text, such as a table or listing, is at least 8 pt. If a figure
-  does not fit, split it or use a landscape page. This includes ER and class diagrams. Report
-  figures may differ from presentation slides.
+- On the printed A4 page, after scaling, text inside a figure is **at least 9 pt**, and any
+  other small text, such as a table or listing, is at least 8 pt. `\diagram` applies one scale
+  to every figure, which prints its text at about 9 pt. If a figure does not fit, split it or
+  use a landscape page. This includes ER and class diagrams. Report figures may differ from
+  presentation slides.
 - Number every displayed formula, explain every symbol next to it, and refer back with
   `\eqref` instead of repeating a formula.
 - Code, commands and file names use a monospace font (`\texttt`, listings); prose does not.
