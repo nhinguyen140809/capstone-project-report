@@ -1,0 +1,115 @@
+\section{Stakeholders and Their Needs}
+\label{sec:ra-stakeholders}
+
+The \glspl{stakeholder} of this chapter are the people and organizations that \sysname{} itself affects.
+They differ from the \glspl{stakeholder} of a product idea, who include the end users of the product and whom the \glspl{personaagent} simulate (Chapter~\ref{chap:proposed-approach}).
+
+\subsection{System Context}
+\label{sec:ra-context}
+
+A context model shows where the boundary of a system lies and which other systems are in its environment~\cite[pp.~141--142]{sommerville2016software}.
+Figure~\ref{fig:ra-context} shows the context of \sysname{} as a \gls{uml} component diagram, which also includes the person who works with the system.
+
+\begin{figure}[H]
+    \centering
+    \diagram{requirements-analysis/system-context.pdf}
+    \caption{UML component diagram of the context of the system.}
+    \label{fig:ra-context}
+\end{figure}
+
+Besides the user, Figure~\ref{fig:ra-context} shows two external systems on which \sysname{} depends, and Table~\ref{tab:ra-actors} lists these three actors.
+A \term{\gls{modelprovider}} is a service that runs language models and answers the calls that programs make to it.
+Each call carries an access key, a secret string by which the provider identifies the account that pays for the call.
+A \term{\gls{searchservice}} is a service that finds web pages or academic publications that match a query, and the system uses it to find documents about the domain of a product.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Actors of the system.}
+    \label{tab:ra-actors}
+    \begin{tabularx}{\linewidth}{|p{0.16\linewidth}|p{0.16\linewidth}|X|}
+        \hline
+        \textbf{Actor} & \textbf{Type} & \textbf{Role} \\
+        \hline
+        User & Person & Describes a product idea, reviews and comments on the results, and exports them \\
+        \hline
+        Model provider & External system & Runs the language models that the agents call \\
+        \hline
+        Search service & External system & Finds web pages and academic publications about the domain \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Stakeholders}
+\label{sec:ra-needs}
+
+In \sysname{}, a user works in a project, which holds the documents, conversations and results for one product idea.
+A conversation is a sequence of messages between the user and the system within a project.
+From a conversation, the user starts a run, which is one execution of the \gls{workflow}.
+
+\paragraph{User.}
+The user is a member of a product team, for example a business analyst or a developer.
+This person starts from an idea of a new product or feature for which no requirements have been written.
+Table~\ref{tab:ra-user-needs} lists the needs of the user with the requirements of Sections~\ref{sec:ra-functional} and~\ref{sec:sd-nfr} that serve them.
+
+\begingroup\setstretch{1.15}\small
+\begin{longtable}{|p{0.68\linewidth}|>{\raggedright\arraybackslash}p{0.25\linewidth}|}
+    \caption{Needs of the user and the requirements that serve them.}
+    \label{tab:ra-user-needs} \\
+    \hline
+    \textbf{Need} & \textbf{Requirements} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Need} & \textbf{Requirements} \\
+    \hline
+    \endhead
+    To obtain a first \gls{specification} and a prioritized \gls{backlog} from a short description of a product idea, without organizing interviews &
+    \ref{fr:start-run}, \ref{fr:plan}--\ref{fr:no-documents}, \ref{fr:specification}--\ref{fr:backlog} \\ \hline
+    To obtain results that are based on statements of members of the stakeholder groups, and to see which details of a \gls{persona} are assumptions &
+    \ref{fr:upload}, \ref{fr:documents}, \ref{fr:verbatim}--\ref{fr:persona-assumptions} \\ \hline
+    To restrict access to a project to oneself and to invited colleagues &
+    \ref{fr:register}, \ref{fr:sessions}, \ref{fr:invite}--\ref{fr:viewer-rights}, \ref{nfr:session}, \ref{nfr:member-access} \\ \hline
+    To receive the results in English or in Vietnamese &
+    \ref{fr:language} \\ \hline
+    To learn the perspectives of several stakeholder groups and the conflicts between them &
+    \ref{fr:interviews}--\ref{fr:reinterview} \\ \hline
+    To obtain requirements and \glspl{userstory} whose quality has been checked &
+    \ref{fr:check}, \ref{fr:revision} \\ \hline
+    To identify the origin of every requirement &
+    \ref{fr:record-links}--\ref{fr:input-versions}, \ref{fr:trace-views} \\ \hline
+    To control the results: to correct a result before the \glspl{agent} build the next one on it, and to give new instructions during or after a run &
+    \ref{fr:open-points}, \ref{fr:single-run}, \ref{fr:review-points}--\ref{fr:unclear-message}, \ref{fr:comment-request}, \ref{fr:view-results}--\ref{fr:restore-review} \\ \hline
+    To add to the results by a request, and to see which entries come from the user and which ones documents and interviews support &
+    \ref{fr:request-not-evidence}--\ref{fr:request-keep}, \ref{fr:trace-views} \\ \hline
+    To follow a long run, also after closing the application, and to cancel it or retry it after a failure &
+    \ref{fr:progress}, \ref{fr:cancel}, \ref{fr:retry}, \ref{fr:view-results}, \ref{fr:notify} \\ \hline
+    To export the results in formats that other tools accept &
+    \ref{fr:export} \\ \hline
+    To keep the cost of the language models below a chosen limit &
+    \ref{fr:run-settings}, \ref{fr:usage}, \ref{nfr:cost-limit} \\ \hline
+    To choose the language models and the provider accounts that are used &
+    \ref{fr:provider-keys}--\ref{fr:role-models} \\ \hline
+    To collaborate with colleagues on a project &
+    \ref{fr:projects}--\ref{fr:viewer-rights} \\ \hline
+    To comment on results while the agents work, to ask the agents to act on the comments at a time of one's choice, and to check what they did &
+    \ref{fr:input-links}--\ref{fr:input-versions}, \ref{fr:comment-add}--\ref{fr:comment-confirm} \\ \hline
+    To ask questions about the system and the project in free text, without affecting any run or result &
+    \ref{fr:ask}--\ref{fr:domain-questions} \\ \hline
+\end{longtable}
+\endgroup
+
+\paragraph{Development Team.}
+The three members of our team build and operate the system.
+Their needs, with the requirements that serve them, are the following:
+\begin{itemize}
+    \item to change a model and the monthly budget by configuration (\ref{nfr:role-config}, \ref{nfr:budget-config}), and to change the workflow without affecting how earlier runs are shown (\ref{nfr:old-runs});
+    \item to test the workflow without paid calls to a model provider (\ref{nfr:simulated});
+    \item to check every change of the source code automatically (\ref{nfr:checks});
+    \item to see what each agent received and answered (\ref{nfr:call-records});
+    \item to install and run the system on one computer (\ref{nfr:install}).
+\end{itemize}
+
+\paragraph{Providers of External Services.}
+The organizations that run the \gls{modelprovider} and the \gls{searchservice} need every call to carry the key of an account, so the system has to protect these keys (\ref{nfr:keys}, \ref{nfr:no-secrets}).
+Their limits on the number of calls in a period, their prices and the failures of their services are conditions that the design has to accommodate.

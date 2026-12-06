@@ -1,0 +1,33 @@
+<mxfile>
+  <diagram id="context" name="context">
+    <mxGraphModel grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="user" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="0" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="system" value="&#171;system&#187;&lt;br&gt;&lt;b&gt;KhoaiLangGraph&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="5" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="provider" value="&#171;system&#187;&lt;br&gt;&lt;b&gt;Model provider&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="search" value="&#171;system&#187;&lt;br&gt;&lt;b&gt;Search service&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="240" y="150" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a-user" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="system">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-provider" value="calls to&lt;br&gt;language models" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=right;spacingRight=8;labelBackgroundColor=none;exitX=0.125;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="system" target="provider">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-search" value="search queries" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=8;labelBackgroundColor=none;exitX=0.875;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="system" target="search">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

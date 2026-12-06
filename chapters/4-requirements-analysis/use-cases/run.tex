@@ -1,0 +1,43 @@
+\subsection{Derivation of Requirements}
+\label{sec:ra-uc-derive}
+
+Table~\ref{tab:uc-derive} specifies the main use case, which spans a whole run.
+It describes the run as a whole, and what the user does at a review is specified separately (Table~\ref{tab:uc-review}).
+The user takes part at the start of the run, when the system asks about open points, and at the \glspl{reviewpoint}.
+The user is also involved when the run stops, which happens when its cost reaches the limit, when the budget is spent or when a model provider returns an error.
+
+\begin{usecase}{Derive requirements}{uc-derive}
+    \addrow{Use case ID}{\ref{uc:derive}}
+    \addrow{Actors}{User; model provider and search service}
+    \addrow{Description}{The user describes a product idea and confirms a new project, and the system derives from the idea a specification and a backlog.}
+    \addrow{Related requirements}{\ref{fr:projects}, \ref{fr:upload}, \ref{fr:start-run}--\ref{fr:language}, \ref{fr:plan}--\ref{fr:record-links}, \ref{fr:view-results}, \ref{fr:notify}}
+    \addrow{Preconditions}{The user is logged in, and a model is available for every agent role.}
+    \addrow{Trigger}{The user submits a product idea for a new project.}
+    \addmulrow{Normal flow}{
+    \item The user describes the product idea and, optionally, attaches documents.
+    \item The system asks the user to confirm the new project.
+    \item The user confirms the project, after optionally entering its name, revising the idea, choosing the language of the results and changing the settings of the run.
+    \item The system creates the project, starts a run and shows its current stage and what the agents do.
+    \item The system plans the elicitation.
+    \item The system collects documents and writes the personas, and the user reviews them (\ref{uc:review}).
+    \item The system interviews the personas and writes the analysis, and the user reviews it (\ref{uc:review}).
+    \item The system writes the specification, and the user reviews it (\ref{uc:review}).
+    \item The system derives the backlog, and the validator checks the specification and the backlog.
+    \item The system ends the run, shows the results and notifies the user.
+    }
+    \addmulrow{Alternative flows}{
+    \item[4a.] At any of steps 4 to 10, the user closes the application: the run continues, and the application shows the missed events when the user returns.
+    \item[5a.] At any of steps 5 to 8, an open point can be decided only by the user: the system asks the user, and the run continues if the user leaves the question unanswered.
+    \item[6a.] At any of steps 6 to 8, a review point is disabled: the run continues without stopping.
+    \item[7a.] An ambiguity or a conflict needs the answer of a stakeholder: the system conducts further interviews and revises the analysis.
+    \item[9a.] The specification and the backlog do not meet the criteria of the validator, and the number of revision rounds is below its maximum: the system returns to step 8 and writes them again.
+    }
+    \addmulrow{Exception flows}{
+    \item[3e.] The user does not confirm the project: the system creates no project.
+    \item[4e.] At any of steps 4 to 9, the user cancels the run (\ref{uc:cancel}): the system executes no further step.
+    \item[5e.] At any of steps 5 to 9, the cost of the run reaches its limit, the budget of the user is spent, or a model provider returns an error: the system starts no further call to a model provider, the run ends as failed, and the system notifies the user.
+        The user can retry the run (\ref{uc:retry}), after raising the limit or the budget when one of them caused the failure.
+    \item[6e.] Neither the uploads nor the search provides a document: the system stops the run and states the reason.
+    }
+    \addlastrow{Postconditions}{The project holds the specification, the backlog and the report of the validator, with trace links to what they were made from.}
+\end{usecase}

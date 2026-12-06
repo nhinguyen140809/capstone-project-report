@@ -1,0 +1,81 @@
+\subsection{Messages and Requested Additions}
+\label{sec:ra-uc-message}
+
+With a message, the user directs the \glspl{agent} outside the reviews (Section~\ref{sec:pa-routing}) or asks for a new entry (Section~\ref{sec:pa-additions}).
+Table~\ref{tab:uc-message} specifies the change of results, Table~\ref{tab:uc-addition} specifies the request for a new entry, and Figure~\ref{fig:ra-message-activity} shows the decisions of both.
+In the figure, a message waits until the running step ends, and a request for a new entry can end with the statement that no entry is added.
+The figure does not show the confirmation that a deletion needs.
+Inside the action ``Collect support for the entry'', it does not show the interviews, which the user can skip, or the confirmation that the user gives when no support is found.
+
+\begin{usecase}{Instruct the agents by a message}{uc-message}
+    \addrow{Use case ID}{\ref{uc:message}}
+    \addrow{Actors}{User; model provider}
+    \addrow{Description}{The user tells the agents with a message to change or delete a result, during a run or after it has finished.}
+    \addrow{Related requirements}{\ref{fr:messages}--\ref{fr:unclear-message}, \ref{fr:single-run}, \ref{fr:delete-confirm}}
+    \addrow{Preconditions}{The conversation has a run.}
+    \addrow{Trigger}{The user sends a message that asks for a change to a result.}
+    \addmulrow{Normal flow}{
+    \item The user sends a message that asks for a change to a result.
+    \item The system waits until the current step of the unfinished run ends.
+    \item The system reads the message and the current results and identifies the step whose result the message changes.
+    \item The system continues the run from that step.
+    \item The system marks the message as delivered.
+    }
+    \addmulrow{Alternative flows}{
+        % Not used: a message that only asks a question is the goal of the use case ``Ask the assistant''.
+        % \item[1a.] The message only asks a question about the system or the project: the system answers it without changing the run (\ref{uc:ask}).
+    \item[2a.] No run of the project is unfinished: the system starts a run that applies the message.
+    \item[3a.] The message is unclear, which means that the system cannot determine which result it asks to change: the system asks the user and continues step 3 with the answer.
+    \item[3b.] The message asks to delete an entry: the system lists the entries that depend on it, indicates whether documents and interviews support it, and deletes it only after the user confirms.
+    \item[4a.] The message asks for no change and no new entry: the system continues the run with its next step.
+    }
+    \addmulrow{Exception flows}{
+        % Not used: a project is shared for viewing and export only.
+        % \item[1e.] The user is a viewer, and the message asks for a change or an addition: the system changes nothing and states that the role does not allow it.
+    \item[2e.] The run fails or is cancelled before the system reads the message: the system marks the message as not delivered.
+    \item[2f.] Another conversation of the project holds an unfinished run: the system starts no run, marks the message as not delivered and states which conversation holds the run.
+    \item[3e.] The user does not confirm a deletion: the system deletes nothing.
+    }
+    \addlastrow{Postconditions}{The results reflect the change, or the user has been informed why they do not.}
+\end{usecase}
+
+\begin{usecase}{Request a new entry}{uc-addition}
+    \addrow{Use case ID}{\ref{uc:addition}}
+    \addrow{Actors}{User; model provider and search service}
+    \addrow{Description}{The user asks with a message for a new persona, requirement or entry of the backlog, or for an assumption, an ambiguity, a conflict or an entry of the elicitation plan, during a run or after it has finished.}
+    \addrow{Related requirements}{\ref{fr:messages}--\ref{fr:message-status}, \ref{fr:single-run}, \ref{fr:request-not-evidence}--\ref{fr:request-keep}}
+    \addrow{Preconditions}{The conversation has a run.}
+    \addrow{Trigger}{The user sends a message that asks for a new entry.}
+    \addmulrow{Normal flow}{
+    \item The user sends a message that asks for a requirement or an entry of the backlog.
+    \item The system waits until the current step of the unfinished run ends.
+    \item The system checks that no existing entry covers the request.
+    \item The system looks for support in documents and in interviews with the personas concerned, and searches for further documents or adds a persona where needed.
+    \item The system adds the entry, records the request as its origin, indicates whether documents and interviews support the entry, and keeps the existing entries and completed interviews.
+    \item The system continues the run and marks the message as delivered.
+    }
+    \addmulrow{Alternative flows}{
+    \item[1a.] The message asks for a persona: the system looks for supporting statements in the collected documents and in those uploaded with the message.
+        If it finds no supporting statement, it searches for further documents and, if it still finds none, asks the user to upload a document.
+        It continues with step 5.
+    \item[1b.] The message asks for an assumption, an ambiguity, a conflict or an entry of the elicitation plan: the system adds it without interviews and continues with step 5.
+    \item[2a.] No run of the project is unfinished: the system starts a run that applies the message.
+    \item[3a.] An existing entry covers the request: the system identifies that entry and adds none.
+    \item[4a.] The user asks to skip the interviews: the system adds the entry without them.
+    \item[4b.] The system finds no support for the requirement or the entry of the backlog: it adds the entry only if the user confirms.
+    }
+    \addmulrow{Exception flows}{
+    \item[1e.] No statement supports a requested persona, or the statements contradict the request: the system creates no persona and states the reason.
+    \item[2e.] The run fails or is cancelled before the system reads the message: the system marks the message as not delivered.
+    \item[2f.] Another conversation of the project holds an unfinished run: the system starts no run, marks the message as not delivered and states which conversation holds the run.
+    \item[4e.] The user does not confirm an entry without support: the system adds nothing.
+    }
+    \addlastrow{Postconditions}{The results hold the new entry, or the user has been informed why they do not.}
+\end{usecase}
+
+\begin{figure}[H]
+    \centering
+    \diagram{requirements-analysis/message-activity.pdf}
+    \caption{UML activity diagram of the handling of a message.}
+    \label{fig:ra-message-activity}
+\end{figure}

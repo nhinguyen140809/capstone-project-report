@@ -1,0 +1,103 @@
+\subsection{Use Case List and Diagrams}
+\label{sec:ra-use-case-diagrams}
+
+The use cases are drawn in four diagrams: those that derive requirements and work with their results (Figure~\ref{fig:ra-run-use-cases}), those of accounts, provider access keys, usage and the \gls{assistant} (Figure~\ref{fig:ra-account-use-cases}), those of the settings, members, conversations and documents of a project (Figure~\ref{fig:ra-project-use-cases}) and those of comments on results (Figure~\ref{fig:ra-comment-use-cases}).
+\begingroup\setstretch{1.15}\small
+\begin{longtable}{|p{3em}|>{\raggedright\arraybackslash}p{0.33\linewidth}|>{\raggedright\arraybackslash}p{\dimexpr0.67\linewidth-7.8em-8\tabcolsep-5\arrayrulewidth\relax}|p{4.8em}|}
+    \caption{Use cases of the system.}
+    \label{tab:ra-use-cases} \\
+    \hline
+    \textbf{ID} & \textbf{Use case} & \textbf{Requirements} & \textbf{Spec.} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{ID} & \textbf{Use case} & \textbf{Requirements} & \textbf{Spec.} \\
+    \hline
+    \endhead
+    \defid{uc}{derive} & Derive requirements &
+    \ref{fr:projects}, \ref{fr:upload}, \ref{fr:start-run}--\ref{fr:language}, \ref{fr:plan}--\ref{fr:record-links}, \ref{fr:view-results}, \ref{fr:notify} & Table~\ref{tab:uc-derive} \\ \hline
+    \defid{uc}{review} & Review a result &
+    \ref{fr:versions}--\ref{fr:request-changes}, \ref{fr:notify} & Table~\ref{tab:uc-review} \\ \hline
+    % Not used: results are changed through comments and messages, not edited directly.
+    % \defid{uc}{edit} & Edit entries and trace links &
+    % \ref{fr:versions}, \ref{fr:edit-entries}--\ref{fr:history} & \\ \hline
+    \defid{uc}{message} & Instruct the agents by a message &
+    \ref{fr:messages}--\ref{fr:unclear-message}, \ref{fr:single-run}, \ref{fr:delete-confirm} & Table~\ref{tab:uc-message} \\ \hline
+    \defid{uc}{addition} & Request a new entry &
+    \ref{fr:messages}--\ref{fr:message-status}, \ref{fr:single-run}, \ref{fr:request-not-evidence}--\ref{fr:request-keep} & Table~\ref{tab:uc-addition} \\ \hline
+    \defid{uc}{trace} & View trace links of an entry & \ref{fr:trace-views} & \\ \hline
+    \defid{uc}{coverage} & View coverage of a project & \ref{fr:trace-views} & \\ \hline
+    \defid{uc}{restore} & Restore an earlier version & \ref{fr:history}--\ref{fr:restore-review} & \\ \hline
+    \defid{uc}{cancel} & Cancel a run & \ref{fr:cancel} & \\ \hline
+    \defid{uc}{retry} & Retry a failed run & \ref{fr:retry} & \\ \hline
+    \defid{uc}{export} & Export the results & \ref{fr:export} & \\ \hline
+    \defid{uc}{register} & Register an account & \ref{fr:register} & \\ \hline
+    \defid{uc}{login} & Log in & \ref{fr:register} & \\ \hline
+    \defid{uc}{session} & End a session & \ref{fr:sessions} & \\ \hline
+    \defid{uc}{key-store} & Store a provider access key & \ref{fr:provider-keys} & \\ \hline
+    \defid{uc}{key-delete} & Delete a provider access key & \ref{fr:key-delete} & \\ \hline
+    \defid{uc}{usage} & View usage & \ref{fr:usage} & \\ \hline
+    \defid{uc}{ask} & Ask the assistant &
+    \ref{fr:ask}--\ref{fr:domain-questions} & \\ \hline
+    \defid{uc}{rename} & Rename a project & \ref{fr:projects} & \\ \hline
+    \defid{uc}{project-delete} & Delete a project & \ref{fr:projects} & \\ \hline
+    \defid{uc}{language} & Choose a project language & \ref{fr:language} & \\ \hline
+    \defid{uc}{models} & Choose an agent model & \ref{fr:role-models} & \\ \hline
+    \defid{uc}{invite} & Invite a viewer & \ref{fr:invite}, \ref{fr:viewer-rights} & \\ \hline
+    \defid{uc}{conversation-create} & Create a conversation & \ref{fr:conversations} & \\ \hline
+    \defid{uc}{conversation-delete} & Delete a conversation & \ref{fr:conversations} & \\ \hline
+    \defid{uc}{upload} & Upload a document & \ref{fr:upload} & \\ \hline
+    \defid{uc}{doc-delete} & Delete a document & \ref{fr:documents} & \\ \hline
+    \defid{uc}{remove-member} & Remove a viewer & \ref{fr:remove-member} & \\ \hline
+    \defid{uc}{comment} & Write a comment &
+    \ref{fr:comment-add}, \ref{fr:comment-reply}, \ref{fr:comment-passive} & \\ \hline
+    \defid{uc}{comment-edit} & Edit a comment & \ref{fr:comment-reply} & \\ \hline
+    \defid{uc}{comment-delete} & Delete a comment & \ref{fr:comment-reply} & \\ \hline
+    \defid{uc}{comment-view} & View comments & \ref{fr:comment-list}, \ref{fr:comment-anchor} & \\ \hline
+    \defid{uc}{address} & Address comments &
+    \ref{fr:input-links}--\ref{fr:input-versions}, \ref{fr:single-run}, \ref{fr:comment-request}--\ref{fr:comment-confirm} & Table~\ref{tab:uc-address} \\ \hline
+    \defid{uc}{resolve} & Resolve a comment & \ref{fr:input-links}--\ref{fr:input-versions}, \ref{fr:comment-status} & \\ \hline
+    \defid{uc}{reopen} & Reopen a comment & \ref{fr:comment-status} & \\ \hline
+\end{longtable}
+\endgroup
+
+In Figure~\ref{fig:ra-run-use-cases}, the review of a result extends the derivation of requirements, because a run stops for a review only when its \gls{reviewpoint} is enabled.
+% Not used: results are changed through comments and messages, not edited directly.
+% The editing of entries in turn extends the review, because the user may accept a result without changing it.
+The \gls{modelprovider} takes part in the derivation of requirements, a review, an instruction by a message and a request for a new entry.
+The \gls{searchservice} takes part in the derivation and in a request for a new entry, because these two need further documents.
+A retry has no association with either of them, because the run that it resumes belongs to the derivation.
+
+\begin{figure}[H]
+    \centering
+    \diagram{requirements-analysis/run-use-case.pdf}
+    \caption{UML use case diagram of deriving requirements and working with their results.}
+    \label{fig:ra-run-use-cases}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \diagram{requirements-analysis/account-use-case.pdf}
+    \caption{UML use case diagram of accounts, provider access keys, usage and the assistant.}
+    \label{fig:ra-account-use-cases}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \diagram{requirements-analysis/project-use-case.pdf}
+    \caption{UML use case diagram of the settings, members, conversations and documents of a project.}
+    \label{fig:ra-project-use-cases}
+\end{figure}
+
+No relation is drawn between the use cases of Figures~\ref{fig:ra-account-use-cases} and~\ref{fig:ra-project-use-cases}, and only asking the \gls{assistant} involves the \gls{modelprovider}.
+Logging in is a precondition of every use case except registering an account and logging in.
+
+In Figure~\ref{fig:ra-comment-use-cases}, the addressing of comments extends the review of a result, because the system offers it at a review when a comment is open.
+The user can also ask for it at any other time.
+
+\begin{figure}[H]
+    \centering
+    \diagram{requirements-analysis/comment-use-case.pdf}
+    \caption{UML use case diagram of comments on results.}
+    \label{fig:ra-comment-use-cases}
+\end{figure}
