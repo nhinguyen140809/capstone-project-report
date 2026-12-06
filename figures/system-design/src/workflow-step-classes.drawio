@@ -1,0 +1,75 @@
+<mxfile>
+  <diagram id="workflow-step-classes" name="workflow-step-classes">
+    <mxGraphModel grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="run-execution" value="Run Execution" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="6" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-execution-ops" value="+ execute(run)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run-execution">
+          <mxGeometry y="24" width="130" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="role" value="&#171;interface&#187;&lt;br&gt;&lt;b&gt;Agent Role&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="175" y="0" width="130" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="role-ops" value="+ execute(context)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="role">
+          <mxGeometry y="36" width="130" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="result" value="Step Result" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="0" width="130" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="result-entries" value="- entries" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="result">
+          <mxGeometry y="24" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="result-versions" value="- versions" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="result">
+          <mxGeometry y="44" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="result-links" value="- links" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="result">
+          <mxGeometry y="64" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="result-answers" value="- comment answers" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="result">
+          <mxGeometry y="84" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="result-messages" value="- messages read" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="result">
+          <mxGeometry y="104" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="result-status" value="- status" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="result">
+          <mxGeometry y="124" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="result-state" value="- state" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="result">
+          <mxGeometry y="144" width="130" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="context" value="Step Context" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="175" y="110" width="130" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="context-state" value="- state" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="context">
+          <mxGeometry y="24" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="context-settings" value="- settings" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="context">
+          <mxGeometry y="44" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="context-ports" value="- interfaces" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="context">
+          <mxGeometry y="64" width="130" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d-execution-role" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="run-execution" target="role">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-role-result" value="returns" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.165;" edge="1" parent="1" source="role" target="result">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-role-context" value="receives" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="role" target="context">
+          <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint x="30" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="d-execution-context" value="creates" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="run-execution" target="context">
+          <mxGeometry x="0.45" relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

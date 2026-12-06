@@ -36,7 +36,7 @@
     "skipped_files": ["frontmatter/titlepage.tex"],
     "allowed": [
       "II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "VL", "BMAD", "METHOD",
-      "ID", "MB", "HTML", "PDF", "DOCX", "CSV"
+      "ID", "MB", "HTML", "PDF", "DOCX", "CSV", "AA"
     ]
   },
   "label_wording": ["process(?:es|ed|ing)?", "data", "info", "misc", "stuff"],

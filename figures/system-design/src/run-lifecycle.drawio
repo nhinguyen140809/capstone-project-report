@@ -1,0 +1,68 @@
+<mxfile>
+  <diagram id="run-lifecycle" name="run-lifecycle">
+    <mxGraphModel grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="start" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="72" y="30" width="14" height="14" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="unfinished" value="Unfinished" style="swimlane;rounded=1;arcSize=12;html=1;startSize=26;collapsible=0;align=left;spacingLeft=10;fillColor=none;swimlaneFillColor=none;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="100" width="520" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="queued" value="Queued" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="unfinished">
+          <mxGeometry x="60" y="80" width="76" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="running" value="Running" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="unfinished">
+          <mxGeometry x="250" y="80" width="76" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="interrupted" value="Interrupted" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="unfinished">
+          <mxGeometry x="432" y="80" width="76" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="succeeded" value="Succeeded" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="170" y="322" width="90" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="failed" value="Failed" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="322" width="90" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cancelled" value="Cancelled" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="322" width="90" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="t-start" value="start requested&lt;br&gt;[no other run of the project&lt;br&gt;is unfinished]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="start" target="queued">
+          <mxGeometry x="-0.55" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-begin" value="a worker claims&lt;br&gt;the run" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.25;entryX=0;entryY=0.25;" edge="1" parent="1" source="queued" target="running">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-lost" value="worker lost&lt;br&gt;[restarts remain]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=top;labelBackgroundColor=none;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" edge="1" parent="1" source="running" target="queued">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-review" value="review point&lt;br&gt;reached" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.25;entryX=0;entryY=0.25;" edge="1" parent="1" source="running" target="interrupted">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-decision" value="decision received" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.75;entryY=0;" edge="1" parent="1" source="interrupted" target="queued">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="144"/>
+              <mxPoint x="117" y="144"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="t-done" value="last step&lt;br&gt;ends" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=right;spacingRight=6;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.25;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="running" target="succeeded">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-fail" value="error, limit reached&lt;br&gt;or no restart remains" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.75;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="running" target="failed">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-cancel" value="cancel&lt;br&gt;requested" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;exitX=0.0865;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="unfinished" target="cancelled">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,32 @@
+// Entries, trace links, versions and comments. Taken from the schema of the prototype at commit 8312356f9
+// and extended with the comment columns and the inputs of a version.
+Table artifact_items {
+  id uuid [pk]
+  artifact_id uuid [not null]
+  kind text [not null]
+  version int [not null]
+}
+
+Table trace_links {
+  id uuid [pk]
+  source_item_id uuid [not null, ref: > artifact_items.id]
+  target_item_id uuid [not null, ref: > artifact_items.id]
+  link_type text [not null]
+}
+
+Table item_revisions {
+  id uuid [pk]
+  item_id uuid [not null, ref: > artifact_items.id]
+  version int [not null]
+  human_decision_id uuid
+  message_ids uuid[]
+  comment_ids uuid[]
+}
+
+Table comments {
+  id uuid [pk]
+  item_id uuid [ref: > artifact_items.id]
+  status text [not null]
+  outcome text
+  exact text
+}

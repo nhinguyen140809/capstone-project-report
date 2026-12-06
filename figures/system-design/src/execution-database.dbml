@@ -1,0 +1,51 @@
+// Messages, runs, steps and events. The columns follow the schema of the prototype at commit 8312356f9,
+// except worker_id, heartbeat_at and restart_count, which the design adds for the execution by workers.
+Table runs {
+  id uuid [pk]
+  thread_id uuid [not null]
+  project_id uuid [not null]
+  started_by uuid [not null]
+  workflow_name text [not null]
+  workflow_version int [not null]
+  run_config jsonb [not null]
+  status text [not null]
+  worker_id uuid
+  heartbeat_at timestamp
+  restart_count int [not null]
+  retry_of_run_id uuid
+  error_code text
+  cost_usd numeric [not null]
+}
+
+Table messages {
+  id uuid [pk]
+  thread_id uuid [not null]
+  run_id uuid [ref: > runs.id]
+  sequence int [not null]
+  delivery text
+}
+
+Table run_steps {
+  id uuid [pk]
+  run_id uuid [not null, ref: > runs.id]
+  sequence int [not null]
+  node text [not null]
+  agent_role text
+  status text [not null]
+  input_tokens bigint [not null]
+  output_tokens bigint [not null]
+  cost_usd numeric [not null]
+}
+
+Table run_events {
+  run_id uuid [not null, ref: > runs.id]
+  sequence bigint [not null]
+  step_id uuid
+  type text [not null]
+}
+
+Table monthly_usage {
+  user_id uuid [not null]
+  month date [not null]
+  cost_usd numeric [not null]
+}

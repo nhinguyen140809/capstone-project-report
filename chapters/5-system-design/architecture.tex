@@ -1,0 +1,301 @@
+\section{Drivers and Architecture}
+\label{sec:sd-architecture}
+
+This section states the requirements that decide the overall structure of the system and names its building blocks.
+It then makes two decisions in order: how the code is divided into units, which is the architectural style, and where the steps of a run execute.
+
+\subsection{Design Drivers}
+\label{sec:sd-drivers}
+
+A few requirements decide the overall form of the system, because a later feature cannot satisfy them if the structure does not allow it.
+Table~\ref{tab:sd-drivers} groups them into five drivers and states what each demands of the design.
+
+\begin{table}[tbp]
+    \centering
+    \footnotesize
+    \caption{Drivers of the design.}
+    \label{tab:sd-drivers}
+    \begin{tabularx}{\linewidth}{|p{0.30\linewidth}|p{0.22\linewidth}|X|}
+        \hline
+        \textbf{Driver} & \textbf{Requirements} & \textbf{Demand on the design} \\
+        \hline
+        A run's duration is on the order of minutes, it may also wait for the user for an unbounded time, and it must continue after the user closes the application or the server restarts & \ref{nfr:disconnect}, \ref{nfr:replay}, \ref{nfr:resume}, \ref{nfr:restart} & A run that executes independently of any request and of the program that received it, with its progress and events stored \\ \hline
+        The user follows a run while it goes on & \ref{fr:progress}, \ref{nfr:response-time}, \ref{nfr:event-delay} & A way to deliver each event to the page within 2 s \\ \hline
+        The workflow runs without the pages of the system, and an old run keeps its steps & \ref{nfr:simulated}, \ref{nfr:old-runs} & A workflow that depends on neither the \gls{api} application nor the database, and a versioned definition \\ \hline
+        Results are structured, linked and checked & \ref{fr:record-links}, \ref{fr:versions}, \ref{nfr:entry-structure}, \ref{nfr:no-cycles}, \ref{nfr:stale-change} & A data model with rules that are checked at every write \\ \hline
+        Access and cost are controlled & \ref{nfr:session}, \ref{nfr:member-access}, \ref{nfr:keys}, \ref{nfr:cost-limit}, \ref{nfr:budget-config} & One place for the checks of access and one place for the calls to model providers \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Building Blocks}
+\label{sec:sd-blocks}
+
+A building block is a part of the system with one responsibility.
+Table~\ref{tab:sd-modules} lists the blocks by responsibility.
+Every block serves at least one requirement, and Section~\ref{sec:sd-traceability} shows that every requirement has a block.
+
+\begingroup\setstretch{1.15}\footnotesize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.15\linewidth}|p{0.55\linewidth}|p{0.22\linewidth}|}
+    \caption{Building blocks of the system and their responsibilities.}
+    \label{tab:sd-modules} \\
+    \hline
+    \textbf{Block} & \textbf{Responsibility} & \textbf{Requirements} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Block} & \textbf{Responsibility} & \textbf{Requirements} \\
+    \hline
+    \endhead
+    User interface & Shows the pages, follows the events of a run and sends the actions of the user; it holds no rule of the workflow or of the entries & \ref{nfr:one-page}, \ref{nfr:page-load}, \ref{nfr:accessibility}, \ref{nfr:usability-study} \\ \hline
+    \gls{api} application & Receives requests, checks the session and the membership of the project, and answers errors in one format & \ref{nfr:session}, \ref{nfr:member-access}, \ref{nfr:login-rate} \\ \hline
+    Features & One block for each function that the user sees: accounts, projects, conversations and messages, runs with their usage, entries, comments, documents, exports and the assistant & \ref{fr:register}--\ref{fr:role-models}, \ref{fr:comment-add}--\ref{fr:comment-confirm}, \ref{fr:view-results}--\ref{fr:notify} \\ \hline
+    Run execution & Executes the steps of a run, saves its progress after each step, writes its events and applies the step limit, the review points and the cancellation & \ref{fr:start-run}--\ref{fr:single-run}, \ref{fr:review-points}--\ref{fr:unclear-message}, \ref{nfr:restart} \\ \hline
+    Workflow & The versioned definition of the steps and of the moves between them, and the agent roles that carry the steps out & \ref{fr:plan}--\ref{fr:revision}, \ref{nfr:old-runs} \\ \hline
+    Model access & The one place that calls model providers: it holds the encrypted keys and the model of each role, checks the cost limit and the budget before each call, and returns the usage of each call; a new provider needs one registered adapter & \ref{fr:provider-keys}--\ref{fr:role-models}, \ref{nfr:cost-limit}, \ref{nfr:keys}, \ref{nfr:role-config}, \ref{nfr:call-records} \\ \hline
+    Search tools & The functions with which an agent searches the web and academic publications & \ref{fr:collect-documents}, \ref{fr:no-documents} \\ \hline
+    Domain rules & The structure of each kind of entry, the permitted trace links, the integrity rules and the errors, without any dependence on the database or the \gls{api} application & \ref{nfr:entry-structure}, \ref{nfr:no-cycles}, \ref{nfr:stale-change} \\ \hline
+    Database access & Opens the connections and the transactions of the database; each module holds the tables of its own data & \ref{nfr:replay}, \ref{nfr:restart}, \ref{nfr:comment-concurrency} \\ \hline
+    Security services & Hashing of passwords, encryption of keys and the limit on the rate of requests & \ref{nfr:keys}, \ref{nfr:passwords}, \ref{nfr:login-rate} \\ \hline
+    Settings & Reads the settings of the system once at its start, such as the default model of each role and the monthly budget, and passes them on explicitly & \ref{nfr:role-config}, \ref{nfr:budget-config} \\ \hline
+    Evaluation harness & Executes the workflow without the \gls{api} application, for the experiments of the next phase and for the automated tests & \ref{nfr:simulated} \\ \hline
+\end{longtable}
+\endgroup
+% @need client-type
+% kind: decision
+% priority: medium
+% need: why the user works with a web app and not with another kind of client
+% why: the design relies on a browser (the session cookie, the event stream, one origin, the tests of the pages), and no earlier chapter gives the choice
+% ask: Which kinds of client did the team consider, and what decided for a web app?
+% cover: what a web app meets better than an installed application or a command-line client, and what the choice costs
+% suggest: the installation of the server then serves every user, who needs only a browser (derived from the requirement of one installation, not confirmed as the reason of the team)
+% checked: the requirements chapter and the planning and API documents of the repository; they leave a mobile app and an offline mode out for now and name a command-line client as a possible later client, but give no reason for the web app
+% owner: team
+% @end
+
+The user interface is a \term{web app}, a program of pages that runs in the browser of the user.
+We chose it because the installation of the server then serves every user, who needs only a browser (\ref{nfr:install}), whereas an application that each user installs adds an installation for every user and platform; a command-line client was the third option.
+The pages therefore depend on what a browser offers and cannot be used without a connection to the server, and a client of another kind can use the same interface of the \gls{api} application (Section~\ref{sec:sd-api}).
+
+\subsection{Architectural Style}
+\label{sec:sd-style}
+
+The first decision is how to divide the blocks into units of code and of building.
+It is the hardest to reverse, because every other part is placed inside the division.
+The decision has one constraint and three criteria.
+The constraint is that the system is built once from one source repository and installs and starts on one computer with one command (\ref{nfr:install}).
+It excludes every option that needs a build for each part, and it applies to the decision of Section~\ref{sec:sd-execution} as well.
+
+\begin{samepage}
+    The criteria are:
+    \begin{itemize}
+        \item \textbf{\defid{scrit}{simulated}:} the workflow can run without the pages of the system and without the database (\ref{nfr:simulated});
+        \item \textbf{\defid{scrit}{parallel-work}:} a new function changes the code of one folder, so that the three members of the development team can change different functions at the same time (the needs of the team in Section~\ref{sec:ra-stakeholders}; no requirement measures this criterion);
+        \item \textbf{\defid{scrit}{own-control}:} the system itself controls authentication, access to a project and the rules for entries (\ref{nfr:session}, \ref{nfr:member-access}, \ref{nfr:entry-structure}).
+    \end{itemize}
+\end{samepage}
+
+Table~\ref{tab:sd-style-options} compares four styles.
+A \term{layered structure} places the code in folders by technical task, such as handling requests, services and database access, and each folder uses the next one.
+A \term{modular monolith} is one program whose code is cut by function into modules, with a fixed list of the imports that one module may make from another, which an automatic check enforces.
+A \term{service-based} structure splits the system into a few services that are built and released separately and share one database.
+A structure of \term{microservices} splits it into many small services, each of which owns its database.
+
+\begin{table}[tbp]
+    \centering
+    \footnotesize
+    \caption{Options for the architectural style.
+    The judgments are estimates and were not measured.}
+    \label{tab:sd-style-options}
+    \begin{tabularx}{\linewidth}{|p{0.09\linewidth}|X|X|X|X|}
+        \hline
+        \textbf{Criterion} & \textbf{Layered} & \textbf{Modular monolith (chosen)} & \textbf{Service-based} & \textbf{Microservices} \\
+        \hline
+        \ref{scrit:simulated} & Possible, but not required: services call the database directly & Yes: the import check keeps the workflow free of the \gls{api} application and the database session & Yes, if the workflow is a service & Yes, as a service \\ \hline
+        \ref{scrit:parallel-work} & No: a function touches every layer & Yes: one module per function & Yes inside a service & Yes \\ \hline
+        \ref{scrit:own-control} & Yes & Yes & Yes & Partly: every service repeats the access checks \\ \hline
+        Constraint & Yes & Yes & No: two or more builds & No: a build and a database per service \\ \hline
+    \end{tabularx}
+\end{table}
+
+We chose the modular monolith, because it is the only option that meets the constraint and all three criteria.
+Microservices also separate the databases, so the entries, versions and links that one step writes could no longer be saved in one transaction.
+The cost is that every module is built and released together, and that a boundary between modules is only as strong as the automatic check (\ref{nfr:checks}).
+An automated test that executes the workflow with simulated services confirms \ref{scrit:simulated} (\ref{nfr:simulated}).
+
+\subsection{Execution of Runs}
+\label{sec:sd-execution}
+
+A run's duration is on the order of minutes and it may also wait for the user for an unbounded time, so the system has to decide where the steps of a run execute.
+The decision depends on the style, because it chooses among the programs that the build can start.
+It leaves the style unchanged, except in the last option of Table~\ref{tab:sd-execution-options}, which would move the workflow out of the build.
+
+\begin{samepage}
+    Three criteria follow from the drivers, and the constraint of Section~\ref{sec:sd-style} on one build and one command applies as well:
+    \begin{itemize}
+        \item \textbf{\defid{ecrit}{disconnect}:} the run continues when the connection of the page closes (\ref{nfr:disconnect});
+        \item \textbf{\defid{ecrit}{restart}:} a restart of the \gls{api} application does not stop a step that is executing, and a run whose executing program stops continues from its saved state (\ref{nfr:restart});
+        \item \textbf{\defid{ecrit}{one-transaction}:} a step saves its writes and the state of the run in one transaction of the database of the system, so that a step that stops leaves no partial result and can be executed again.
+    \end{itemize}
+\end{samepage}
+
+Table~\ref{tab:sd-execution-options} compares four options.
+A \term{background task} is work that a program continues to execute after it has answered the request that started it.
+A \term{worker} is a program, started from the same build as the \gls{api} application, that takes queued runs from the database and executes their steps; to \term{claim} a run is to take the hold of it, so that no other worker executes it, and several workers can run at the same time.
+A \term{hosted platform} is a server that the maker of the workflow library provides to execute workflows and to keep their state, such as the LangSmith Agent Server (Section~\ref{sec:bg-tech-server}).
+
+\begin{table}[tbp]
+    \centering
+    \footnotesize
+    \caption{Options for the execution of a run.
+    The judgments are estimates and were not measured; the hosted platform was assessed from its documentation and not tried.}
+    \label{tab:sd-execution-options}
+    \begin{tabularx}{\linewidth}{|p{0.09\linewidth}|X|X|X|X|}
+        \hline
+        \textbf{Criterion} & \textbf{Inside the request} & \textbf{Background task of the \gls{api} application} & \textbf{Workers (chosen)} & \textbf{Hosted platform} \\
+        \hline
+        \ref{ecrit:disconnect} & No: the run ends with the connection & Yes & Yes & Yes \\ \hline
+        \ref{ecrit:restart} & No & No: a restart stops the steps that execute & Yes: the \gls{api} application holds no step & Yes \\ \hline
+        \ref{ecrit:one-transaction} & Yes & Yes & Yes & Not shown \\ \hline
+        Constraint & Yes & Yes & Yes: one more program of the same build & No: self-hosting needs a license and two further servers \\ \hline
+    \end{tabularx}
+\end{table}
+
+We chose the workers, because they are the only option that meets all three criteria and the constraint.
+For the hosted platform, \ref{ecrit:one-transaction} is not shown: it keeps runs and state in its own database, and its documentation does not say that the writes of the system can share one transaction with them.
+The platform would save the work of building the queue, but that does not outweigh these drawbacks.
+Section~\ref{sec:bg-tech-server} records that the control of the sign-in, the data and the rules was already a reason to build the server ourselves.
+
+Figure~\ref{fig:sd-run-execution-classes} shows the classes that take part in the execution of a run, and Figure~\ref{fig:sd-run-sequence} in Section~\ref{sec:sd-events} shows how a worker, the \gls{api} application and the page work together while a run executes.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/run-execution-classes}
+    \caption{Class diagram of a run, of the interfaces through which it is recorded and claimed, and of its execution.}
+    \label{fig:sd-run-execution-classes}
+\end{figure}
+
+In Figure~\ref{fig:sd-run-execution-classes}, the run is the entity whose operations are the transitions of Figure~\ref{fig:sd-run-lifecycle}, and each operation refuses a transition that the figure does not allow.
+A claim is identified by the worker and the number of times that the run was put back.
+The run queue stores the runs in the database and serves the programs that use them: the \gls{api} application submits runs, workers claim them and the stuck run sweeper puts them back, and each program uses only its own operations.
+A worker gives each run to a run execution, which carries out the steps of the workflow one after another (Section~\ref{sec:sd-workflow}).
+Before each step the run execution asks every step guard, one for a cancel request, one for the step limit and one for the messages that arrived, and it reaches the database only through the run state store, so it does not depend on the program that calls it.
+
+A worker executes several runs at the same time, up to a capacity that is a setting, so the 20 users of \ref{nfr:event-delay}, who each follow a run of their own, need no program for each run.
+
+When a worker stops, the stuck run sweeper puts its run back in the queue after the heartbeat of the run has been silent for a timeout, and the next worker executes the interrupted step again from the saved state; the settings of the heartbeat, the timeout and the sweep keep the time within the limit of \ref{nfr:restart}.
+A worker claims a run with one conditional update of its status, so that two workers never claim the same run, and every write of a run is accepted only from the worker that still holds its claim, so a slow worker whose run was given to another worker can no longer change it.
+
+When a step ends, the run execution checks its results with the domain rules and saves them with the state of the run in one short transaction, which meets \ref{ecrit:one-transaction}; the transaction starts only after the step has ended, so it is never held open while a model is called.
+The progress of a step is written as events in short transactions of their own, so that the stream can send it before the step ends (\ref{nfr:event-delay}).
+
+\begin{samepage}
+    Tests confirm the decision:
+    \begin{itemize}
+        \item one stops a worker in the middle of a step and checks that another worker completes the run from the saved state (\ref{nfr:restart});
+        \item one stops the heartbeat of a worker that stays alive and checks that its later writes are refused;
+        \item one starts several workers together and checks that no run is claimed twice;
+        \item one restarts the \gls{api} application while a run executes and checks that the run continues (\ref{nfr:disconnect}).
+    \end{itemize}
+\end{samepage}
+
+The decision costs a queue, a sweeper and a check of the claim on every write, which the system builds and tests itself, and one more program to start.
+It also needs a database server that accepts several writers at the same time, which the production setting of Section~\ref{sec:bg-tech-server} already provides.
+A worker is not a second service in the sense of Table~\ref{tab:sd-style-options}: it is built from the same code, and it exchanges nothing with the \gls{api} application except through the database.
+
+\subsection{Structure of the Code}
+\label{sec:sd-structure}
+
+The style and the execution of runs together give the structure of Figure~\ref{fig:sd-code-packages}.
+The code is cut first by function, as the style demands: each function that the user sees is a module, and so are the workflow, the access to models and the execution of runs.
+Inside a module, the code is cut again into three packages that follow the circles of Clean Architecture~\cite{martin2012clean,martin2017clean}.
+The domain, which is the circle of entities, holds the rules and the types of data of the module and imports nothing but the shared types.
+The application, which is the circle of use cases, holds the operations of the module and the interfaces that they need, such as the repository interfaces; it is not the \gls{api} application, which is a program.
+The infrastructure, which covers the circles of interface adapters and of frameworks and drivers, implements these interfaces with the tables of the module and the adapters of external services, and it holds the endpoints of the module.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/code-packages}
+    \caption{Package diagram of the code and its allowed imports, with the module of the runs open.}
+    \label{fig:sd-code-packages}
+\end{figure}
+
+An arrow means that the code at its start may import from the code at its end, and the automatic check rejects any other import.
+As the dependency rule of Clean Architecture demands, an import inside a module points only inward: the infrastructure imports the application and the domain, the application imports the domain, and an interface that the application declares is implemented in the infrastructure of the same module.
+A module imports another only through the domain of the other and through what its application offers to other modules, which are its operations and the interfaces that others implement.
+It never imports the infrastructure, the tables or the repository interfaces of the other.
+A write that spans modules, such as the save of a step (Section~\ref{sec:sd-execution}), runs in one transaction.
+The infrastructure of the caller opens it with the shared database access, and the repositories of the called modules join it.
+
+Table~\ref{tab:sd-module-imports} gives the imports that one module may make from another, and the automatic check rejects every other.
+The imports run in one direction, as the acyclic dependencies principle demands: no module imports one that imports it, and a module that would need such a module declares an interface of its own, which is how that principle breaks a cycle~\cite{martin2017clean}.
+Two modules import many others: Projects, only to delete the data of a project (Section~\ref{sec:sd-deletion}), and Execution, which brings together the modules that a step uses.
+
+\begin{table}[tbp]
+    \centering
+    \footnotesize
+    \caption{Imports between the modules.}
+    \label{tab:sd-module-imports}
+    \begin{tabularx}{\linewidth}{|p{0.17\linewidth}|X|X|}
+        \hline
+        \textbf{Module} & \textbf{May import} & \textbf{Declares for another module to implement} \\
+        \hline
+        Accounts & Nothing & Nothing \\ \hline
+        Projects & Accounts, Conversations, Documents, Entries, Comments, Runs, Exports & Nothing \\ \hline
+        Conversations & Nothing & The check for an unfinished run of a conversation (Runs) \\ \hline
+        Documents & Nothing & Nothing \\ \hline
+        Entries & Nothing & Nothing \\ \hline
+        Model access & Nothing & Nothing \\ \hline
+        Comments & Entries & The request that a run address comments (Runs) \\ \hline
+        Workflow & The domain of Entries & The interfaces of the main workflow (Execution) \\ \hline
+        Assistant & The domain of Workflow & The interface of the assistant (Execution) \\ \hline
+        Exports & Entries, Comments, Conversations, Documents & Nothing \\ \hline
+        Runs & Conversations, Comments, Entries, the domain of Workflow & Nothing \\ \hline
+        Execution & Runs, Conversations, Documents, Entries, Comments, Model access, Workflow, Assistant & Nothing \\ \hline
+    \end{tabularx}
+\end{table}
+
+The shared code imports no module, and only the infrastructure of a module and the entry points import it, except the shared types, which every package may import.
+Each entry point, which is the \gls{api} application, the worker or the evaluation harness, creates the implementations that its program needs and hands them to the modules.
+
+The Workflow module imports only the domain of the Entries module, which holds the kinds of entries, the trace links and their rules.
+For everything else that its agent roles need, it declares small interfaces of its own, which Table~\ref{tab:sd-ports} lists.
+The Execution module implements them with the operations of the other modules, and the evaluation harness hands the workflow simulated implementations instead, so the workflow needs neither the \gls{api} application nor the database to execute, which meets \ref{scrit:simulated}.
+
+The domain rules of the Entries module import nothing else, so that the same rules apply to a write from a step and to a write from a request.
+The Runs module holds the run and its tables, and the Execution module holds no table: it executes the runs that the Runs module offers.
+The split keeps a request that only reads or changes a run independent of the modules that the execution of a step uses (Table~\ref{tab:sd-module-imports}).
+
+Model access calls the providers, but it stores no usage: it gets the cost limit and the budget from its caller as numbers and returns the usage of each call.
+Storing the usage by run, step and month would make it import the Runs module, which holds the runs, while the Execution module already imports both.
+The Execution module therefore reads the amounts from the Runs module, calls Model access, and after each call adds the usage in a short transaction of its own, so the cost of an interrupted attempt stays recorded (\ref{fr:usage}).
+Because every function is a module, a new function adds one folder of code and leaves the others unchanged, which meets \ref{scrit:parallel-work}.
+The cost is that every module repeats the three packages, and that data needed by two modules is offered by an operation and not queried from the tables of the other.
+
+\subsection{Runtime Components and Deployment}
+\label{sec:sd-deployment}
+
+Figure~\ref{fig:sd-building-blocks} shows the components that run and the two external services on which they depend.
+The \gls{api} application and the worker are two programs that are started from one build, with different entry points.
+The database stores the data of every module (Section~\ref{sec:sd-database}), and the file storage holds the uploaded documents.
+The tracing tool records each call to a model provider, with its input, output, model, number of tokens, cost and duration (\ref{nfr:call-records}).
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/building-blocks}
+    \caption{Component diagram of the components that run.}
+    \label{fig:sd-building-blocks}
+\end{figure}
+
+Figure~\ref{fig:sd-deployment} shows where the components run.
+The browser reaches a \term{reverse proxy}, a server that receives every request and forwards it to the program that handles it.
+The proxy sends the requests whose address begins with the prefix of the \gls{api} to the \gls{api} server and all others to the \term{web server}, the program that sends the pages and the code of the web app to the browser, so that the web app and the \gls{api} share one origin (the same address, protocol and port).
+This lets the browser send the session cookie without a cross-site setting and open the event stream of a run with the same session.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/deployment}
+    \caption{Deployment diagram of the system.}
+    \label{fig:sd-deployment}
+\end{figure}
+
+The browser and the proxy communicate over an encrypted connection, as does the worker with each external service (\ref{nfr:transport}); the other programs run on the same computer, so no further network between them has to be secured.

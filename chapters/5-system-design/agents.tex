@@ -1,0 +1,213 @@
+\section{Workflow, Agents and Their Material}
+\label{sec:sd-agents}
+
+This section describes how the workflow is built from steps and agent roles, which material each \gls{agent} receives, and which rules the model judges and which the code guarantees.
+Each \gls{agent} receives only the material that its task needs.
+In the terms of Section~\ref{sec:bg-agent-parts}, the instructions of its role are its profile, and this material is its memory.
+A \gls{prompt} starts with the unchanging instructions and ends with the changing material, so that prompt caching can apply (Section~\ref{sec:bg-llm-limitations}).
+The persona generator and the \glspl{personaagent} receive quoted passages in their input.
+This is a form of \gls{rag} (Section~\ref{sec:bg-rag}) in which an \gls{agent}, not a search by similar meaning, selects the passages.
+To limit cost, the interviews run one after another.
+The provider keeps the beginning of a prompt in a cache, and a later call whose prompt starts with the same text pays less for that part.
+A cache entry is available only after the first answer has started, so interviews that start at the same time would each pay the full price~\cite{anthropicpromptcaching}.
+
+\subsection{Structure of the Workflow}
+\label{sec:sd-workflow}
+
+The workflow is the part of the system that decides which step executes next and what each agent role does in it.
+Its design separates three things: the definition of the steps and of their order, the agent roles that carry the steps out, and the interfaces through which a role reaches data and services.
+The workflow reaches data and services only through the interfaces of the third part, so a test can supply simulated ones in their place and execute the workflow without the \gls{api} application and the database (\ref{nfr:simulated}).
+
+Figure~\ref{fig:sd-workflow-definition} shows what a definition consists of.
+A \term{workflow definition} is a graph of steps with a name and a version.
+The page shows the stage of a step while the step executes (\ref{fr:progress}) and the choices of a review point (Section~\ref{sec:sd-review}), and a move that returns to an earlier step has a limit, so that a run ends (\ref{nfr:bounded-run}).
+A change of the definition, such as a new step or a changed limit, is a new version, and a run keeps the name and version with which it started, so a run that started earlier goes on with its own steps (\ref{nfr:old-runs}).
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/workflow-definition}
+    \caption{Class diagram of a workflow definition.}
+    \label{fig:sd-workflow-definition}
+\end{figure}
+
+The system has two definitions of this kind.
+The main workflow has the steps of Figure~\ref{fig:pa-workflow}, and the assistant workflow has one step and one agent role, the assistant (Section~\ref{sec:sd-assistant}).
+Because both are made of the same classes, the queue, the events, the limits and the cost control of Section~\ref{sec:sd-execution} work in the same way for both.
+
+Figure~\ref{fig:sd-workflow-step-classes} shows how one step executes.
+The state that the context carries and the result returns is the step that executes and the number of returns that the moves have used.
+The role writes nothing itself: the run execution checks the result against the domain rules and saves it in one transaction (Section~\ref{sec:sd-steps}), and the definition then names the step that follows from the new state.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/workflow-step-classes}
+    \caption{Class diagram of the exchange between the run execution and an agent role during a step.}
+    \label{fig:sd-workflow-step-classes}
+\end{figure}
+
+A \term{required interface} is an interface that the workflow declares for something that it needs from outside, so that the workflow depends on no other module.
+Table~\ref{tab:sd-ports} lists them.
+The Execution module implements each of them by calling the module named in the table.
+A role uses only the interfaces that its task needs, as the material of Section~\ref{sec:sd-agent-material} limits.
+The cost is that every new need of a role adds an interface and its implementation in the Execution module.
+
+\begingroup\setstretch{1.15}\footnotesize
+\begin{longtable}{|p{0.20\linewidth}|p{0.46\linewidth}|p{0.24\linewidth}|}
+    \caption{Required interfaces of the workflow and the modules that implement them.}
+    \label{tab:sd-ports} \\
+    \hline
+    \textbf{Interface} & \textbf{What a role uses it for} & \textbf{Implemented with} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Interface} & \textbf{What a role uses it for} & \textbf{Implemented with} \\
+    \hline
+    \endhead
+    Entry reader & Reading the current entries of the project with their versions and links & Entries \\ \hline
+    Progress sink & Reporting the events that show the progress of the step & The event log of Runs \\ \hline
+    Model client & Calling the model of a role within the cost limit and the budget & Model access \\ \hline
+    Answer confidence & Obtaining the confidence that a separate model gives with an answer, when it is enabled (Section~\ref{sec:sd-decision-model}) & Model access \\ \hline
+    Document search & Searching the web and academic publications & The search tools \\ \hline
+    Upload reader & Reading the documents that the user uploaded & Documents \\ \hline
+    Message reader & Reading the messages that wait & Conversations \\ \hline
+    Comment reader & Reading the comments that a step has to address and the other unresolved ones, within the limit on the reading of comments & Comments \\ \hline
+    Project reader, declared by the Assistant module & Reading the results, comments, runs and remaining budget of the project, without changing anything & Entries, Comments, Runs, the settings \\ \hline
+\end{longtable}
+\endgroup
+
+\subsection{Definition of the Workflow as Data}
+\label{sec:sd-definition-data}
+
+Several parts of the system need the structure of the workflow:
+\begin{itemize}
+    \item the run execution needs the order of the steps and the limit of each return;
+    \item the page needs the stage of each step and the choices of each review point (\ref{fr:progress}, \ref{fr:review-points});
+    \item the display of an earlier run needs the steps of the version that the run used (\ref{nfr:old-runs});
+    \item the check that every stored name of a role, a kind or a link type exists in that version needs their names (Section~\ref{sec:sd-integrity}).
+\end{itemize}
+\begin{samepage}
+    Three criteria follow from these needs:
+    \begin{itemize}
+        \item \textbf{\defid{wcrit}{one-source}:} every reader takes the structure from one source (\ref{fr:progress}, \ref{fr:review-points});
+        \item \textbf{\defid{wcrit}{limits}:} the limit of every return can be read in one place (\ref{nfr:bounded-run});
+        \item \textbf{\defid{wcrit}{old-runs}:} an earlier run keeps its steps after the workflow changes (\ref{nfr:old-runs}).
+    \end{itemize}
+\end{samepage}
+
+Table~\ref{tab:sd-definition-options} compares three ways to hold the structure.
+In the first, the order is written as the control flow of the program, and each reader that needs the structure keeps its own list.
+In the second, the steps and the moves are data in a \gls{json} file, one file for each version, which is part of the build.
+The classes of Figure~\ref{fig:sd-workflow-definition} give the structure of that file, a generic run execution carries out the steps in the order that it gives, and the page and the checks read it.
+In the third, the same data is kept outside the build, in a place that can be changed while the system runs, such as a table of the database.
+
+\begin{table}[tbp]
+    \centering
+    \footnotesize
+    \caption{Options for holding the structure of the workflow.
+    The judgments are estimates and were not measured.}
+    \label{tab:sd-definition-options}
+    \begin{tabularx}{\linewidth}{|p{0.09\linewidth}|X|X|X|}
+        \hline
+        \textbf{Criterion} & \textbf{Control flow of the program} & \textbf{Data in a file of the build (chosen)} & \textbf{Data outside the build} \\
+        \hline
+        \ref{wcrit:one-source} & No: the page and the checks keep a copy of the stages, the choices and the names, which can differ from the code & Yes: they read the definition & Yes \\ \hline
+        \ref{wcrit:limits} & No: each limit is a condition inside the control flow & Yes: each move that returns holds its limit & Yes \\ \hline
+        \ref{wcrit:old-runs} & Only if the earlier code is kept and can still run & Yes: each version stays as a file & Yes, if the earlier versions are kept \\ \hline
+        Cost & The simplest for one workflow & A step of a new kind needs a new role, and a definition can describe a graph that cannot run & The same, and the build no longer checks the structure \\ \hline
+    \end{tabularx}
+\end{table}
+
+We chose the file in the build, because it meets \ref{wcrit:one-source} to \ref{wcrit:old-runs} and keeps each role as code, which carries the prompt and the rules of the role.
+Keeping the data outside the build meets the same criteria but adds a way to change the order while the system runs, which no requirement asks for, and it removes the check that the build applies.
+A test loads every released definition and checks that every step has a role, that every move leads to a step of the same definition and that every move that returns to an earlier step has a limit.
+
+Holding the structure of a process as a definition that a general program runs is a widely used approach in workflow management systems.
+A workflow engine runs instances of a process definition, the computerized representation of a process made of activity steps and the rules for the progression from one step to the next~\cite{hollingsworth1995workflow}.
+Business process management systems extend this approach as generic software systems driven by explicit process designs~\cite{vanderaalst2013business}.
+In LangGraph (Section~\ref{sec:bg-langgraph}) the work is divided in the same way: the code declares the nodes and the edges of the graph, and the library runs the nodes in the order that the edges give.
+
+The return of the validator to the requirement engineer (Section~\ref{sec:pa-rework}) is an example of a move that depends on the state.
+When the result of the validator lists a problem, the definition takes the move that returns to the requirement engineer, and otherwise the move onward.
+The return has a limit and the state counts the returns that it has used, so when the limit is reached the run ends instead of returning, and the remaining problems stay in its report.
+
+\subsection{Material of Each Agent}
+\label{sec:sd-agent-material}
+
+Table~\ref{tab:sd-material} lists what reaches the roles of Table~\ref{tab:pa-agents} that have a rule on their input.
+
+\begingroup\setstretch{1.15}\footnotesize
+\begin{longtable}{|p{0.17\linewidth}|p{0.43\linewidth}|p{0.29\linewidth}|}
+    \caption{What reaches the roles that have a rule on their input.}
+    \label{tab:sd-material} \\
+    \hline
+    \textbf{Role} & \textbf{What reaches it} & \textbf{What does not reach it, or its limit} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Role} & \textbf{What reaches it} & \textbf{What does not reach it, or its limit} \\
+    \hline
+    \endhead
+    Persona agent & Besides the question, only its persona, the statements of its stakeholder group and its own interview, so that its answers stay within what the documents support & A message of the user; comments \\ \hline
+    Validator & The specification, the backlog and the open ambiguities and conflicts of the analysis & Comments \\ \hline
+    Interviewer & Only the comments that it was asked to address & The other comments \\ \hline
+    Every other step & In full, the comments that it has to address, and a list of the other unresolved comments on the artifacts that it reads or writes, of which it can read the passage and the replies & The number of times that the step reads comments is limited \\ \hline
+    Corpus builder & Up to a maximum number of documents & The user cannot set the maximum \\ \hline
+\end{longtable}
+\endgroup
+
+\subsection{Judgment and Guarantee}
+\label{sec:sd-judgment}
+
+A rule of the system is either a judgment that the model makes or a guarantee that the code gives.
+The model judges what needs an understanding of language, and the code guarantees what must always hold, so that no prompt can break it.
+Table~\ref{tab:sd-judgment} assigns each task to one side.
+
+\begin{table}[tbp]
+    \centering
+    \footnotesize
+    \caption{Division of tasks between the prompts and the code.}
+    \label{tab:sd-judgment}
+    \begin{tabularx}{\linewidth}{|p{0.18\linewidth}|X|}
+        \hline
+        \textbf{Where} & \textbf{Task} \\
+        \hline
+        Prompt of the intent router & Whether a message asks to add, change or delete an entry; the kind of entry; whether an equivalent or a contradicting entry exists \\ \hline
+        Prompt of the persona generator & Whether a statement supports or contradicts a requested persona \\ \hline
+        Prompt of the interviewer & That a question suggests no answer \\ \hline
+        Prompt of the validator & Whether a requirement and a user story cover each other in meaning \\ \hline
+        Code of the workflow & The order of searching the documents, searching further, asking the user and declining; recording the origin of an entry; keeping the interviews that exist; asking for confirmation before interviews are repeated \\ \hline
+        Integrity checks & That a persona links to at least one statement, so that no persona is added by hand; which requirements have no user story and which have no source, listed from the trace links; the limit on the reading of comments \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Confidence of Decisions}
+\label{sec:sd-decision-model}
+
+% @need decision-model-purpose
+% kind: reason
+% priority: medium
+% need: why a separate decision model can take part in decisions that an agent also takes
+% why: the text names the component and does not say what it is for
+% ask: Is the aim a lower cost, a confidence that can be trusted, or something else?
+% suggest: the code describes it as a cheaper model with a calibrated confidence (not confirmed
+%   by a measurement)
+% checked: the module of the decision model and the open issue about porting this layer
+% owner: team
+% @end
+The system can use a \term{decision model}, a separate model that returns a confidence with each answer.
+It is off by default and can help decide when an interview stops, which type and priority a requirement has and whether the check passes, without changing the \gls{workflow} itself.
+A confident answer is applied, a moderately confident one leaves the decision to the \gls{agent}, and an uncertain one is put to the user.
+
+\subsection{The Assistant}
+\label{sec:sd-assistant}
+
+Not every message concerns the requirements: a user may ask why the last run failed.
+An assistant therefore reads each message first, answers a question about the application with tools that only read data, and passes every other message to the \gls{workflow}.
+A message that asks for a change and also contains a question is applied as a change, and the question is answered.
+It has no tool for searching the web, so a question about the domain of the product is answered only from the artifacts of the project (\ref{fr:domain-questions}).
+
+The assistant is a workflow of its own with one agent, and each answer is a run of that workflow, which ends in one step.
+Two alternatives were set aside: a node in the main workflow, because a question would then wait for the next safe point, and a plain function without a record, because the page would then have no run to show and no cost to record.
+The cost of the chosen way is a second definition to maintain.
+A run of the assistant changes no result and does not wait for a review point, so it is not counted in the unfinished runs of a project (Section~\ref{sec:sd-single-run}); its cost counts against the budget of the user who asked (\ref{nfr:cost-limit}).
+The user can therefore ask a question while a run of the main workflow executes: a worker executes the run of the assistant beside it, and because the assistant only reads, the two runs cannot conflict.

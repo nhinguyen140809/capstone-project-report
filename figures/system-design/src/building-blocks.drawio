@@ -1,0 +1,103 @@
+<mxfile>
+  <diagram id="building-blocks" name="building-blocks">
+    <mxGraphModel grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="web" value="&#171;component&#187;&lt;br&gt;&lt;b&gt;Web app&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="270" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="&#171;component&#187;&lt;br&gt;&lt;b&gt;API application&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="260" width="110" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="provided" value="HTTP API" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalLabelPosition=bottom;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="138" y="287" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="required" style="shape=requiredInterface;html=1;fillColor=none;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="134" y="281" width="26" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="required-line" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="295" as="sourcePoint"/>
+            <mxPoint x="138" y="295" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="provided-line" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="295" as="sourcePoint"/>
+            <mxPoint x="180" y="295" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="worker" value="&#171;component&#187;&lt;br&gt;&lt;b&gt;Worker&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="0" width="110" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="provider" value="&#171;system&#187;&lt;br&gt;&lt;b&gt;Model provider&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="390" y="0" width="110" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="search" value="&#171;system&#187;&lt;br&gt;&lt;b&gt;Search service&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="390" y="50" width="110" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="tracing" value="&#171;component&#187;&lt;br&gt;&lt;b&gt;Tracing tool&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="20" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="database" value="&#171;component&#187;&lt;br&gt;&lt;b&gt;Database&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="150" width="110" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="files" value="&#171;component&#187;&lt;br&gt;&lt;b&gt;File storage&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="390" y="270" width="110" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="provided-model" value="Model API" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalLabelPosition=bottom;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="338" y="12" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="required-model" style="shape=requiredInterface;html=1;fillColor=none;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="334" y="6" width="26" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="required-model-line" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="20" as="sourcePoint"/>
+            <mxPoint x="338" y="20" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="provided-model-line" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="360" y="20" as="sourcePoint"/>
+            <mxPoint x="390" y="20" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="provided-search" value="Search API" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalLabelPosition=bottom;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="338" y="62" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="required-search" style="shape=requiredInterface;html=1;fillColor=none;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="334" y="56" width="26" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="required-search-line" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="70" as="sourcePoint"/>
+            <mxPoint x="338" y="70" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="provided-search-line" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="360" y="70" as="sourcePoint"/>
+            <mxPoint x="390" y="70" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d-tracing" value="sends&lt;br&gt;traces" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="worker" target="tracing">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-worker-database" value="takes runs,&lt;br&gt;reads and writes" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="worker" target="database">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-api-database" value="reads and writes" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="api" target="database">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-files" value="stores&lt;br&gt;uploaded files" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="api" target="files">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

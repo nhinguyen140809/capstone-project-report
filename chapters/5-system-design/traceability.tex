@@ -1,0 +1,55 @@
+\section{Traceability to the Requirements}
+\label{sec:sd-traceability}
+
+This section shows that the design realizes every requirement of Chapter~\ref{chap:requirements}, in both directions.
+Table~\ref{tab:sd-trace-fr} leads from each group of functional requirements to its use cases, the building blocks that carry it out and the sections that describe it.
+In the other direction, Table~\ref{tab:sd-modules} states the requirements that each building block serves, so that no block exists without one.
+Table~\ref{tab:sd-trace-nfr} leads from each group of non-functional requirements to what realizes it and to how it is verified.
+
+\begingroup\setstretch{1.1}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|p{0.30\linewidth}|p{0.17\linewidth}|p{0.21\linewidth}|p{0.23\linewidth}|}
+    \caption{From the functional requirements to the design.}
+    \label{tab:sd-trace-fr} \\
+    \hline
+    \textbf{Requirements} & \textbf{Use cases} & \textbf{Building blocks} & \textbf{Design} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Requirements} & \textbf{Use cases} & \textbf{Building blocks} & \textbf{Design} \\
+    \hline
+    \endhead
+    Account and project, \ref{fr:register}--\ref{fr:role-models} & \ref{uc:register}--\ref{uc:session}, \ref{uc:key-store}, \ref{uc:key-delete}, \ref{uc:rename}--\ref{uc:remove-member} & \gls{api} application, features, security services, settings, model access & Sections~\ref{sec:sd-api}, \ref{sec:sd-access} and~\ref{sec:sd-deletion} \\ \hline
+    Run, \ref{fr:start-run}--\ref{fr:single-run} & \ref{uc:derive}, \ref{uc:cancel}, \ref{uc:retry} & Run execution, features & Sections~\ref{sec:sd-execution}, \ref{sec:sd-lifecycle}--\ref{sec:sd-events} and~\ref{sec:sd-failures} \\ \hline
+    Elicitation, \ref{fr:plan}--\ref{fr:interviews} & \ref{uc:derive} & Workflow, search tools & Sections~\ref{sec:sd-workflow}, \ref{sec:sd-agents} and~\ref{sec:sd-entries} \\ \hline
+    Analysis, specification, backlog and check, \ref{fr:analysis}--\ref{fr:revision} & \ref{uc:derive} & Workflow & Sections~\ref{sec:sd-workflow}, \ref{sec:sd-agents} and~\ref{sec:sd-entries} \\ \hline
+    Traceability and versions, \ref{fr:record-links}--\ref{fr:input-versions} & \ref{uc:trace}, \ref{uc:restore} & Domain rules, features & Sections~\ref{sec:sd-entries}--\ref{sec:sd-versions} \\ \hline
+    Review and messages, \ref{fr:review-points}--\ref{fr:unclear-message} & \ref{uc:review}, \ref{uc:message} & Run execution, workflow & Sections~\ref{sec:sd-steps} and~\ref{sec:sd-review} \\ \hline
+    Comments, \ref{fr:comment-add}--\ref{fr:comment-confirm} & \ref{uc:comment}--\ref{uc:comment-view}, \ref{uc:address}--\ref{uc:reopen} & Features, run execution & Section~\ref{sec:sd-comments}, Figures~\ref{fig:sd-comment-lifecycle} and~\ref{fig:sd-entries-database} \\ \hline
+    Requested additions, \ref{fr:request-not-evidence}--\ref{fr:request-keep} & \ref{uc:addition} & Workflow, domain rules & Sections~\ref{sec:sd-additions} and~\ref{sec:sd-integrity} \\ \hline
+    Results and entries, \ref{fr:view-results}--\ref{fr:trace-views} & \ref{uc:trace}, \ref{uc:coverage}, \ref{uc:restore} & Features, domain rules & Sections~\ref{sec:sd-versions} and~\ref{sec:sd-api} \\ \hline
+    Export and usage, \ref{fr:export}--\ref{fr:usage} & \ref{uc:export}, \ref{uc:usage} & Features & Sections~\ref{sec:sd-single-run} and~\ref{sec:sd-api} \\ \hline
+    Assistant and notification, \ref{fr:ask}--\ref{fr:notify} & \ref{uc:ask} & Workflow, features & Sections~\ref{sec:sd-assistant} and~\ref{sec:sd-conversation-screen} \\ \hline
+\end{longtable}
+\endgroup
+
+\begingroup\setstretch{1.1}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|p{0.25\linewidth}|p{0.44\linewidth}|p{0.24\linewidth}|}
+    \caption{Realization of the non-functional requirements.}
+    \label{tab:sd-trace-nfr} \\
+    \hline
+    \textbf{Requirements} & \textbf{Realized by} & \textbf{Verified by} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Requirements} & \textbf{Realized by} & \textbf{Verified by} \\
+    \hline
+    \endhead
+    Performance efficiency: \ref{nfr:response-time}, \ref{nfr:event-delay}, \ref{nfr:page-load}, \ref{nfr:bounded-run}, \ref{nfr:cost-limit} & The execution of runs by workers (Section~\ref{sec:sd-execution}); the event log (Section~\ref{sec:sd-events}); the user interface (Table~\ref{tab:sd-modules}), which loads the pages in bounded parts (Section~\ref{sec:sd-pages}); the limits checked before each call (Section~\ref{sec:sd-steps}) & Automated tests, with a load of 20 simulated users; a browser test of the page load \\ \hline
+    Reliability: \ref{nfr:disconnect}, \ref{nfr:replay}, \ref{nfr:resume}, \ref{nfr:restart}, \ref{nfr:comment-concurrency} & The execution of runs by workers, the state saved after each step, the replay of events, the handling of a stopped worker and the separate storage of comments (Sections~\ref{sec:sd-execution}, \ref{sec:sd-events}, \ref{sec:sd-comments} and~\ref{sec:sd-failures}) & Automated tests \\ \hline
+    Security: \ref{nfr:session}, \ref{nfr:member-access}, \ref{nfr:keys}, \ref{nfr:passwords}, \ref{nfr:transport}, \ref{nfr:login-rate}, \ref{nfr:no-secrets} & The rules of access (Section~\ref{sec:sd-access}) and the encrypted connections of Section~\ref{sec:sd-deployment} & Automated tests; inspection of the code, the configuration and the repository \\ \hline
+    Interaction capability: \ref{nfr:one-page}, \ref{nfr:accessibility}, \ref{nfr:usability-study} & The user interface (Table~\ref{tab:sd-modules}): the conversation screen (Section~\ref{sec:sd-conversation-screen}) and the components and rules of the pages (Section~\ref{sec:sd-pages}) & Demonstration; automated checks and inspection; a study with users \\ \hline
+    Functional suitability: \ref{nfr:entry-structure}, \ref{nfr:no-cycles}, \ref{nfr:stale-change} & The entries and links of Section~\ref{sec:sd-entries}, the integrity rules and versions of Sections~\ref{sec:sd-integrity} and~\ref{sec:sd-versions}, and the definition of the workflow as data (Section~\ref{sec:sd-definition-data}) & Automated tests \\ \hline
+    Maintainability: \ref{nfr:role-config}, \ref{nfr:budget-config}, \ref{nfr:old-runs}, \ref{nfr:simulated}, \ref{nfr:call-records}, \ref{nfr:checks} & The packages and import rules of Section~\ref{sec:sd-structure}, the single place of model access, the versioned definition of the workflow and its required interfaces (Sections~\ref{sec:sd-workflow} and~\ref{sec:sd-definition-data}), and the tracing tool & Automated tests; demonstration; inspection of the checks of the repository \\ \hline
+    Flexibility: \ref{nfr:install} & One build whose programs start with one command (Section~\ref{sec:sd-style}) & Demonstration \\ \hline
+\end{longtable}
+\endgroup

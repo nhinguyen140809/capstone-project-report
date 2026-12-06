@@ -1,0 +1,18 @@
+@startuml
+!include ../../../styles/sequence.puml
+participant ":Intent%n()router" as router
+participant ":Interviews" as iv
+participant ":Owning%n()step" as step
+
+[-> router : request for a new entry
+activate router
+router -> router : identify the kind%n()and the owning step
+opt interviews not skipped
+    router -> iv : ask the personas%n()concerned
+    iv -->> router : answers
+end
+opt support found or confirmed
+    router -> step : add the entry%n()with its links
+end
+deactivate router
+@enduml
