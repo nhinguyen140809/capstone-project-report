@@ -104,7 +104,18 @@ A score on the scale ranges from 0 to 100.
     \defid{nfr}{disconnect} & A run continues when the user closes the application or loses the connection. & T \\ \hline
     \defid{nfr}{replay} & An application that connects again shows all the events of the run that it missed, in their order. & T \\ \hline
     \defid{nfr}{resume} & A retried run makes no new call to a model provider for a step that was completed before the run failed. & T \\ \hline
-    \defid{nfr}{restart} & After a restart of the server, a run that had not started or was waiting for the user is not lost, and a run that was executing a step is marked as failed and can be retried. & T \\ \hline
+    % @need restart-limits
+    % kind: decision
+    % priority: medium
+    % need: the time within which a run continues after the part of the system that executes it
+    %   stops, and the number of times that it is executed again before it is marked as failed
+    % why: the requirement is tested against these numbers
+    % ask: Are 2 minutes and 2 further executions the limits that the team wants?
+    % suggest: 2 minutes and 2 further executions (not confirmed and not measured)
+    % checked: the planning notes and the architecture drafts of the prototype give no values
+    % owner: team
+    % @end
+    \defid{nfr}{restart} & After a restart of the server, a run that had not started or was waiting for the user is not lost. When the part of the system that executes a run stops during a step, the run continues from the state saved after its last completed step within 2 minutes of the stop, and a run that stops this way for the third time is marked as failed and can be retried. & T \\ \hline
     % Before shortening: \defid{nfr}{comment-concurrency} & A comment can be saved while a run writes the same artifact, and neither the comment nor the change that the run makes is rejected or lost. & T \\ \hline
     \defid{nfr}{comment-concurrency} & When a comment is saved while a run writes the same \gls{artifact}, both the comment and the change of the run are kept. & T \\ \hline
     \tablegroup{3}{Security}
