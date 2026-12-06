@@ -5,6 +5,7 @@ from __future__ import annotations
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from lib import project
 from lib.checks import check_text
@@ -90,6 +91,12 @@ class ReportTest(unittest.TestCase):
         root = self.report("The routers decide.\n", "An \\term{router} is a step.\n")
         self.assertEqual(len(check_text.check_terms(root)), 1)
         self.assertIn("chapters/one.tex:1", check_text.check_terms(root)[0])
+
+    def test_word_in_a_skipped_file_does_not_count_as_a_use(self):
+        root = self.report("The routers decide.\n", "An \\term{router} is a step.\n")
+        config = {"terms": {"skipped_files": ["chapters/one.tex"]}}
+        with mock.patch.object(project, "tools_config", return_value=config):
+            self.assertEqual(check_text.check_terms(root), [])
 
     def test_term_defined_first_is_accepted(self):
         root = self.report("A \\term{router} is a step.\n", "The router decides.\n")

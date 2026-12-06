@@ -286,7 +286,7 @@ python3 scripts/check.py --uses "intent router"   # liệt kê nơi một term x
 
 | Check | Nội dung |
 |---|---|
-| `terms` | Term được dùng trước chỗ định nghĩa bằng `\term{...}` |
+| `terms` | Term được dùng trước chỗ định nghĩa bằng `\term{...}`; bỏ qua các file không phải nội dung của report (bìa, trang chữ ký, lời cam đoan, lời cảm ơn) trong `terms` của `scripts/config/tools.json` |
 | `identifiers` | ID (FR, NFR, UC, RQ, EQ) gõ tay thay vì dùng `\defid` và `\ref` |
 | `abbreviations` | Chữ viết tắt có trong glossary nhưng được gõ tay thay vì dùng `\gls` (chỉ cảnh báo) |
 | `undeclared` | Chữ viết tắt được gõ tay mà `glossary.tex` chưa khai báo: từ có ít nhất hai chữ in hoa và không có hai chữ thường liền nhau. Mỗi chữ báo một lần ở nơi xuất hiện đầu tiên; bỏ qua code, công thức và các file, chữ nằm trong `undeclared_abbreviations` của `scripts/config/tools.json` (chỉ cảnh báo) |
