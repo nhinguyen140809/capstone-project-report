@@ -108,7 +108,7 @@ In an invented case on the mentor platform, ten requirements that all concern th
 \subsection{Evaluation by Raters}
 \label{sec:bg-metrics-judge}
 
-Qualities such as being unambiguous or verifiable cannot be computed from a text.
+Qualities such as being unambiguous or verifiable cannot be fully computed from a text, since an automatic tool can flag some cases but not judge them all.
 A rater judges them with a \term{rubric}, a list of criteria with a description of the possible scores.
 For example, a rater can score each requirement from 1 to 5 for each characteristic of Section~\ref{sec:bg-specification}, and each \gls{userstory} for each \acrshort{invest} criterion.
 
@@ -124,7 +124,7 @@ To compare a judge with people, an evaluator can measure the agreement of their 
 \subsection{Cost and Duration}
 \label{sec:bg-metrics-cost}
 
-In the rest of this chapter, a run is one execution of the \gls{workflow}, from a message of the user to the results that the system returns.
+In this report, a run is one execution of the \gls{workflow}, from a message of the user to the results that the system returns.
 Each run of a system built on \glspl{llm} costs \glspl{token}, money and time.
 The numbers of input, output and cached \glspl{token}, the cost and the duration can be recorded for a whole run and for each \gls{agent} role.
 A comparison with the quality of the results then shows whether more \glspl{agent}, more \glspl{persona} or more repetitions of earlier steps are worth their cost.

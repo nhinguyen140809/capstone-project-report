@@ -52,12 +52,13 @@ Table~\ref{tab:pa-agents} lists the roles and their results.
 
 Figure~\ref{fig:pa-workflow} shows the \gls{workflow} as a \gls{uml} activity diagram.
 The paths that lead back upward repeat earlier steps to correct a result, and each such repetition is a \term{\gls{revisionround}}.
-The action \emph{Build grounded personas} is detailed in Figure~\ref{fig:pa-grounding}.
-Messages and comments of the user are not drawn (Sections~\ref{sec:pa-routing} and~\ref{sec:pa-comments}).
+The symbol in the lower corner of the action \emph{Build grounded personas} shows that a separate diagram details the action, which is Figure~\ref{fig:pa-grounding}.
+The figure does not show the messages and comments of the user (Sections~\ref{sec:pa-routing} and~\ref{sec:pa-comments}), the questions that the agents put to the user, or the check of the specification that the system makes before its review.
 
 \begin{figure}[!tb]
     \centering
     \diagram{proposed-approach/workflow-activity}
-    \caption{Activity diagram of the workflow of the system.}
+    \caption{Activity diagram of the workflow of the system.
+    The symbol in the corner of an action marks an action that another diagram details.}
     \label{fig:pa-workflow}
 \end{figure}

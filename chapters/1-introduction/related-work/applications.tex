@@ -36,7 +36,7 @@ The seventh, design and code, is added because several applications go beyond re
     \item[Stakeholder conflicts] The application finds and records conflicts between the needs of different \glspl{stakeholder}.
         Support is partial when it only brings out differences between the viewpoints of its own \glspl{agent}.
     \item[Links to sources] The application keeps links from its requirements back to the input they come from.
-        Support is partial when the links join only the items it produces, cover only notes made from the input, or lead toward the implementation.
+        Support is partial when the links join only the items it produces, cover only notes made from the input, join only an interview answer to the passage behind it, or lead toward the implementation.
     \item[Design and code] The application continues to the design and the program code.
 \end{description}
 
@@ -58,7 +58,7 @@ They are left out because every application that writes requirements has each of
         BMAD-METHOD~\cite{bmad2026} & \no & \no & \yes & \partly & \partly & \partly & \yes \\
         ChatPRD~\cite{chatprd2026writing, chatprd2026linear} & \no & \no & \yes & \partly & \no & \no & \no \\
         Rovo~\cite{rovo2026skills, rovo2026jira} & \no & \no & \yes & \partly & \no & \partly & \no \\
-        Synthetic Users~\cite{syntheticusers2026features, syntheticusers2026grounding} & \yes & \yes & \no & \no & \no & \no & \no \\
+        Synthetic Users~\cite{syntheticusers2026features, syntheticusers2026grounding} & \yes & \yes & \no & \no & \no & \partly & \no \\
         \hline
         \textbf{This project} (prototype) & \yes & \yes & \yes & \yes & \yes & \yes & No \\
         \hline
@@ -87,13 +87,13 @@ Table~\ref{tab:rw-app-strengths} adds, for each application, a strength and a we
         \hline
         \textbf{Application} & \textbf{Strength} & \textbf{Weakness} \\
         \hline
-        Kiro & Checks the requirements for inconsistencies, ambiguities and gaps, and asks for approval between its phases~\cite{kiro2026analyze, kiro2026featurespecs} & Priorities are described for tasks, and links lead from requirements to the implementation~\cite{kiro2026requirementsfirst, kiro2026featurespecs} \\
+        Kiro & Can check the requirements for inconsistencies, ambiguities and gaps on request, and asks for approval between its phases~\cite{kiro2026analyze, kiro2026featurespecs} & Priorities are described for tasks, and links lead from requirements to the implementation~\cite{kiro2026requirementsfirst, kiro2026featurespecs} \\
         \hline
         Spec Kit & Ranks each user story and checks that the specification, the plan and the tasks agree~\cite{speckit2026} & Needs a coding agent, and its links join requirements to tasks~\cite{speckit2026} \\
         \hline
-        BMAD-METHOD & Notes made from source material link each claim to its place in the original~\cite{bmad2026} & Needs an \gls{ai} coding tool and Node.js, a program that runs JavaScript code; the differences it brings out are between its own \glspl{agent}, and no links from requirements to sources were found~\cite{bmad2026} \\
+        BMAD-METHOD & According to its documentation, notes made from source material link each claim to its place in the original~\cite{bmad2026} & Its main installation needs an \gls{ai} coding tool and Node.js, a program that runs JavaScript code; the differences it brings out are between its own \glspl{agent}, and no link from each requirement to the original sources was found~\cite{bmad2026} \\
         \hline
-        ChatPRD & Writes documents from templates, keeps their versions and uses the files of a project~\cite{chatprd2026writing, chatprd2026projects} & Its \gls{agent} in Linear is only for team plans~\cite{chatprd2026linear}, and no links from requirements to sources were found \\
+        ChatPRD & Writes documents from templates, keeps their versions and uses the files of a project~\cite{chatprd2026writing, chatprd2026projects} & Its \gls{agent} in Linear is available only on the Team and Enterprise plans~\cite{chatprd2026linear}, and no links from requirements to sources were found \\
         \hline
         Rovo & Works inside Jira and Confluence, and drafts \glspl{prd} and work items~\cite{rovo2026skills, rovo2026write} & Its maker states that the quality of the output may vary, a priority is described as a suggested value, and its links join work items and related pages~\cite{rovo2026write, rovo2026jira} \\
         \hline

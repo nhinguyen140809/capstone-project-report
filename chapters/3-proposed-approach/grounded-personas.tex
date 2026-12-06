@@ -28,11 +28,14 @@ The system checks that the passage appears verbatim in that document and discard
 However, the check does not show that the author of the passage is typical of the group.
 
 Figure~\ref{fig:pa-grounding} details the action \emph{Build grounded personas} of Figure~\ref{fig:pa-workflow}.
+In it, the corpus builder performs \emph{Collect documents}, the stakeholder miner performs \emph{Extract and verify stakeholder statements}, and the persona generator performs \emph{Write the personas}.
+The dashed region repeats its action for each document of the set, and the action goes straight to its end when no document has been collected.
 
 \begin{figure}[!tb]
     \centering
     \diagram{proposed-approach/persona-grounding-activity}
-    \caption{Activity diagram of the action Build grounded personas.}
+    \caption{Activity diagram of the action Build grounded personas.
+    The dashed region repeats for each document.}
     \label{fig:pa-grounding}
 \end{figure}
 
@@ -42,13 +45,13 @@ Figure~\ref{fig:pa-grounding} details the action \emph{Build grounded personas} 
 The persona generator merges the statements of each group and writes one \gls{persona} for each distinct aspect, or for several aspects that one person would plausibly combine.
 Every \gls{persona} is linked to its statements, and one without any is discarded.
 A \gls{persona} describes background data such as age and occupation, daily life, goals, constraints, priorities, concerns and habits of behavior.
-Where the statements support it, the priorities of different \glspl{persona} conflict, so that the interviews can show these conflicts.
+Where the statements support it, the \glspl{persona} are given priorities that conflict with one another, so that the interviews can bring these conflicts to light.
 
-Documents rarely describe a person completely, so the model writes the details that no statement supports, such as a name.
-Each such detail is marked as an assumption, which shows the user which parts of a \gls{persona} are supported by evidence.
+Documents rarely describe a person completely, so the model writes the details that no statement supports, such as a name, and limits them to what is typical for the \gls{stakeholder} group.
+The statements that support a \gls{persona} are kept as separate links and quotations, so the user can tell which parts of the \gls{persona} rest on evidence and which do not.
 On the mentor platform, suppose that a collected survey report quotes a student who says ``I cannot reach a mentor''.
 The persona generator may then write a \gls{persona} named Maya, a third-year biology student who commutes to campus and hopes to work in research.
-Maya's concern about reaching a mentor links to the quoted sentence, whereas the commute is marked as an assumption if no statement reports it.
+Maya's concern about reaching a mentor links to the quoted sentence, whereas the commute has no link, because no statement reports it.
 
 \subsection{Knowledge of a Persona Agent}
 \label{sec:pa-persona-agent}

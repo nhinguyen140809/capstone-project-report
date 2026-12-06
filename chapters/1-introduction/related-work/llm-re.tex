@@ -35,7 +35,7 @@ Each of the three studies reports its results together with a limit.
 Almeida et al.\ score their results with three measures~\cite{almeida2025interviews}.
 \term{\Gls{precision}} is the number of correct requirements that a model lists, divided by the number of all requirements that it lists~\cite[Sec.~11.1]{goodfellow2016deeplearning}.
 \term{\Gls{recall}} is the number of requirements of a reference, a list of right answers, that the model finds, divided by the number of all requirements in the reference~\cite[Sec.~11.1]{goodfellow2016deeplearning}.
-The \term{\gls{f1}} score combines the two.
+The \term{\gls{f1}} score is the harmonic mean of the two, $2pr/(p+r)$ for a precision $p$ and a recall $r$~\cite[Sec.~11.1]{goodfellow2016deeplearning}.
 \gls{gpt}-4 reaches a higher \gls{f1} score than another model, DeepSeek-V3, on both of their data sets, but both models have difficulty with ambiguous statements~\cite{almeida2025interviews}.
 \term{\Gls{finetuning}} is the further training of an already trained model for a task~\cite[Sec.~3.2]{devlin2019bert}.
 In the classification study, \gls{fewshot} \glspl{prompt} can reach or exceed the results of a model prepared in this way, although no model is best on every task~\cite{binkhonain2025classification}.
@@ -55,7 +55,7 @@ They exchange their intermediate results in a shared workspace.
 The \glspl{agent} repeat four activities, two of which are elicitation and \gls{specification}.
 The other two are modeling, which draws the requirements as diagrams, and \term{\gls{verification}}, which checks the quality of the drafted requirements and diagrams.
 iReDev is a platform that leads from a one-line description of a project to a requirements \gls{specification}~\cite{jin2026iredev}.
-It does so through elicitation, analysis, \gls{specification} and \gls{validation}.
+It does so in nine activities, from the first description to the requirements \gls{specification}~\cite{jin2026iredev}.
 Of its seven roles, five are \glspl{agent}, named Interviewer, EndUser, Analyst, Archivist and Reviewer, and two are held by people: the customer and a requirements engineer.
 iReDev follows a \term{\gls{hitl}} design, which asks people for input at chosen points.
 A person may, for example, pick or edit a suggested answer of the customer, or review a draft that an \gls{agent} then revises.
