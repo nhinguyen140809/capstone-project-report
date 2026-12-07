@@ -1,28 +1,29 @@
 \section{Motivation}
 \label{sec:motivation}
 
-\term{\acrfull{re}} is the software engineering process of finding out, analyzing, writing down and checking what a system must do and under which constraints it must operate~\cite[p.~102]{sommerville2016software}.
-A \term{\gls{stakeholder}} of a system is a person or group that the system affects and that therefore has a legitimate interest in it~\cite[p.~103]{sommerville2016software}.
+\term{\acrfull{re}} is the software engineering process in which engineers discover, analyze, record and check the services a system provides and the constraints that restrict how it operates~\cite[p.~102]{sommerville2016software}.
+A \term{\gls{stakeholder}} is any person or group that a system affects, and for that reason the person or group has a justified interest in the system~\cite[p.~103]{sommerville2016software}.
 The needs that a system has to meet come from its \glspl{stakeholder}, such as its users, their managers or a regulator.
 \term{\Gls{elicitation}} is the activity in which engineers work with \glspl{stakeholder} to find out these needs~\cite[p.~112]{sommerville2016software}.
 For example, the product idea ``build a platform that helps university students find career mentors'' does not yet say who can be a mentor, how a student is matched with one, or what each side expects.
 Elicitation is closely linked to the analysis of what is found, and two further activities complete requirements engineering~\cite[p.~111]{sommerville2016software}.
-\term{\Gls{specification}} is the activity of writing the requirements down in a standard form.
+\term{\Gls{specification}} is the activity in which engineers record the requirements in a standardized form~\cite[p.~111]{sommerville2016software}.
 The resulting document is also called a \gls{specification}~\cite[p.~126]{sommerville2016software}.
-\term{\Gls{validation}} is the activity of checking that the requirements define the system that the customer really wants~\cite[p.~111]{sommerville2016software}.
+\term{\Gls{validation}} is the activity of confirming that the requirements describe what the customer actually needs from the system~\cite[pp.~111, 129]{sommerville2016software}.
 In practice, engineers move back and forth between these activities and repeat them.
 
 Finding what \glspl{stakeholder} need is difficult, because they often know what they want only in general terms and describe it in the words of their own work~\cite[pp.~112--113]{sommerville2016software}.
-In addition, different \glspl{stakeholder} may want different things.
+In addition, different \glspl{stakeholder} have diverse requirements, which can conflict~\cite[p.~113]{sommerville2016software}.
 These difficulties matter because a mistake that remains in the requirements can be costly~\cite[p.~129]{sommerville2016software}.
 If such a mistake is found during development or after delivery, the design and the code may have to change too, which can cause extensive rework.
 
 This project applies \acrfull{ai} to requirements engineering.
-In general, \acrshort{ai} refers to machine-based systems that produce outputs such as predictions, recommendations or decisions for a given set of objectives~\cite[p.~1]{nist2023airmf}.
-\term{\Glspl{llm}}, in particular, are models that are trained on very large amounts of text and can carry out a task that is described to them in natural language~\cite{brown2020fewshot}.
+In general, \acrshort{ai} refers to machine-based systems that, for objectives they are given, produce results such as predictions, recommendations or decisions~\cite[p.~1]{nist2023airmf}.
+\term{\Glspl{llm}}, in particular, are models that are trained on very large amounts of text and can carry out a task that is described to them in natural language, sometimes with only a few examples~\cite[Secs.~1 and~2.2]{brown2020fewshot}.
 Such models have been applied to requirements engineering, for example to conduct elicitation interviews~\cite{korn2025llmrei}.
-An \term{\gls{agent}} is a program in which an \gls{llm} plays one role, such as analyst, and acts on the messages and documents that it receives~\cite{wang2024agentsurvey}.
-Several studies have built such \glspl{agent}.
+An \term{\gls{agent}} is a program in which an \gls{llm} acts as the central controller: a role such as analyst is written into the instructions given to the model, and the agent senses its environment and acts on it~\cite[Sec.~2.1]{wang2024agentsurvey}.
+In this project, the environment of an agent consists of the messages and documents that it receives.
+Several studies have built such \glspl{agent}~\cite{mare2024, jin2026iredev, cheng2026quare, ataei2025elicitron}.
 A \term{\gls{maframework}} divides a task among several of them.
 
 % @need re-frameworks-limitation
@@ -39,17 +40,17 @@ A \term{\gls{maframework}} divides a task among several of them.
 % owner: team
 % @end
 Recent \glspl{maframework} for requirements engineering give their \glspl{agent} roles such as analyst, modeler or checker, and these \glspl{agent} elicit requirements, draw diagrams of the system and check the results~\cite{mare2024, jin2026iredev}.
-Another framework lets \glspl{agent} negotiate the conflicts between quality requirements, such as security and performance~\cite{cheng2026quare}.
+Another framework lets \glspl{agent} negotiate the conflicts between quality requirements, such as safety and efficiency~\cite{cheng2026quare}.
 The \glspl{agent} of the first two frameworks work on shared \term{\glspl{artifact}}, the documents and diagrams that they produce, such as a requirements \gls{specification}~\cite{mare2024, jin2026iredev}.
 The roles of these \glspl{agent} mostly follow the tasks of the engineering process.
-What each of these \glspl{agent} does is set by its \term{\gls{prompt}}, the text that tells its model what to do.
-In these frameworks, the \gls{prompt} describes a function more than a particular group of people.
+What each of these \glspl{agent} does is largely set by its \term{\gls{prompt}}, the text that tells its model what to do.
+In these frameworks, the \gls{prompt} of most \glspl{agent} describes a function more than a particular group of people.
 It is therefore hypothesized that such \glspl{agent} may miss expectations that \glspl{stakeholder} leave unsaid, needs that are specific to a domain, and unusual cases.
 
 A particular group of people can be described by \term{\glspl{persona}}, fictional characters that represent groups of the target users of a product~\cite{pruitt2003personas}.
 This design technique goes back to Alan Cooper.
 In this project, a \gls{persona} can also stand for another group of \glspl{stakeholder}, such as a manager or a regulator.
-Software teams commonly use \glspl{persona} to understand what end users need~\cite{wang2025practitioners}.
+Many software teams use \glspl{persona} to understand what end users need~\cite{wang2025practitioners}.
 \Glspl{persona} help most when a team cannot easily reach a wide range of actual users~\cite{karolita2024personacontent}.
 A structured survey of 78 studies finds that, in requirements engineering, \glspl{persona} are applied mostly to elicitation~\cite{karolita2023personamapping}.
 Engineers use them to get to know the end users, to take their point of view and to find out what they require.
@@ -83,7 +84,7 @@ This project studies such \glspl{persona}, each of which is linked to the quoted
 %   quoted evidence only
 % owner: team
 % @end
-In the design of this project, details about the work and daily life of a \gls{persona} are also to be based on documents.
+In the design of this project, details about the work and daily life of a \gls{persona} are based on documents as far as the documents describe them, and a detail that no document supports is shown as an assumption.
 In the example of the mentor platform, suppose that a collected document reports the concern ``I cannot reach a mentor''.
 This concern would enter the \gls{persona} of a student, and the \gls{persona} would link to the passage that reports it.
 

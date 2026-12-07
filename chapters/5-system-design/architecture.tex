@@ -57,7 +57,7 @@ Every block serves at least one requirement, and Section~\ref{sec:sd-traceabilit
     Database access & Opens the connections and the transactions of the database; each module holds the tables of its own data & \ref{nfr:replay}, \ref{nfr:restart}, \ref{nfr:comment-concurrency} \\ \hline
     Security services & Hashing of passwords, encryption of keys and the limit on the rate of requests & \ref{nfr:keys}, \ref{nfr:passwords}, \ref{nfr:login-rate} \\ \hline
     Settings & Reads the settings of the system once at its start, such as the default model of each role and the monthly budget, and passes them on explicitly & \ref{nfr:role-config}, \ref{nfr:budget-config} \\ \hline
-    Evaluation harness & Executes the workflow without the \gls{api} application, for the experiments of the next phase and for the automated tests & \ref{nfr:simulated} \\ \hline
+    \term{Evaluation harness} & Executes the workflow without the \gls{api} application, for the experiments of the next phase and for the automated tests & \ref{nfr:simulated} \\ \hline
 \end{longtable}
 \endgroup
 % @need client-type
@@ -177,15 +177,18 @@ Figure~\ref{fig:sd-run-execution-classes} shows the classes that take part in th
 In Figure~\ref{fig:sd-run-execution-classes}, the run is the entity whose operations are the transitions of Figure~\ref{fig:sd-run-lifecycle}, and each operation refuses a transition that the figure does not allow.
 A claim is identified by the worker and the number of times that the run was put back.
 The run queue stores the runs in the database and serves the programs that use them: the \gls{api} application submits runs, workers claim them and the stuck run sweeper puts them back, and each program uses only its own operations.
-A worker gives each run to a run execution, which carries out the steps of the workflow one after another (Section~\ref{sec:sd-workflow}).
-Before each step the run execution asks every step guard, one for a cancel request, one for the step limit and one for the messages that arrived, and it reaches the database only through the run state store, so it does not depend on the program that calls it.
+A worker gives each run to a run execution.
+The run execution leaves the order of the steps to a workflow walker, which calls a step execution to carry out each step in the order that the workflow sets (Section~\ref{sec:sd-workflow}).
+Only the graph walker uses LangGraph, so no other class depends on this library.
+Before each step the step execution asks every step guard, one for a cancel request, one for the step limit and one for the messages that arrived.
+Both executions reach the database only through the run state store, so they do not depend on the program that calls them.
 
 A worker executes several runs at the same time, up to a capacity that is a setting, so the 20 users of \ref{nfr:event-delay}, who each follow a run of their own, need no program for each run.
 
 When a worker stops, the stuck run sweeper puts its run back in the queue after the heartbeat of the run has been silent for a timeout, and the next worker executes the interrupted step again from the saved state; the settings of the heartbeat, the timeout and the sweep keep the time within the limit of \ref{nfr:restart}.
 A worker claims a run with one conditional update of its status, so that two workers never claim the same run, and every write of a run is accepted only from the worker that still holds its claim, so a slow worker whose run was given to another worker can no longer change it.
 
-When a step ends, the run execution checks its results with the domain rules and saves them with the state of the run in one short transaction, which meets \ref{ecrit:one-transaction}; the transaction starts only after the step has ended, so it is never held open while a model is called.
+When a step ends, the step execution checks its results with the domain rules and saves them with the state of the run in one short transaction, which meets \ref{ecrit:one-transaction}; the transaction starts only after the step has ended, so it is never held open while a model is called.
 The progress of a step is written as events in short transactions of their own, so that the stream can send it before the step ends (\ref{nfr:event-delay}).
 
 \begin{samepage}
@@ -247,7 +250,7 @@ Two modules import many others: Projects, only to delete the data of a project (
         Model access & Nothing & Nothing \\ \hline
         Comments & Entries & The request that a run address comments (Runs) \\ \hline
         Workflow & The domain of Entries & The interfaces of the main workflow (Execution) \\ \hline
-        Assistant & The domain of Workflow & The interface of the assistant (Execution) \\ \hline
+        Assistant & Workflow & The interface of the assistant (Execution) \\ \hline
         Exports & Entries, Comments, Conversations, Documents & Nothing \\ \hline
         Runs & Conversations, Comments, Entries, the domain of Workflow & Nothing \\ \hline
         Execution & Runs, Conversations, Documents, Entries, Comments, Model access, Workflow, Assistant & Nothing \\ \hline

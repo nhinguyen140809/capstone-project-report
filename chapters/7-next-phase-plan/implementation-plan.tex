@@ -1,0 +1,130 @@
+\section{Implementation Plan}
+\label{sec:impl-plan}
+
+The capstone phase will continue the research and the system alongside the evaluation of Section~\ref{sec:eval-plan}.
+The work falls into four areas: the research, the quality of the results, the user interface, and the remaining features together with the deployment.
+The evaluation runs first.
+Its results show where the framework is weakest, so they decide which research and which improvements of the results come first.
+The work on the user interface and on the remaining features does not depend on these results and can start at once.
+
+\subsection{Research}
+\label{sec:impl-research}
+
+The second research question, \ref{rq:human-involvement}, asks at which stages of requirements elicitation and refinement human involvement is most valuable.
+To answer it, a study will compare runs of \sysname{} with different \glspl{reviewpoint} turned on, reviewed by a script, by an \gls{llm} that plays a reviewer and by human experts.
+Section~\ref{sec:eval-involvement} describes this study.
+
+The negotiation of conflicts between \glspl{persona} will also be strengthened.
+In the prototype, the \glspl{personaagent} do not debate with each other, and an analyst \gls{agent} records their conflicts instead.
+The next phase will add explicit rounds of debate between the \glspl{personaagent} that are involved in a conflict, and the evaluation will show whether these rounds settle more conflicts.
+
+\subsection{Quality of the Results}
+\label{sec:impl-quality}
+
+The evaluation needs an evaluation harness, a program that runs each compared method on each scenario in the same way and with the same models (Section~\ref{sec:eval-setup}).
+Once \sysname{} is connected to the harness, we will also use it to improve the accuracy of the results in small, measured steps.
+Each step changes one of three things: the tools that the \glspl{agent} can call, the \glspl{prompt} that instruct them, or the environment in which they run, such as the models and the settings of a run.
+After each change, the harness runs the same scenarios again, so that a change is kept only when the measures improve.
+
+\subsection{User Interface}
+\label{sec:impl-interface}
+
+The user interface will be developed further, so that a user without a background in requirements engineering can follow a run without reading every document.
+The planned additions are:
+\begin{itemize}
+    \item \textbf{Playground.}
+        A map, similar to the map of a game, on which the \glspl{agent} move and work, so that the user sees which \gls{agent} is doing what.
+        The prototype already has a first version of this map.
+    \item \textbf{Mascot.}
+        A character that gives the application its own identity and guides new users through their first run.
+    \item \textbf{Animated human figures.}
+        \Glspl{agent} and \glspl{persona} shown as moving human figures instead of faces only.
+    \item \textbf{Conversation.}
+        Users talk with the \glspl{agent} by voice, in addition to typing.
+\end{itemize}
+
+Five users will try the application with a few tasks, such as starting a run and answering a \gls{reviewpoint}, and then fill in the System Usability Scale, a standard questionnaire of ten statements that gives a usability score from 0 to 100~\cite{lewis2018sus}.
+Their scores and comments will show whether these additions help them follow a run.
+
+\subsection{Remaining Features and Deployment}
+\label{sec:impl-deployment}
+
+This subsection covers two kinds of remaining work: the features of the design that the prototype does not have yet, and the move from the development setup to a production deployment.
+
+\paragraph{Remaining features.}
+Several features of the target design are not built yet and will be completed in this phase.
+Users will store the credentials of their model providers in the application instead of in the configuration of the server.
+A project will have several members, who can comment on its documents and receive notifications.
+A tracing tool will store and show a trace of every step of an \gls{agent}, so that the team can inspect each step.
+The exports will add \gls{pdf} and Microsoft Word files, which the export templates already list but the prototype does not produce yet.
+
+\paragraph{Deployment.}
+The system will be deployed in its production layout.
+In this layout, one Linux host runs every service in containers behind a reverse proxy, which is the single public entry point.
+Behind the proxy run the web application, the \gls{api}, a PostgreSQL database for the application data and the state of the runs, an object storage for uploaded and exported files, and the tracing tool.
+The prototype runs only in a development setup, with a single database file instead of PostgreSQL.
+The production layout keeps one \gls{api} process, because the runs execute inside that process, so a restart stops the runs that are in a step.
+A user can retry such a run from its last completed step.
+
+The containers will first run on a computer of the team for the demonstration and the usability test.
+When the supervisors advise it, the system will move to a server that the faculty or the supervisors provide.
+
+\section{Work Plan}
+\label{sec:work-plan}
+
+Table~\ref{tab:work-plan} orders the work of the capstone phase in four stages.
+The evaluation comes first, because its results show where the framework needs improvement.
+The features and the user interface are developed alongside it, and the thesis is written in the second half of the semester.
+
+\begin{table}[H]
+    \centering
+    \caption{Stages of the work in the capstone phase.}
+    \label{tab:work-plan}
+    \begin{tabularx}{\linewidth}{|p{3.3cm}|X|X|}
+        \hline
+        \textbf{Stage} & \textbf{Work} & \textbf{Expected output} \\
+        \hline
+        1. Preparation & Connect \sysname{} to the evaluation harness; build the version of \sysname{} without grounding and the \gls{llm} judge; remove the expected \gls{stakeholder} types from the input of the methods; finalize the rating sheets with the supervisors & A harness that runs every compared method on every scenario \\
+        \hline
+        2. Evaluation & Run every compared method on every scenario; compute the measures; let the \gls{llm} judge rate every run and people rate a sample of the results & Answers to the six evaluation questions \\
+        \hline
+        3. Improvement & Study the value of human involvement; add debate rounds; improve the accuracy with the harness; develop the user interface & Answer to the second research question; improved framework and interface \\
+        \hline
+        4. Deployment and thesis & Complete the remaining features; deploy the production layout; assess the usability with users; write the thesis & Deployed system and thesis report \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Table~\ref{tab:work-division} divides this work among the three members of the team by role, so that each member has a part of both the implementation and the evaluation.
+\memberduy{} works on the backend and the architecture, \membernhi{} on the frontend and the user interface, and \memberai{} on the research and the evaluation.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Division of the work of the capstone phase.}
+    \label{tab:work-division}
+    \begin{tabularx}{\linewidth}{|p{0.2\linewidth}|X|X|}
+        \hline
+        \textbf{Member} & \textbf{Implementation} & \textbf{Evaluation and writing} \\
+        \hline
+        \membernhi{} (frontend and user interface) & Playground, mascot, animated figures and voice conversation; screens for project members, comments, notifications and provider credentials; export to \gls{pdf} and Microsoft Word in the interface & Tool that anonymizes the results that people rate; the two rating templates; usability test with users; chapters on the interface and the frontend \\
+        \hline
+        \memberduy{} (backend and architecture) & Connection of \sysname{} to the evaluation harness; the version without grounding; debate rounds between the \glspl{personaagent}; the \gls{api} and storage of the remaining features, tracing and the export files; production deployment & Runs of every compared method and of the versions of \sysname{}, with their cost; runs with different \glspl{reviewpoint} for the second research question; chapters on the system design, the backend and the deployment \\
+        \hline
+        \memberai{} (research and evaluation) & The \gls{llm} judge with the rubric; removal of the expected \gls{stakeholder} types from the input of the methods & Scenarios, raters, calibration and assignment of the human evaluation; computed measures and statistical analysis; design and analysis of the study of the second research question; questionnaire of the usability test; introduction, background, evaluation and conclusion of the thesis \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Figure~\ref{fig:np-work-plan-gantt} proposes a schedule that places the stages and the work of each member on the sixteen weeks of the semester; the weeks will be adjusted with the supervisors as the work progresses.
+The black bar of a stage spans the work in it, and a diamond marks a milestone.
+Every gray bar is one piece of work, and the column on its left names the member who leads it.
+Stage 3 starts in week 4, because the work on the interface does not depend on the evaluation and runs alongside it, while the study of human involvement and the debate rounds wait for the evaluation results in week 9.
+The thesis is written from week 10, so that the deployment and the usability test of the last weeks can still be added to it.
+
+\begin{figure}[H]
+    \centering
+    \diagram{next-phase-plan/work-plan-gantt.pdf}
+    \caption{Proposed schedule of the capstone phase by week of the semester.}
+    \label{fig:np-work-plan-gantt}
+\end{figure}

@@ -36,19 +36,20 @@ Because both are made of the same classes, the queue, the events, the limits and
 
 Figure~\ref{fig:sd-workflow-step-classes} shows how one step executes.
 The state that the context carries and the result returns is the step that executes and the number of returns that the moves have used.
-The role writes nothing itself: the run execution checks the result against the domain rules and saves it in one transaction (Section~\ref{sec:sd-steps}), and the definition then names the step that follows from the new state.
+The role writes nothing itself: the step execution checks the result against the domain rules and saves it in one transaction (Section~\ref{sec:sd-steps}), and the definition then names the step that follows from the new state.
+In the main workflow, every role that calls a model extends the model role, so that the order of such a call is written only once.
 
 \begin{figure}[!tb]
     \centering
     \diagram{system-design/workflow-step-classes}
-    \caption{Class diagram of the exchange between the run execution and an agent role during a step.}
+    \caption{Class diagram of the exchange between the step execution and an agent role during a step.}
     \label{fig:sd-workflow-step-classes}
 \end{figure}
 
 A \term{required interface} is an interface that the workflow declares for something that it needs from outside, so that the workflow depends on no other module.
 Table~\ref{tab:sd-ports} lists them.
 The Execution module implements each of them by calling the module named in the table.
-A role uses only the interfaces that its task needs, as the material of Section~\ref{sec:sd-agent-material} limits.
+At its creation, a role receives only the interfaces that its task needs, as the material of Section~\ref{sec:sd-agent-material} limits.
 The cost is that every new need of a role adds an interface and its implementation in the Execution module.
 
 \begingroup\setstretch{1.15}\footnotesize

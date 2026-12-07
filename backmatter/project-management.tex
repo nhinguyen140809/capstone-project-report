@@ -1,1 +1,144 @@
 \chapter{Project Management}
+\label{apx:project-management}
+
+This appendix records how the work of the specialized project was planned and divided among the members.
+We planned the work in Jira, a tool for tracking the tasks of a team, in sprints, which are periods of about two weeks with a set of tasks chosen at their start.
+The tasks below are taken from Jira and from the changes merged into the repositories of the system and of this report.
+
+% @need pm-reconstructed-assignees
+% kind: decision
+% priority: high
+% need: confirmation of the assignees that Jira does not record, and of the sprints after 13 October
+% why: the assignees that Jira leaves empty and the tasks of sprints 4 to 7 were filled in from
+%   the role of each member and the merged changes, so the team has to confirm them
+% ask: Are the tasks of sprints 4 to 7 and the assignees that Jira leaves empty correct?
+% checked: the Jira sprint report of 7 December 2026, the commits of the system repository and of
+%   this report repository
+% owner: team
+% @end
+\section{Overview by Work Area}
+\label{apx:pm-overview}
+
+The work of the project falls into the six areas of Table~\ref{tab:apx-areas}.
+Figure~\ref{fig:apx-sprints} shows in which sprints each area was active.
+The research came first, in sprints 1 and 2.
+From sprint 3, the evaluation, the design, the web app and the backend with its agents ran in parallel, and the report was written mainly in sprints 6 and 7.
+
+\begin{table}[H]
+    \centering
+    \caption{Work areas of the project.}
+    \label{tab:apx-areas}
+    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|>{\raggedright\arraybackslash}p{3.2cm}|p{1.3cm}|}
+        \hline
+        \textbf{Area} & \textbf{Scope} & \textbf{Members} & \textbf{Sprints} \\
+        \hline
+        Research & Analysis and review of earlier studies, study of multi-agent frameworks & \membernhi{}, \memberduy{}, \memberai{} & 1--2 \\
+        \hline
+        Evaluation & Reproduction of earlier implementations, design of the evaluation, scenarios, evaluation harness, rubric and rating templates & \memberai{} & 3--6 \\
+        \hline
+        Design & Architecture, data, \acrshort{api} and user interface design, and their later changes & \membernhi{} & 3, 5--6 \\
+        \hline
+        Web app & Screens and data access of the web app, simulated \acrshort{api}, faces and acts of the agents & \membernhi{} & 3--6 \\
+        \hline
+        Backend and agents & Agent workflow, backend application, persistence, run execution, assistant, tests and deployment & \memberduy{} & 3--6 \\
+        \hline
+        Report & Writing, diagrams and checking of this report & \membernhi{}, \memberduy{}, \memberai{} & 2, 5--7 \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \diagram{appendix/sprint-timeline.pdf}
+    \caption{Sprints in which each work area was active.}
+    \label{fig:apx-sprints}
+\end{figure}
+
+\section{Sprints}
+\label{apx:pm-sprints}
+
+Table~\ref{tab:apx-sprints} gives the dates and the goal of each sprint.
+
+\begin{table}[H]
+    \centering
+    \caption{Sprints of the specialized project.}
+    \label{tab:apx-sprints}
+    \begin{tabularx}{\linewidth}{|p{1.2cm}|p{2.9cm}|X|}
+        \hline
+        \textbf{Sprint} & \textbf{Dates (2026)} & \textbf{Goal} \\
+        \hline
+        1 & 22 Aug -- 8 Sep & Analyze current research approaches and search the related literature \\
+        \hline
+        2 & 9 Sep -- 30 Sep & Review the literature on requirements engineering, personas and multi-agent frameworks; write the first background sections \\
+        \hline
+        3 & 30 Sep -- 13 Oct & Reproduce earlier studies; build the first agent workflow; design the architecture and the user experience; set up the web app \\
+        \hline
+        4 & 14 Oct -- 27 Oct & Build the workbench, the sign-in and the document views of the web app against a simulated \acrshort{api}; start the backend; design the evaluation \\
+        \hline
+        5 & 28 Oct -- 10 Nov & Complete the screens of the web app; put the backend behind the \acrshort{api} contract; write the scenarios and build the evaluation harness \\
+        \hline
+        6 & 11 Nov -- 24 Nov & Add agent features and the assistant; add the user view; prepare the rubric of the evaluation; write the chapters and draw the diagrams \\
+        \hline
+        7 & 25 Nov -- 7 Dec & Restructure, complete and check the report \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\section{Implementation Log}
+\label{apx:pm-log}
+
+Table~\ref{tab:apx-log} lists the work of each sprint, whose dates are given in Table~\ref{tab:apx-sprints}.
+Each row gathers the tasks of one member in one area.
+Routine changes, such as refactoring and changes of the tooling, are left out.
+
+\begingroup\setstretch{1.15}
+\begin{longtable}{|p{0.075\linewidth}|>{\raggedright\arraybackslash}p{0.15\linewidth}|>{\raggedright\arraybackslash}p{0.58\linewidth}|>{\raggedright\arraybackslash}p{0.095\linewidth}|}
+    \caption{Implementation log of the specialized project.}
+    \label{tab:apx-log} \\
+    \hline
+    \textbf{Sprint} & \textbf{Area} & \textbf{Tasks} & \textbf{Member} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Sprint} & \textbf{Area} & \textbf{Tasks} & \textbf{Member} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \endlastfoot
+    1 & Research & Analysis of \gls{quare}; search on synthetic users and synthetic customers; further multi-agent studies in requirements engineering (iReDev) & \membernhi{} \\ \cline{2-4}
+    & Research & Analysis of \gls{llmrei} and Elicitron; search on requirements elicitation and on personas & \memberduy{} \\ \cline{2-4}
+    & Research & Analysis of \gls{mare} and of \gls{gpt}-powered interview scripts; search on multi-agent systems for requirements engineering & \memberai{} \\ \cline{2-4}
+    & Research & Research gap and research story & Team \\ \hline
+    2 & Research & Review of \gls{quare}, iReDev, Multi-Agent-as-Judge, a study of \gls{llm} performance in requirement generation and a study of prompt-based \glspl{llm} for requirements classification; study of MetaGPT and CrewAI & \membernhi{} \\ \cline{2-4}
+    & Report & Background: requirements engineering & \membernhi{} \\ \cline{2-4}
+    & Research & Review of \gls{llmrei}, Elicitron, PersonaGym, a comparison of \glspl{llm} and human experts, a case study of extracting \gls{gdpr} requirements and a study of \gls{llm}-generated personas; study of TinyTroupe and LangGraph & \memberduy{} \\ \cline{2-4}
+    & Report & Background: personas & \memberduy{} \\ \cline{2-4}
+    & Research & Review of \gls{mare}, \gls{gpt}-powered interview scripts, Social Agents, a study of realistic user personas and a study of training people to use \glspl{llm} from requirements; study of AutoGen and CAMEL-AI & \memberai{} \\ \cline{2-4}
+    & Report & Related work & \memberai{} \\ \hline
+    3 & Design & Logical and physical views of the architecture; \gls{api} design; database schema; user journey and screen map; chat and elicitation screens; display and control of the workflow; workspace of the documents & \membernhi{} \\ \cline{2-4}
+    & Web app & Skeleton of the web app with the component library, the chat shell and the test tooling; design system and user interface components & \membernhi{} \\ \cline{2-4}
+    & Backend and agents & First agent workflow: repository and skeleton, state and data models, agents, order of work between them, saved states and sessions, points where a person reviews the work, logging, tests and demonstration & \memberduy{} \\ \cline{2-4}
+    & Evaluation & Reproduction and evaluation of the implementations of earlier studies & \memberai{} \\ \cline{2-4}
+    & Design & Ideas and feedback on the screens of the chat and the workspace & \memberai{} \\ \hline
+    4 & Web app & Workbench with activity bar, project workspace, tabs, top bar, status bar and command palette; sign-in, registration and sessions; simulated \gls{api} serving projects, threads and runs; project list and project frame; division of the code into modules; idempotency key on the requests that start work; workflow definition, document kinds and their content schemas; reading and changing documents and their items; exports of a project & \membernhi{} \\ \cline{2-4}
+    & Backend and agents & Backend application with persistence and run execution; prompts of the agent roles & \memberduy{} \\ \cline{2-4}
+    & Evaluation & Design of the evaluation: evaluation questions, compared methods and measures & \memberai{} \\ \hline
+    5 & Web app & Runs and run settings; review requests and their answers; trace links, traceability views and Trace pages; threads and messages; run status and stop in the status bar; model catalog and model settings; profile, password, sessions and settings of the user; monthly usage and budget; outline and status of the documents; editing, browsing and restoring records; documents drawn as layouts, conversations and profiles; activity of a project with its chat, panel and prompt & \membernhi{} \\ \cline{2-4}
+    & Design & Changes of a document accepted only during a review & \membernhi{} \\ \cline{2-4}
+    & Backend and agents & Backend behind the versioned \gls{api} contract; event log and streaming of the progress of a run; tests and continuous integration of the backend & \memberduy{} \\ \cline{2-4}
+    & Evaluation & Eight scenarios with their reference needs; evaluation harness that runs the compared methods with the same model and input & \memberai{} \\ \cline{2-4}
+    & Report & Drafts of the background and the related work & \memberai{} \\ \hline
+    6 & Web app & Phases of the work in time order; user view with its pages and the chat beside the reader; two layouts of the desk; prompt with sources, dictation and a draft; commands of the assistant in the chat; motion components and loading layouts; faces of the agents with their acts and motions; personas shown in blocks; design system shown in tabs & \membernhi{} \\ \cline{2-4}
+    & Design & Hints for the interface on kinds, personas and workflow acts; stakeholder types reduced to their word pattern & \membernhi{} \\ \cline{2-4}
+    & Backend and agents & Questions asked before planning; search tool of the corpus builder; retry of a failed stage from its saved state; fixes of authorization, evidence quotes, item conflicts and the assumption loop; assistant that answers messages about the application; rework that is told what failed; deployment in containers & \memberduy{} \\ \cline{2-4}
+    & Report & Alignment of the report with the system; workflow figure redrawn & \memberduy{} \\ \cline{2-4}
+    & Evaluation & Rubric of the ratings and rating templates; first runs of the five baselines in the harness on one scenario & \memberai{} \\ \cline{2-4}
+    & Design & Ideas and feedback on the faces and acts of the agents and on the user view & \memberai{} \\ \cline{2-4}
+    & Report & Chapters laid out and written, with the bibliography and the prompts in the appendix; diagrams redrawn in \gls{uml}; demonstration run and its case study; review of the background and the related work & \memberai{} \\ \hline
+    7 & Report & Front pages and styles; introduction; concept sections of the background; proposed approach; requirements analysis; system design & \membernhi{} \\ \cline{2-4}
+    & Report & Check of the references of chapters 1 to 3; check of the system design against the system & \memberduy{} \\ \cline{2-4}
+    & Report & Evaluation plan and agent descriptions; restructuring after a comparison with earlier reports; trial and comparison of similar applications; plan for the next phase & \memberai{} \\ \cline{2-4}
+    & Report & Checking and submission of the report & Team \\ \hline
+\end{longtable}
+\endgroup

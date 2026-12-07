@@ -24,7 +24,7 @@ Among the tools that suit these properties, we prefer those that are free of cha
 \label{sec:bg-langgraph}
 
 \paragraph{Overview.}
-LangGraph is a library for the control of long-running programs that keep data from one step to the next, such as programs built on \glspl{llm}~\cite{langgraph}.
+LangGraph is a framework for the orchestration of long-running, stateful \glspl{agent}, that is, programs that keep data from one step to the next~\cite{langgraph}.
 It describes a \gls{workflow} as a \term{\gls{stategraph}}, a diagram of steps that all read and update one shared record, called the state~\cite{langgraphgraphapi}.
 In this graph, each step is a node, a function that reads the state, does its task and returns the changes.
 To do its task, a node can call a model or run ordinary program code.
@@ -73,7 +73,7 @@ Table~\ref{tab:bg-orchestration} compares the alternatives by the way in which t
 \end{table}
 
 An own loop adds no dependency, but its branches and loops would be placed in many parts of the program code, where they are difficult to see and to test.
-As for the frameworks, the maintainer of AutoGen has archived the project~\cite{autogenrepo}, and the \glspl{agent} of CrewAI add default instructions to the text that the model receives, which a developer has to override to remove them~\cite{crewaiprompts}.
+As for the frameworks, the maintainer of AutoGen has archived the project~\cite{autogenrepo}, and the \glspl{agent} of CrewAI add default instructions to the text that the model receives, which a developer can replace with custom templates~\cite{crewaiprompts}.
 Of these alternatives, Microsoft Agent Framework is the closest to LangGraph.
 
 \paragraph{Rationale for Selection.}
@@ -85,7 +85,7 @@ Finally, LangGraph comes from the organization that also maintains LangChain~\ci
 This connection is the reason for preferring LangGraph to Microsoft Agent Framework.
 
 \paragraph{Role and Limitations.}
-The system uses the graph, its conditional edges and the reporting of each step while it runs.
+The system uses the graph and its conditional edges.
 As a limitation, LangGraph adds a dependency that changes between versions, so we fix the versions.
 % @need own-state-saving
 % kind: reason
@@ -186,7 +186,7 @@ The technologies of Table~\ref{tab:bg-supporting} serve single tasks besides tho
         \hline
         OpenAPI, \texttt{openapi-ts} and TanStack Query & Generate the code that calls the \acrshort{api} and keep the data of the server in the web interface & Both programs use the same data types, and TanStack Query is widely used \\
         \hline
-        Tavily, OpenAlex and arXiv & Search for the documents that \glspl{persona} are based on; DuckDuckGo and Wikipedia replace Tavily without an access key & Free to use, within a number of searches each month for Tavily \\
+        Tavily, OpenAlex and arXiv & Search for the documents that \glspl{persona} are based on; DuckDuckGo and Wikipedia replace Tavily without an access key & Tavily has a free plan with a monthly allowance of 1,000 credits and no credit card~\cite{tavilypricing}; OpenAlex and arXiv are used for the abstracts of papers \\
         \hline
         pytest, Vitest and Playwright & Automated tests of the server program and of the web interface, also in a browser & Widely used and free \\
         \hline
