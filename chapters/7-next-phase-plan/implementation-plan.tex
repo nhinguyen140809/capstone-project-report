@@ -3,7 +3,9 @@
 
 The capstone phase will continue the research and the system alongside the evaluation of Section~\ref{sec:eval-plan}.
 The work falls into four areas: the research, the quality of the results, the user interface, and the remaining features together with the deployment.
-The results of the evaluation decide the order of the work in the first two areas, because they show where the framework is weakest.
+The evaluation runs first.
+Its results show where the framework is weakest, so they decide which research and which improvements of the results come first.
+The work on the user interface and on the remaining features does not depend on these results and can start at once.
 
 \subsection{Research}
 \label{sec:impl-research}
@@ -56,13 +58,17 @@ Users will try the application, and their feedback will show whether these addit
 \subsection{Remaining Features and Deployment}
 \label{sec:impl-deployment}
 
+This subsection covers two kinds of remaining work: the features of the design that the prototype does not have yet, and the move from the development setup to a production deployment.
+
+\paragraph{Remaining features.}
 Several features of the target design are not built yet and will be completed in this phase.
 Users will store the credentials of their model providers in the application instead of in the configuration of the server.
 A project will have several members, who can comment on its documents and receive notifications.
 A tracing tool will store and show a trace of every step of an \gls{agent}, so that the team can inspect each step.
 The exports will add \gls{pdf} and Microsoft Word files, which the export templates already list but the prototype does not produce yet.
 
-The system will also be deployed in its production layout.
+\paragraph{Deployment.}
+The system will be deployed in its production layout.
 In this layout, one Linux host runs every service in containers behind a reverse proxy, which is the single public entry point.
 Behind the proxy run the web application, the \gls{api}, a PostgreSQL database for the application data and the state of the runs, an object storage for uploaded and exported files, and the tracing tool.
 The prototype runs only in a development setup, with a single database file instead of PostgreSQL.
