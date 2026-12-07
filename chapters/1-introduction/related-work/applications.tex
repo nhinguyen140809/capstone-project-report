@@ -7,28 +7,12 @@ The first is iReDev, a research platform that interviews simulated end users bef
 The second consists of Spec Kit, BMAD-METHOD and Kiro, which write requirements as the first step of building software with a \term{coding agent}, a program that writes program code on request.
 The third contains only ChatPRD, a commercial editor for product documents.
 
-% @need campuspark-notes-origin
-% kind: fact
-% priority: high
-% need: who wrote the file of stakeholder notes of the CampusPark trial
-% why: the text reads as if real people of a campus wrote the notes
-% ask: Do the notes come from real people, or did we write them for the trial?
-% cover: where the notes come from; notes that we made up are presented as an illustration
-% checked: the description of the pull request that added the trial
-% owner: team
-% @end
-% @need application-trial-inputs
-% kind: fact
-% priority: medium
-% need: which applications received the file of notes
-% why: the text states the notes only for some of the applications
-% ask: Did iReDev and ChatPRD receive the notes?
-% cover: the input of each application
-% checked: the text of this section and the description of the pull request
-% owner: team
-% @end
 On 2~December 2026, we compared the applications by running each of them on one test idea, CampusPark, a system for reserving spots in the parking lots of a university campus.
-The idea came with a short file of notes from \glspl{stakeholder} of the campus, such as the parking office and the security officers.
+The idea came with a short file of fictional notes that we wrote to represent the \glspl{stakeholder} of the campus, such as the parking office and the security officers.
+Only three of the five applications used these notes.
+iReDev accepts only a one-line description, so it received the idea without the notes.
+Spec Kit did not read the notes, although they were in its project folder.
+BMAD-METHOD and Kiro read them from the project folder, whereas we pasted them into the chat of ChatPRD.
 The trial checks which functions each application offers and does not assess the quality of its output.
 
 \paragraph{iReDev.}
@@ -81,7 +65,6 @@ A \term{\gls{userstory}} is a short statement of a requirement that says who nee
 In the trial, Spec Kit produced a specification that contained five \glspl{userstory}, ranked from P1 to P3, 25 numbered functional requirements and a checklist for the quality of the specification.
 Each story has acceptance criteria, the conditions that a result must meet to be accepted, written as a given situation, an action and an outcome.
 According to its documentation, each task also carries a label with the \gls{userstory} that it belongs to~\cite{speckit2026}.
-However, Spec Kit did not read the notes of the \glspl{stakeholder} supplied in the project folder.
 
 \paragraph{BMAD-METHOD.}
 BMAD-METHOD is an open-source set of \glspl{agent} for agile software development~\cite{bmad2026}, an approach in which software is built and released in small steps~\cite[p.~74]{sommerville2016software}.
