@@ -7,13 +7,13 @@ This project uses models that providers offer as a service, without training or 
 \subsection{Text Generation}
 \label{sec:bg-generation}
 
-A language model processes text as a sequence of \term{\glspl{token}}, units that may be words, characters or even bytes, depending on the design of the model~\cite[Sec.~12.4]{goodfellow2016deeplearning}.
+A language model treats text as a sequence of \term{\glspl{token}}, and the designer of the model decides whether a token is a whole word, a single character or a byte~\cite[Sec.~12.4.1]{goodfellow2016deeplearning}.
 It defines how probable each sequence of \glspl{token} is.
 Models such as \gls{gpt} are autoregressive: they produce an answer one \gls{token} after another, and each choice depends on the \glspl{token} before it~\cite{brown2020fewshot}.
 The choice also involves chance, and a setting called the \term{temperature} controls how much: a higher value makes the answers more varied, and a lower value more focused and repeatable~\cite{ouyang2025nondeterminism}.
 
 A model cannot take an unlimited number of \glspl{token} into account.
-The \term{\gls{contextwindow}} of a model is the text that it can refer to while it generates an answer, including the answer itself~\cite{anthropiccontextwindows}.
+The \term{\gls{contextwindow}} of a model is the amount of text that it can take into account at one time, counting both its input and the answer that it writes~\cite{anthropiccontextwindows}.
 
 \subsection{Interaction with Programs}
 \label{sec:bg-structured-tools}

@@ -6,10 +6,10 @@
         <mxCell id="1" parent="0"/>
 
         <mxCell id="lane-agents" value="Agents" style="swimlane;html=1;startSize=26;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="0" y="0" width="310" height="682" as="geometry"/>
+          <mxGeometry x="0" y="0" width="310" height="762" as="geometry"/>
         </mxCell>
         <mxCell id="lane-user" value="User" style="swimlane;html=1;startSize=26;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="310" y="0" width="172" height="682" as="geometry"/>
+          <mxGeometry x="310" y="0" width="172" height="762" as="geometry"/>
         </mxCell>
 
         <mxCell id="start" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
@@ -90,17 +90,20 @@
         <mxCell id="decide-spec" value="" style="rhombus;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="383" y="494" width="24" height="24" as="geometry"/>
         </mxCell>
+        <mxCell id="merge-backlog" value="" style="rhombus;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="158" y="518" width="24" height="24" as="geometry"/>
+        </mxCell>
         <mxCell id="write-backlog" value="Write the backlog" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="75" y="528" width="190" height="28" as="geometry"/>
+          <mxGeometry x="75" y="560" width="190" height="28" as="geometry"/>
         </mxCell>
         <mxCell id="validate" value="Check the results" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="75" y="572" width="190" height="28" as="geometry"/>
+          <mxGeometry x="75" y="604" width="190" height="28" as="geometry"/>
         </mxCell>
         <mxCell id="decide-valid" value="" style="rhombus;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="158" y="614" width="24" height="24" as="geometry"/>
+          <mxGeometry x="158" y="670" width="24" height="24" as="geometry"/>
         </mxCell>
         <mxCell id="end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="160" y="656" width="20" height="20" as="geometry"/>
+          <mxGeometry x="160" y="736" width="20" height="20" as="geometry"/>
         </mxCell>
 
         <mxCell id="q-answer" value="Back to interviews?" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontStyle=2;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
@@ -109,13 +112,43 @@
         <mxCell id="q-analysis" value="User's&lt;br&gt;choice?" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=2;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="410" y="343" width="58" height="30" as="geometry"/>
         </mxCell>
-        <mxCell id="q-spec" value="User's&lt;br&gt;choice?" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontStyle=2;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="320" y="491" width="60" height="30" as="geometry"/>
-        </mxCell>
-        <mxCell id="q-valid" value="Revise the&lt;br&gt;specification?" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=2;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="186" y="611" width="96" height="30" as="geometry"/>
+        <mxCell id="q-spec" value="User's choice?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=2;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="345" y="522" width="100" height="16" as="geometry"/>
         </mxCell>
 
+        <mxCell id="l-need" value="[answer needed,&lt;br&gt;limit not reached]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="56" y="333" width="100" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-else" value="[else]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="205" y="313" width="60" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-again" value="[interview again]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="356" width="120" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-reanalyze" value="[analyze again]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="232" width="100" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-accept-analysis" value="[accept]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="215" y="381" width="60" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-reject" value="[changes asked]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="372" y="404" width="96" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-accept-spec" value="[accept]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="205" y="489" width="60" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-problem" value="[specification problem,&lt;br&gt;limit not reached]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="16" y="686" width="140" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-problem-backlog" value="[backlog problem,&lt;br&gt;limit not reached]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="186" y="686" width="108" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="q-valid" value="Which result&lt;br&gt;has the problem?" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontStyle=2;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="16" y="648" width="140" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-done" value="[else]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="176" y="716" width="40" height="16" as="geometry"/>
+        </mxCell>
         <mxCell id="f1" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="start" target="plan">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
@@ -145,10 +178,10 @@
         <mxCell id="f10" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="analyze" target="decide-answer">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="g-need" value="[answer needed,&lt;br&gt;limit not reached]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=top;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="decide-answer" target="merge-back">
+        <mxCell id="g-need" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=top;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="decide-answer" target="merge-back">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="g-else" value="[else]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="decide-answer" target="review-analysis">
+        <mxCell id="g-else" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="decide-answer" target="review-analysis">
           <mxGeometry x="-0.4" relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="f11" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="merge-back" target="merge-interview">
@@ -161,14 +194,14 @@
         <mxCell id="f12" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="review-analysis" target="decide-analysis">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="g-again" value="[interview again]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="decide-analysis" target="merge-back">
+        <mxCell id="g-again" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="decide-analysis" target="merge-back">
           <mxGeometry x="-0.55" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="40" y="374"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="g-reanalyze" value="[analyze again]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="decide-analysis" target="merge-analyze">
+        <mxCell id="g-reanalyze" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="decide-analysis" target="merge-analyze">
           <mxGeometry x="0.5" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="476" y="374"/>
@@ -176,7 +209,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="g-accept-analysis" value="[accept]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="decide-analysis" target="merge-spec">
+        <mxCell id="g-accept-analysis" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="decide-analysis" target="merge-spec">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="395" y="399"/>
@@ -193,7 +226,7 @@
         <mxCell id="f15" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="review-spec" target="decide-spec">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="g-reject" value="[changes asked]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="decide-spec" target="merge-spec">
+        <mxCell id="g-reject" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="decide-spec" target="merge-spec">
           <mxGeometry x="0.5" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="478" y="506"/>
@@ -201,28 +234,17 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="g-accept-spec" value="[accept]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="decide-spec" target="write-backlog">
-          <mxGeometry x="0.4" relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="395" y="542"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
+        <mxCell id="g-accept-spec" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="decide-spec" target="merge-backlog"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="f-mb" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="merge-backlog" target="write-backlog"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
         <mxCell id="f16" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="write-backlog" target="validate">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="f17" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="validate" target="decide-valid">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="g-problem" value="[problem found,&lt;br&gt;limit not reached]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=top;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="decide-valid" target="merge-spec">
-          <mxGeometry x="-0.7" relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="14" y="626"/>
-              <mxPoint x="14" y="422"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="g-done" value="[else]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;" edge="1" parent="1" source="decide-valid" target="end">
+        <mxCell id="g-problem" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="decide-valid" target="merge-spec"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="14" y="682"/><mxPoint x="14" y="422"/></Array></mxGeometry></mxCell>
+        <mxCell id="g-problem-backlog" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="decide-valid" target="merge-backlog"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="290" y="682"/><mxPoint x="290" y="530"/></Array></mxGeometry></mxCell>
+        <mxCell id="g-done" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;" edge="1" parent="1" source="decide-valid" target="end">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
       </root>

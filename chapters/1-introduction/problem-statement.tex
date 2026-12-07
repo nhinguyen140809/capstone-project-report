@@ -4,7 +4,7 @@
 The task that this project addresses starts from a short description of a product idea.
 From this description, the requirements of the product have to be elicited, refined into clearer and more complete ones, and delivered as a requirements \gls{specification} and a prioritized \gls{backlog} that a development team can build from.
 The task depends on access to a broad and diverse set of \glspl{stakeholder}, but regular and timely access to users can be difficult~\cite[Sec.~1]{karolita2023personamapping}.
-When the task is automated with \glspl{llm} instead, the result is limited by how the \glspl{stakeholder} are represented (Section~\ref{sec:rw-persona}).
+When the task is automated with \glspl{llm} instead, the result depends on how the \glspl{stakeholder} are represented (Section~\ref{sec:rw-persona}).
 
 The review of related work (Section~\ref{sec:rw-gap}) leads to three problems:
 \begin{itemize}
@@ -12,7 +12,7 @@ The review of related work (Section~\ref{sec:rw-gap}) leads to three problems:
         In the frameworks \gls{mare} and iReDev, the \gls{stakeholder} and end-user \glspl{agent} are roles within the process.
         It is therefore hypothesized that the needs stated by such an \gls{agent} stem mainly from the assumptions of its language model rather than from evidence about the domain.
     \item \textbf{Few perspectives.}
-        Because each of these frameworks has one \gls{agent} that plays a \gls{stakeholder} or an end user, it is hypothesized that the conflicting goals, concerns and constraints of different \glspl{stakeholder} are seldom brought out and negotiated.
+        Because each of these frameworks gives a single \gls{agent} to each role of \gls{stakeholder} or end user, it is hypothesized that the conflicting goals, concerns and constraints of different \glspl{stakeholder} are seldom brought out and negotiated.
         % @need traceability-problem
         % kind: source
         % priority: low
@@ -26,9 +26,9 @@ The review of related work (Section~\ref{sec:rw-gap}) leads to three problems:
         % @end
     \item \textbf{Weak links to sources and an unclear human role.}
         \term{\Gls{traceability}} is the ability to follow the history of a requirement from its origin to its later use, and back again~\cite[p.~97]{gotel1994traceability}.
-        In an empirical study involving more than 100 practitioners, Gotel and Finkelstein found that most problems attributed to poor \gls{traceability} stem from insufficient records of the origin and development of a requirement before its inclusion in the \gls{specification}~\cite[p.~94]{gotel1994traceability}.
-        When requirements are delivered only as a document, without links back to the statements and sources that motivated them, they cannot be checked against their origin.
-        As for the role of people, it is unclear at which points of an automated process a person should review it.
+        In empirical studies involving more than 100 practitioners, Gotel and Finkelstein found that most problems attributed to poor \gls{traceability} stem from insufficient records of the origin and development of a requirement before its inclusion in the \gls{specification}~\cite[pp.~94, 97]{gotel1994traceability}.
+        When requirements are delivered only as a document, without links back to the statements and sources that motivated them, they are hard to check against their origin.
+        As for the role of people, this project treats as an open question at which points of an automated process a person should review it (Section~\ref{sec:research-questions}).
 \end{itemize}
 
 \subsection{Research Questions}
