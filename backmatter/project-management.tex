@@ -6,7 +6,7 @@ It first gives an overview of the work areas and of the sprints, and then the lo
 
 We planned the work in Jira, a tool for tracking the tasks of a team, in sprints of about two weeks.
 A sprint is a fixed period in which a team completes a set of tasks chosen at its start.
-Each task in Jira has a key such as \texttt{DNA-11} and can be split into subtasks, each assigned to one member.
+A task in Jira can be split into subtasks, each assigned to one member.
 Sprints 1 to 3, from 22 August to 13 October 2026, are recorded in Jira.
 For the weeks after 13 October, Jira holds only the checking and the submission of the report, because we then tracked the work in the pull requests of the two repositories, one for the system and one for this report.
 The log of sprints 4 to 7 is therefore rebuilt from the changes merged into these repositories, grouped in sprints of two weeks.
@@ -92,59 +92,59 @@ Table~\ref{tab:apx-sprints} gives the dates and the goal of each sprint.
 \label{apx:pm-log}
 
 Table~\ref{tab:apx-log} lists the work of each sprint, whose dates are given in Table~\ref{tab:apx-sprints}.
-Each row gathers the tasks of one member in one area, and the last column gives the numbers of the Jira keys of these tasks, without their prefix \texttt{DNA}; a dash marks tasks rebuilt from the repositories.
+Each row gathers the tasks of one member in one area.
 Routine changes, such as refactoring and changes of the tooling, are left out.
 The checking and the submission of the report were still open on 7 December 2026.
 
 \begingroup\setstretch{1.15}
-\begin{longtable}{|p{0.075\linewidth}|>{\raggedright\arraybackslash}p{0.16\linewidth}|>{\raggedright\arraybackslash}p{0.12\linewidth}|>{\raggedright\arraybackslash}p{0.445\linewidth}|>{\raggedright\arraybackslash}p{0.08\linewidth}|}
+\begin{longtable}{|p{0.075\linewidth}|>{\raggedright\arraybackslash}p{0.17\linewidth}|>{\raggedright\arraybackslash}p{0.13\linewidth}|>{\raggedright\arraybackslash}p{0.53\linewidth}|}
     \caption{Implementation log of the specialized project.}
     \label{tab:apx-log} \\
     \hline
-    \textbf{Sprint} & \textbf{Member} & \textbf{Area} & \textbf{Tasks} & \textbf{Jira keys} \\
+    \textbf{Sprint} & \textbf{Member} & \textbf{Area} & \textbf{Tasks} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{Sprint} & \textbf{Member} & \textbf{Area} & \textbf{Tasks} & \textbf{Jira keys} \\
+    \textbf{Sprint} & \textbf{Member} & \textbf{Area} & \textbf{Tasks} \\
     \hline
     \endhead
     \hline
     \endfoot
     \endlastfoot
-    1 & \membernhi{} & Research & Analysis of VibeIntent and \gls{quare}; search on synthetic users and synthetic customers; further multi-agent studies in requirements engineering (iReDev) & 15--18, 24 \\ \cline{2-5}
-    & \memberduy{} & Research & Analysis of \gls{llmrei} and Elicitron; search on requirements elicitation and on personas & 11, 13, 20, 21 \\ \cline{2-5}
-    & \memberai{} & Research & Analysis of \gls{mare} and of \gls{gpt}-powered interview scripts; search on multi-agent systems for requirements engineering & 12, 14, 19 \\ \cline{2-5}
-    & Team & Research & Research gap and research story & 23 \\ \hline
-    2 & \membernhi{} & Research & Review of \gls{quare}, VibeIntent, iReDev, Multi-Agent-as-Judge, a study of \gls{llm} performance in requirement generation and a study of prompt-based \glspl{llm} for requirements classification; study of MetaGPT and CrewAI & 30, 33, 35, 36, 41, 45, 50, 53 \\ \cline{2-5}
-    & \membernhi{} & Report & Background: requirements engineering & 28 \\ \cline{2-5}
-    & \memberduy{} & Research & Review of \gls{llmrei}, Elicitron, PersonaGym, a comparison of \glspl{llm} and human experts, a case study of extracting \gls{gdpr} requirements and a study of \gls{llm}-generated personas; study of TinyTroupe and LangGraph & 32, 37, 42, 44, 46, 47, 49, 52 \\ \cline{2-5}
-    & \memberduy{} & Report & Background: personas & 29 \\ \cline{2-5}
-    & \memberai{} & Research & Review of \gls{mare}, \gls{gpt}-powered interview scripts, Social Agents, a study of realistic user personas and a study of training people to use \glspl{llm} from requirements; study of AutoGen and CAMEL-AI & 31, 34, 38, 40, 43, 51, 54 \\ \cline{2-5}
-    & \memberai{} & Report & Related work & 55 \\ \hline
-    3 & \membernhi{} & Design & Logical view of the architecture; \gls{api} design; user journey and screen map; display and control of the workflow & 67, 69, 71, 73 \\ \cline{2-5}
-    & \membernhi{} & Web app & Skeleton of the web app with the component library, the chat shell and the test tooling & -- \\ \cline{2-5}
-    & \memberduy{} & Backend and agents & First agent workflow: repository and skeleton, state and data models, agents, order of work between them, saved states and sessions, points where a person reviews the work, logging, tests and demonstration & 60--66 \\ \cline{2-5}
-    & \memberai{} & Research & Reproduction and evaluation of the implementations of earlier studies & 56 \\ \cline{2-5}
-    & \memberai{} & Design & Physical view of the architecture; database schema; chat and elicitation screens; workspace of the documents & 68, 70, 72, 74 \\ \cline{2-5}
-    & \memberai{} & Web app & Design system and user interface components & -- \\ \hline
-    4 & \membernhi{} & Web app & Workbench with activity bar, project workspace, tabs, top bar, status bar and command palette; division of the code into modules; workflow definition, document kinds and their content schemas; reading and changing documents and their items & -- \\ \cline{2-5}
-    & \memberduy{} & Web app & Simulated \gls{api} serving projects, threads and runs; idempotency key on the requests that start work & -- \\ \cline{2-5}
-    & \memberduy{} & Backend and agents & Backend application with persistence and run execution; prompts of the agent roles & -- \\ \cline{2-5}
-    & \memberai{} & Web app & Sign-in, registration and sessions; project list and project frame; exports of a project & -- \\ \hline
-    5 & \membernhi{} & Web app & Runs and run settings; review requests and their answers; outline and status of the documents in the side panel and in tabs; editing, browsing and restoring records with their links and history; activity of a project with its chat, panel and prompt & -- \\ \cline{2-5}
-    & \membernhi{} & Design & Changes of a document accepted only during a review & -- \\ \cline{2-5}
-    & \memberduy{} & Backend and agents & Backend behind the versioned \gls{api} contract; event log and streaming of the progress of a run; tests and continuous integration of the backend & -- \\ \cline{2-5}
-    & \memberai{} & Web app & Trace links, traceability views and Trace pages; threads and messages; run status and stop in the status bar; model catalog and model settings; profile, password, sessions and settings of the user; monthly usage and budget; documents drawn as layouts, conversations and profiles & -- \\ \cline{2-5}
-    & \memberai{} & Report & Drafts of the background and the related work & -- \\ \hline
-    6 & \membernhi{} & Web app & Phases of the work in time order; user and developer views; chat with the reader beside it and pages of the user view; two layouts of the desk; prompt with sources, dictation and a draft; commands of the assistant in the chat & -- \\ \cline{2-5}
-    & \membernhi{} & Design & Hints for the interface on kinds, personas and workflow acts; stakeholder types reduced to their word pattern & -- \\ \cline{2-5}
-    & \memberduy{} & Backend and agents & Questions asked before planning; search tool of the corpus builder; retry of a failed stage from its saved state; fixes of authorization, evidence quotes, item conflicts and the assumption loop; assistant that answers messages about the application; rework that is told what failed; deployment in containers & -- \\ \cline{2-5}
-    & \memberduy{} & Report & Alignment of the report with the system; workflow figure redrawn & -- \\ \cline{2-5}
-    & \memberai{} & Web app & Motion components and loading layouts; faces of the agents with their acts and motions; personas shown in blocks; design system shown in tabs & -- \\ \cline{2-5}
-    & \memberai{} & Report & Chapters laid out and written, with the bibliography and the prompts in the appendix; diagrams redrawn in \gls{uml}; demonstration run and its case study; review of the background and the related work & -- \\ \hline
-    7 & \membernhi{} & Report & Writing rules, front pages and styles; introduction; concept sections of the background; proposed approach; requirements analysis; system design & -- \\ \cline{2-5}
-    & \memberduy{} & Report & Check of the references of chapters 1 to 3; check of the system design against the system & -- \\ \cline{2-5}
-    & \memberai{} & Report & Evaluation plan and agent descriptions; restructuring after a comparison with earlier reports; trial and comparison of similar applications; plan for the next phase & -- \\ \cline{2-5}
-    & Team & Report & Checking and submission of the report (to do) & 83, 84 \\ \hline
+    1 & \membernhi{} & Research & Analysis of VibeIntent and \gls{quare}; search on synthetic users and synthetic customers; further multi-agent studies in requirements engineering (iReDev) \\ \cline{2-4}
+    & \memberduy{} & Research & Analysis of \gls{llmrei} and Elicitron; search on requirements elicitation and on personas \\ \cline{2-4}
+    & \memberai{} & Research & Analysis of \gls{mare} and of \gls{gpt}-powered interview scripts; search on multi-agent systems for requirements engineering \\ \cline{2-4}
+    & Team & Research & Research gap and research story \\ \hline
+    2 & \membernhi{} & Research & Review of \gls{quare}, VibeIntent, iReDev, Multi-Agent-as-Judge, a study of \gls{llm} performance in requirement generation and a study of prompt-based \glspl{llm} for requirements classification; study of MetaGPT and CrewAI \\ \cline{2-4}
+    & \membernhi{} & Report & Background: requirements engineering \\ \cline{2-4}
+    & \memberduy{} & Research & Review of \gls{llmrei}, Elicitron, PersonaGym, a comparison of \glspl{llm} and human experts, a case study of extracting \gls{gdpr} requirements and a study of \gls{llm}-generated personas; study of TinyTroupe and LangGraph \\ \cline{2-4}
+    & \memberduy{} & Report & Background: personas \\ \cline{2-4}
+    & \memberai{} & Research & Review of \gls{mare}, \gls{gpt}-powered interview scripts, Social Agents, a study of realistic user personas and a study of training people to use \glspl{llm} from requirements; study of AutoGen and CAMEL-AI \\ \cline{2-4}
+    & \memberai{} & Report & Related work \\ \hline
+    3 & \membernhi{} & Design & Logical view of the architecture; \gls{api} design; user journey and screen map; display and control of the workflow \\ \cline{2-4}
+    & \membernhi{} & Web app & Skeleton of the web app with the component library, the chat shell and the test tooling \\ \cline{2-4}
+    & \memberduy{} & Backend and agents & First agent workflow: repository and skeleton, state and data models, agents, order of work between them, saved states and sessions, points where a person reviews the work, logging, tests and demonstration \\ \cline{2-4}
+    & \memberai{} & Research & Reproduction and evaluation of the implementations of earlier studies \\ \cline{2-4}
+    & \memberai{} & Design & Physical view of the architecture; database schema; chat and elicitation screens; workspace of the documents \\ \cline{2-4}
+    & \memberai{} & Web app & Design system and user interface components \\ \hline
+    4 & \membernhi{} & Web app & Workbench with activity bar, project workspace, tabs, top bar, status bar and command palette; division of the code into modules; workflow definition, document kinds and their content schemas; reading and changing documents and their items \\ \cline{2-4}
+    & \memberduy{} & Web app & Simulated \gls{api} serving projects, threads and runs; idempotency key on the requests that start work \\ \cline{2-4}
+    & \memberduy{} & Backend and agents & Backend application with persistence and run execution; prompts of the agent roles \\ \cline{2-4}
+    & \memberai{} & Web app & Sign-in, registration and sessions; project list and project frame; exports of a project \\ \hline
+    5 & \membernhi{} & Web app & Runs and run settings; review requests and their answers; outline and status of the documents in the side panel and in tabs; editing, browsing and restoring records with their links and history; activity of a project with its chat, panel and prompt \\ \cline{2-4}
+    & \membernhi{} & Design & Changes of a document accepted only during a review \\ \cline{2-4}
+    & \memberduy{} & Backend and agents & Backend behind the versioned \gls{api} contract; event log and streaming of the progress of a run; tests and continuous integration of the backend \\ \cline{2-4}
+    & \memberai{} & Web app & Trace links, traceability views and Trace pages; threads and messages; run status and stop in the status bar; model catalog and model settings; profile, password, sessions and settings of the user; monthly usage and budget; documents drawn as layouts, conversations and profiles \\ \cline{2-4}
+    & \memberai{} & Report & Drafts of the background and the related work \\ \hline
+    6 & \membernhi{} & Web app & Phases of the work in time order; user and developer views; chat with the reader beside it and pages of the user view; two layouts of the desk; prompt with sources, dictation and a draft; commands of the assistant in the chat \\ \cline{2-4}
+    & \membernhi{} & Design & Hints for the interface on kinds, personas and workflow acts; stakeholder types reduced to their word pattern \\ \cline{2-4}
+    & \memberduy{} & Backend and agents & Questions asked before planning; search tool of the corpus builder; retry of a failed stage from its saved state; fixes of authorization, evidence quotes, item conflicts and the assumption loop; assistant that answers messages about the application; rework that is told what failed; deployment in containers \\ \cline{2-4}
+    & \memberduy{} & Report & Alignment of the report with the system; workflow figure redrawn \\ \cline{2-4}
+    & \memberai{} & Web app & Motion components and loading layouts; faces of the agents with their acts and motions; personas shown in blocks; design system shown in tabs \\ \cline{2-4}
+    & \memberai{} & Report & Chapters laid out and written, with the bibliography and the prompts in the appendix; diagrams redrawn in \gls{uml}; demonstration run and its case study; review of the background and the related work \\ \hline
+    7 & \membernhi{} & Report & Writing rules, front pages and styles; introduction; concept sections of the background; proposed approach; requirements analysis; system design \\ \cline{2-4}
+    & \memberduy{} & Report & Check of the references of chapters 1 to 3; check of the system design against the system \\ \cline{2-4}
+    & \memberai{} & Report & Evaluation plan and agent descriptions; restructuring after a comparison with earlier reports; trial and comparison of similar applications; plan for the next phase \\ \cline{2-4}
+    & Team & Report & Checking and submission of the report (to do) \\ \hline
 \end{longtable}
 \endgroup
