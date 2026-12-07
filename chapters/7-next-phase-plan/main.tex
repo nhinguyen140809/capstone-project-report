@@ -2,7 +2,7 @@
 \label{chap:next-phase}
 \textit{This chapter plans the capstone phase.
     It first plans the implementation: the further research, the quality of the results, the user interface, and the remaining features with the deployment, ordered in stages.
-It then plans the evaluation of the framework: its questions, the compared methods, the input and scenarios, the measures, the rubric, the human evaluation, the runs and their analysis, and the threats to validity.}
+It then plans the evaluation of the framework for both research questions: its questions, the compared methods, the input and scenarios, the measures, the rubric, the human evaluation, the runs and their analysis, the study of human involvement, and the threats to validity.}
 
 \input{chapters/7-next-phase-plan/implementation-plan}
 \input{chapters/7-next-phase-plan/evaluation-plan}
@@ -15,8 +15,10 @@ It uses the evaluation harness to improve the accuracy of the results step by st
 It also extends the user interface with a playground, a mascot, animated figures and voice conversation, completes the remaining features and deploys the production layout.
 The work plan orders these tasks in four stages, with the evaluation first.
 
-The evaluation answers six evaluation questions about coverage and diversity, grounding, quality, cost, stability and design choices.
+The evaluation answers both research questions.
+For the first, six evaluation questions cover coverage and diversity, grounding, quality, cost, stability and design choices.
 It compares \sysname{} with five baselines, from a single call of a model to three reimplemented multi-agent methods, and with variants of itself that remove the grounding or change the number of \glspl{persona} or of revision rounds.
 All methods receive the same input on eight scenarios and run three times through one evaluation harness.
 Their packages are scored with computed measures and with a rubric of 24 criteria, by an \gls{llm} judge on every run and by two people on 32 anonymized packages, whose agreement with the judge decides which scores are reported.
 The methods are compared per scenario with paired tests, corrected for the number of comparisons and reported with effect sizes.
+For the second, three evaluation questions measure the value and the effort of a review at each \gls{reviewpoint} and whether a simulated reviewer acts like a human expert, with runs reviewed by a script, by an \gls{llm} and by four experts.

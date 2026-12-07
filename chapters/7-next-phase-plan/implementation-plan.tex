@@ -11,9 +11,8 @@ The work on the user interface and on the remaining features does not depend on 
 \label{sec:impl-research}
 
 The second research question, \ref{rq:human-involvement}, asks at which stages of requirements elicitation and refinement human involvement is most valuable.
-To answer it, the study will compare runs that turn different sets of review checkpoints on.
-The reviews of these runs will be given in three ways: by a fixed script, by an \gls{llm} that simulates a reviewer, and by real people.
-A comparison of the results then shows which reviews change the requirements most for the time that they cost.
+To answer it, a study will compare runs of \sysname{} with different \glspl{reviewpoint} turned on, reviewed by a script, by an \gls{llm} that plays a reviewer and by human experts.
+Section~\ref{sec:eval-involvement} describes this study.
 
 The negotiation of conflicts between \glspl{persona} will also be strengthened.
 In the prototype, the \glspl{personaagent} do not debate with each other, and an analyst \gls{agent} records their conflicts instead.
@@ -44,16 +43,8 @@ The planned additions are:
         Users talk with the \glspl{agent} by voice, in addition to typing.
 \end{itemize}
 
-% @need interface-usability-measure
-% kind: decision
-% priority: medium
-% need: how the usability of these additions will be assessed, and with how many users
-% why: the plan says the interface helps users who are not specialists, which needs a measure
-% ask: Will the team run a usability test, for example with a questionnaire and a few tasks,
-%   and with how many users?
-% owner: team
-% @end
-Users will try the application, and their feedback will show whether these additions help them follow a run.
+Five users will try the application with a few tasks, such as starting a run and answering a \gls{reviewpoint}, and then fill in the System Usability Scale, a standard questionnaire of ten statements that gives a usability score from 0 to 100~\cite{lewis2018sus}.
+Their scores and comments will show whether these additions help them follow a run.
 
 \subsection{Remaining Features and Deployment}
 \label{sec:impl-deployment}
@@ -75,14 +66,8 @@ The prototype runs only in a development setup, with a single database file inst
 The production layout keeps one \gls{api} process, because the runs execute inside that process, so a restart stops the runs that are in a step.
 A user can retry such a run from its last completed step.
 
-% @need deployment-host
-% kind: decision
-% priority: medium
-% need: where the system will be deployed, and who operates the host
-% why: the plan names one Linux host, but not whose host it is or how users reach it
-% ask: Will the team deploy on a university server, a cloud host, or only for the demonstration?
-% owner: team
-% @end
+The containers will first run on a computer of the team for the demonstration and the usability test.
+When the supervisors advise it, the system will move to a server that the faculty or the supervisors provide.
 
 \section{Work Plan}
 \label{sec:work-plan}
@@ -124,7 +109,7 @@ Table~\ref{tab:work-division} divides this work among the three members of the t
         \hline
         \membernhi{} (frontend and user interface) & Playground, mascot, animated figures and voice conversation; screens for project members, comments, notifications and provider credentials; export to \gls{pdf} and Microsoft Word in the interface & Tool that anonymizes the results that people rate; the two rating templates; usability test with users; chapters on the interface and the frontend \\
         \hline
-        \memberduy{} (backend and architecture) & Connection of \sysname{} to the evaluation harness; the version without grounding; debate rounds between the \glspl{personaagent}; the \gls{api} and storage of the remaining features, tracing and the export files; production deployment & Runs of every compared method and of the versions of \sysname{}, with their cost; runs with different sets of checkpoints for the second research question; chapters on the system design, the backend and the deployment \\
+        \memberduy{} (backend and architecture) & Connection of \sysname{} to the evaluation harness; the version without grounding; debate rounds between the \glspl{personaagent}; the \gls{api} and storage of the remaining features, tracing and the export files; production deployment & Runs of every compared method and of the versions of \sysname{}, with their cost; runs with different \glspl{reviewpoint} for the second research question; chapters on the system design, the backend and the deployment \\
         \hline
         \memberai{} (research and evaluation) & The \gls{llm} judge with the rubric; removal of the expected \gls{stakeholder} types from the input of the methods & Scenarios, raters, calibration and assignment of the human evaluation; computed measures and statistical analysis; design and analysis of the study of the second research question; questionnaire of the usability test; introduction, background, evaluation and conclusion of the thesis \\
         \hline
@@ -137,15 +122,6 @@ Every other bar is one piece of work, colored after the member who leads it: blu
 Stage 3 starts in week 4, because the work on the interface does not depend on the evaluation and runs alongside it, while the study of human involvement and the debate rounds wait for the evaluation results in week 9.
 The thesis is written from week 10, so that the deployment and the usability test of the last weeks can still be added to it.
 
-% @need work-plan-weeks
-% kind: decision
-% priority: medium
-% need: the weeks of each piece of work, agreed with the supervisors
-% why: the figure shows a proposed schedule, and the text must not present it as agreed
-% ask: Do the supervisors agree with these weeks, and does the semester have sixteen weeks?
-% suggest: keep the figure as the proposed schedule and update it in the thesis
-% owner: team
-% @end
 \begin{figure}[H]
     \centering
     \diagram{next-phase-plan/work-plan-gantt.pdf}
