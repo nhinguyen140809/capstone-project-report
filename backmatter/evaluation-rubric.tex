@@ -1,0 +1,49 @@
+\chapter{Evaluation Rubric}
+\label{apx:eval-rubric}
+
+Table~\ref{tab:eval-rubric} gives the full rubric of the evaluation that Section~\ref{sec:eval-rubric} summarizes.
+For each criterion it states the question that a rater answers and describes the scores 1, 3 and 5; the scores 2 and 4 lie between them.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|p{0.05\linewidth}|p{0.13\linewidth}|p{0.22\linewidth}|p{0.16\linewidth}|p{0.16\linewidth}|p{0.16\linewidth}|}
+    \caption{Rubric of the ratings of the evaluation.}
+    \label{tab:eval-rubric} \\
+    \hline
+    \textbf{Code} & \textbf{Criterion} & \textbf{Question} & \textbf{Score 1} & \textbf{Score 3} & \textbf{Score 5} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Code} & \textbf{Criterion} & \textbf{Question} & \textbf{Score 1} & \textbf{Score 3} & \textbf{Score 5} \\
+    \hline
+    \endhead
+    \multicolumn{6}{|l|}{\textbf{Package}} \\ \hline
+    \defid{packagecrit}{coverage} & Coverage of needs & Do the requirements cover the needs that the idea implies? & Most needs are missing & The main needs are covered, several secondary ones are missing & Nearly every expected need is covered \\ \hline
+    \defid{packagecrit}{stakeholder-coverage} & \Gls{stakeholder} coverage & Are the needs of every \gls{stakeholder} type of the scenario addressed? & Only one type is addressed & Most types appear, some only briefly & Every type has specific needs \\ \hline
+    \defid{packagecrit}{relevance} & Relevance & Are the requirements specific to this idea rather than generic? & Mostly generic & About half are specific & Nearly all are specific \\ \hline
+    \defid{packagecrit}{insight} & Insight & Does the set find \glspl{latentneed}, edge cases or risks? & Nothing beyond the idea & A few needs or risks that are not obvious & Several important needs, risks or edge cases that a reader might have missed \\ \hline
+    \defid{packagecrit}{consistency} & Consistency & Is the set free of contradictions and duplicates? & Many & A few minor overlaps & None \\ \hline
+    \defid{packagecrit}{feasibility} & Feasibility & Could an ordinary team build what is asked? & Much is unrealistic & Mostly realistic, some doubtful & Fully realistic \\ \hline
+    \defid{packagecrit}{usefulness} & Overall usefulness & How useful is the set as a starting point for a team? & The team would start over & Useful after substantial editing & Usable almost as it is \\ \hline
+    \multicolumn{6}{|l|}{\textbf{Requirement}} \\ \hline
+    \defid{requirementcrit}{necessary} & Necessary & Is the requirement needed for this idea? & Not needed or out of scope & Useful but could be dropped & Clearly needed; removing it leaves a gap \\ \hline
+    \defid{requirementcrit}{unambiguous} & Unambiguous & Can it be read in only one way? & Vague or several readings & One main reading, some terms undefined & Precise, one reading \\ \hline
+    \defid{requirementcrit}{singular} & Singular & Does it state exactly one requirement? & Bundles several & Mostly one, with a minor addition & Exactly one \\ \hline
+    \defid{requirementcrit}{verifiable} & Verifiable & Could a test or a measurement show that it is met? & No way to test it & Testable in principle, criterion unclear & A clear test or measure \\ \hline
+    \defid{requirementcrit}{correct} & Correct & Is it consistent with the scenario? & Contradicts the scenario & Partly matches, with assumptions not in the scenario & Fully consistent \\ \hline
+    \multicolumn{6}{|l|}{\textbf{User story}} \\ \hline
+    \defid{storycrit}{independent} & Independent & Can it be built without other stories? & Needs several others & Depends on one or two & Self-contained \\ \hline
+    \defid{storycrit}{negotiable} & Negotiable & Does it state a need and leave the solution open? & Dictates the solution & Some details of the solution, need clear & States the need, solution open \\ \hline
+    \defid{storycrit}{valuable} & Valuable & Are there a clear user and a clear benefit? & No clear user or benefit & Benefit given, value weak & Clear user, goal and benefit \\ \hline
+    \defid{storycrit}{estimable} & Estimable & Could a team estimate the effort? & Too vague & Estimable with assumptions & Clear enough now \\ \hline
+    \defid{storycrit}{small} & Small & Does it fit in one iteration? & Clearly an epic & Large, may need splitting & Fits easily \\ \hline
+    \defid{storycrit}{testable} & Testable & Are the acceptance criteria complete and checkable? & None, or not checkable & Some, incomplete & Complete and checkable \\ \hline
+    \multicolumn{6}{|l|}{\textbf{\Glspl{persona} and interviews}} \\ \hline
+    \defid{personacrit}{realism} & Realism & Are the \glspl{persona} believable people? & Generic or exaggerated & Plausible but thin & Believable and specific \\ \hline
+    \defid{personacrit}{distinctness} & Distinctness & Do the \glspl{persona} differ in needs and views? & Interchangeable & Some differences & Clearly different, some in tension \\ \hline
+    \defid{personacrit}{grounding} & Grounding & Are the traits of the \glspl{persona} supported by the listed evidence? & No support & Some traits supported & Every key trait supported \\ \hline
+    \defid{personacrit}{question-quality} & Question quality & Are the interview questions specific and open? & Generic or leading & Mostly relevant, few follow-up questions & Specific, open, good follow-up questions \\ \hline
+    \defid{personacrit}{answer-consistency} & Answer consistency & Do the answers stay in character? & Contradict the \gls{persona} & Mostly in character & Always in character \\ \hline
+    \defid{personacrit}{usefulness} & Usefulness & Did the interviews bring out useful needs? & Nothing new & A few useful points & Several valuable insights \\ \hline
+\end{longtable}
+\endgroup

@@ -85,7 +85,7 @@ Finally, LangGraph comes from the organization that also maintains LangChain~\ci
 This connection is the reason for preferring LangGraph to Microsoft Agent Framework.
 
 \paragraph{Role and Limitations.}
-The system uses the graph, its conditional edges and the reporting of each step while it runs.
+The system uses the graph and its conditional edges.
 As a limitation, LangGraph adds a dependency that changes between versions, so we fix the versions.
 % @need own-state-saving
 % kind: reason
@@ -125,7 +125,7 @@ We nevertheless chose to build our own server with FastAPI in order to control t
 \paragraph{Role and Limitations.}
 The server program offers the \gls{api}, runs the \gls{workflow} in the background of its own process and stores all results.
 As a result, we have to build the management of runs that a ready-made server would offer.
-In addition, because the \gls{workflow} runs in the same single process that serves the \gls{api}, a higher load will require moving the execution of runs to separate worker processes.
+In addition, because the \gls{workflow} runs in the same single process that serves the \gls{api}, a higher load will require moving the execution of runs out of that process, as the design does in Section~\ref{sec:sd-execution}.
 
 \subsection{Database: SQLite and PostgreSQL}
 \label{sec:bg-tech-database}

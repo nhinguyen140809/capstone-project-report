@@ -1,0 +1,41 @@
+@startuml
+!include ../../../styles/sequence.puml
+participant ":Web app" as web
+participant ":API%n()application" as api
+participant ":Database" as db
+participant ":Worker" as run
+
+web -> api : send a message
+activate api
+api -> db : store the message%n()and the run
+api -->> web : the run, queued
+deactivate api
+web ->> api : open the stream
+activate api
+par executing
+    activate run
+    run -> db : claim the run%n()conditionally
+    loop each step
+        par
+            run -> db : write the events%n()of the step
+        else
+            loop at intervals
+                run -> db : refresh the%n()heartbeat
+            end
+        end
+        run -> db : save results and%n()state in one%n()transaction
+    end
+    deactivate run
+else following
+    loop while the stream is open
+        api -> db : read new%n()events
+        db -->> api : events
+        api ->> web : events
+    end
+end
+deactivate api
+opt connection lost
+    web -> api : resume from%n()the last event
+    api -->> web : the missed%n()events
+end
+@enduml

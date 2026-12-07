@@ -1,0 +1,73 @@
+<mxfile>
+  <diagram id="comment-lifecycle" name="comment-lifecycle">
+    <mxGraphModel grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="start" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="157" y="0" width="14" height="14" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="not-resolved" value="Not resolved" style="swimlane;rounded=1;arcSize=8;html=1;startSize=26;collapsible=0;align=left;spacingLeft=10;fillColor=none;swimlaneFillColor=none;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="60" width="480" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="inner-start" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="not-resolved">
+          <mxGeometry x="42" y="40" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="open" value="Open" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="not-resolved">
+          <mxGeometry x="14" y="100" width="70" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="pending" value="Pending" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="not-resolved">
+          <mxGeometry x="205" y="100" width="70" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="addressed" value="Addressed" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="not-resolved">
+          <mxGeometry x="396" y="100" width="70" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="resolved" value="Resolved" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="310" width="70" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="36" y="320" width="26" height="26" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="t-add" value="comment added" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.34;entryY=0;" edge="1" parent="1" source="start" target="not-resolved">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-initial" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="inner-start" target="open">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-pending" value="address requested or&lt;br&gt;failed run retried" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.25;entryX=0;entryY=0.25;" edge="1" parent="1" source="open" target="pending">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-unanswered" value="run ends before&lt;br&gt;the step answers" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=top;labelBackgroundColor=none;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" edge="1" parent="1" source="pending" target="open">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-answered" value="step answers" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="pending" target="addressed">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-reopen-addressed" value="reopen" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.8;entryY=0;" edge="1" parent="1" source="addressed" target="open">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="431" y="122"/>
+              <mxPoint x="70" y="122"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t-resolve" value="resolve" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=right;spacingRight=6;labelBackgroundColor=none;exitX=0.72;exitY=1;entryX=0.214;entryY=0;" edge="1" parent="1" source="not-resolved" target="resolved">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-reopen-resolved" value="reopen" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;exitX=0.786;exitY=0;entryX=0.8;entryY=1;" edge="1" parent="1" source="resolved" target="not-resolved">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-delete" value="delete [no step&lt;br&gt;has answered]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="open" target="end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-delete-pending" value="delete [no step&lt;br&gt;has answered]" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="pending" target="end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

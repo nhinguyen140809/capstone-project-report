@@ -220,7 +220,7 @@ Sequence diagram được viết bằng PlantUML, database diagram được vi�
 - DBML: `scripts/build.py` render file `.dbml` giống file `.puml`. Layout do renderer tự sắp từ trái sang phải; dấu `?` của quan hệ optional không được vẽ (cột không có `(!)` đã thể hiện điều đó), note không được vẽ và màu trong source bị thay bằng màu xám. Toàn bộ schema không vừa một trang, do đó mỗi file chỉ chứa một số bảng và các cột mà phần chữ cần đến.
 - draw.io: export bằng `drawio -x -f pdf --crop -o <file>.pdf <file>.drawio`.
 - `python3 scripts/diagrams.py --check <file>.drawio` check riêng một file draw.io; `python3 scripts/diagrams.py --force` render lại toàn bộ file `.puml` và `.dbml`.
-- Trong LaTeX, mọi diagram được include bằng `\diagram{<chapter name>/<name>.pdf}`. Macro này dùng một scale chung nên chữ của mọi diagram có cùng cỡ khi in (khoảng 10 pt); không đặt `width` cho diagram. Diagram quá khổ cần được tách thành nhiều hình.
+- Trong LaTeX, mọi diagram được include bằng `\diagram{<chapter name>/<name>.pdf}`. Macro này dùng một scale chung nên chữ của mọi diagram có cùng cỡ khi in (khoảng 9 pt); không đặt `width` cho diagram. Diagram quá khổ cần được tách thành nhiều hình.
 
 ## Glossary
 
@@ -286,7 +286,7 @@ python3 scripts/check.py --uses "intent router"   # liệt kê nơi một term x
 
 | Check | Nội dung |
 |---|---|
-| `terms` | Term được dùng trước chỗ định nghĩa bằng `\term{...}` |
+| `terms` | Term được dùng trước chỗ định nghĩa bằng `\term{...}`; bỏ qua các file không phải nội dung của report (bìa, trang chữ ký, lời cam đoan, lời cảm ơn) trong `terms` của `scripts/config/tools.json` |
 | `identifiers` | ID (FR, NFR, UC, RQ, EQ) gõ tay thay vì dùng `\defid` và `\ref` |
 | `abbreviations` | Chữ viết tắt có trong glossary nhưng được gõ tay thay vì dùng `\gls` (chỉ cảnh báo) |
 | `undeclared` | Chữ viết tắt được gõ tay mà `glossary.tex` chưa khai báo: từ có ít nhất hai chữ in hoa và không có hai chữ thường liền nhau. Mỗi chữ báo một lần ở nơi xuất hiện đầu tiên; bỏ qua code, công thức và các file, chữ nằm trong `undeclared_abbreviations` của `scripts/config/tools.json` (chỉ cảnh báo) |
