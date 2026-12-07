@@ -32,6 +32,10 @@ is not a specialist in any field of computer science, including AI and requireme
 engineering. Such a reader must be able to read the report from the first page to the last
 without looking anything up.
 
+UML is the one exception: assume that the reader knows it. Next to a diagram, say what the diagram
+shows and what to notice, not what its symbols mean. Labels and guards inside a diagram must still be
+clear on their own.
+
 ## How to explain
 
 Headings say what each part is about, a definition comes before its details, and steps follow
@@ -50,6 +54,8 @@ up. Chapters may differ in layout to fit their content, so the orders below are 
   abstract and the introduction. Where a passage depends on a term defined far earlier, remind
   the reader of its meaning in a few words.
 - **One name per concept.** Do not vary the name of a thing for style.
+- **User and end user.** A "user" is a person who works with the system of this project. A person who
+  will use the product whose requirements are being written is an "end user".
 - Start a sentence from what the reader already knows and end it with what is new.
 - One idea per paragraph, announced by its first sentence.
 - Follow an abstract statement with a concrete example. Reuse one running example across the
@@ -79,10 +85,10 @@ up. Chapters may differ in layout to fit their content, so the orders below are 
 ## Truth and sources
 
 - **Design is not implementation.** The requirements and design chapters present the complete,
-  consistent target design, including what the next phase will build, and state which parts the
-  current prototype implements (for example a status column). The implementation chapter, the
-  demonstration and the results describe only what exists. Planned work is written as planned,
-  never as done.
+  consistent target design, including what the next phase will build, without status marks. The
+  lead-in of the requirements chapter says once that the implementation chapter states which
+  requirements the prototype meets. The implementation chapter, the demonstration and the results
+  describe only what exists. Planned work is written as planned, never as done.
 - Report only results that were measured. Facts about the system come from its source
   repository and real runs; when they cannot be checked, ask the user.
 - **No fabricated citations.** Add an entry to `refs.bib` only after checking its title,
@@ -175,7 +181,7 @@ Keep both even though general writing advice treats them as repetition.
 
 - Table captions go above, figure captions below. Write `\caption{...}` only; number by
   chapter. A table outside the chapters is numbered `0.x`.
-- The label (`Figure 4.1:`) is bold. Set that once in `styles/floats.tex` with
+- The label (`Figure 4.1:`) is bold. Set that once in `styles/preamble/setup/floats.tex` with
   `\captionsetup`, never with `\textbf` in a caption.
 - Refer to every figure and table in the text and say why it is there and what to notice.
 - A table speaks for itself: do not explain it row by row.
@@ -184,11 +190,12 @@ Keep both even though general writing advice treats them as repetition.
 - Refer to figures, tables, sections and formulas with `\ref` or `\eqref`; never type their
   numbers. The same holds for requirements, use cases and research questions: create them with
   `\defid{<fr|nfr|uc|rq|evq>}{<key>}` and cite them with `\ref{<type>:<key>}`. A new kind of
-  identifier is declared with `\newidentifier` in `styles/report-macros.tex`.
-- On the printed A4 page, after scaling, text inside a figure is **at least 9 pt, ideally
-  10 pt**, and any other small text, such as a table or listing, is at least 8 pt. If a figure
-  does not fit, split it or use a landscape page. This includes ER and class diagrams. Report
-  figures may differ from presentation slides.
+  identifier is declared with `\newidentifier` in `styles/preamble/macros/identifiers.tex`.
+- On the printed A4 page, after scaling, text inside a figure is **at least 9 pt**, and any
+  other small text, such as a table or listing, is at least 8 pt. `\diagram` applies one scale
+  to every figure, which prints its text at about 9 pt. If a figure does not fit, split it or
+  use a landscape page. This includes ER and class diagrams. Report figures may differ from
+  presentation slides.
 - Number every displayed formula, explain every symbol next to it, and refer back with
   `\eqref` instead of repeating a formula.
 - Code, commands and file names use a monospace font (`\texttt`, listings); prose does not.
@@ -198,7 +205,7 @@ Keep both even though general writing advice treats them as repetition.
   Mark the sentence that defines a glossary term with `\term{\gls{key}}`.
   `python3 scripts/check.py undeclared` lists the abbreviations that have no entry. A word it
   reports that needs none, such as a product name in capitals, goes into
-  `undeclared_abbreviations` in `scripts/tools.json`.
+  `undeclared_abbreviations` in `scripts/config/tools.json`.
 - `\gls` is the default. `\acrshort{key}` prints only the short form and does not count as the
   first use, so a later `\gls` still prints the long form. Use it only where that long form
   would be lost or in the way:
@@ -250,20 +257,20 @@ Run these from the repository root. README.md describes them in detail, in Vietn
 
 | Task | Command |
 |---|---|
-| Install the tools, once per machine and after a list in `scripts/` changes | `python3 scripts/setup_tools.py` (`--no-tex` skips the TeX packages) |
+| Install the tools, once per machine and after a list in `scripts/config/` changes | `python3 scripts/setup_tools.py` (`--no-tex` skips the TeX packages) |
 | Build `main.pdf` | `python3 scripts/build.py` (`clean` removes the output; `watch` never ends, so leave it to the user) |
 | Run every check, or some | `python3 scripts/check.py`, `python3 scripts/check.py terms diagrams` (`--help` describes each one) |
 | See where a term appears, in reading order | `python3 scripts/check.py --uses "<term>"` |
 | List broken and waiting notes, or show them in full | `python3 scripts/check.py notes open`, `python3 scripts/check.py --notes` |
 | Format `.tex` and `.bib` files | `python3 scripts/format_latex.py <files>` (`--check` changes nothing; `--all` rewrites many files and conflicts with other branches, so only when asked) |
 | Render PlantUML and DBML diagrams | `python3 scripts/diagrams.py` (`--force` renders all of them) |
-| Check one draw.io file | `python3 scripts/check_drawio.py <file>.drawio` |
+| Check one draw.io file | `python3 scripts/diagrams.py --check <file>.drawio` |
 | After changing a script | `.venv/bin/python -m ruff format scripts`, `.venv/bin/python -m ruff check scripts`, `.venv/bin/python -m unittest discover -s scripts/tests -t scripts` |
 
 A line that the formatter must leave alone ends with `% tex-fmt: skip`; a block goes between
 `% tex-fmt: off` and `% tex-fmt: on`. Do not write `\begin{verbatim}` inside a comment: tex-fmt
 then stops indenting the rest of the file. Word lists, warning-only checks and the fields of notes are
-set in `scripts/tools.json`, spelling exceptions in `.codespellrc`. Change them only when a
+set in `scripts/config/tools.json`, spelling exceptions in `.codespellrc`. Change them only when a
 finding is wrong, never just to make a check pass, and tell the user.
 
 ## Before finishing a change

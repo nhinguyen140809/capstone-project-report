@@ -1,0 +1,248 @@
+<mxfile>
+  <diagram id="run-execution-classes" name="run-execution-classes">
+    <mxGraphModel grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="runs-package" value="Runs" style="shape=folder;whiteSpace=wrap;html=1;container=1;collapsible=0;tabWidth=50;tabHeight=24;tabPosition=left;align=left;verticalAlign=top;spacingLeft=6;spacingTop=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="520" height="458" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="run-service" value="Run Service" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="runs-package">
+          <mxGeometry x="10" y="34" width="140" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-service-start" value="+ start(message)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run-service">
+          <mxGeometry y="24" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-service-cancel" value="+ cancel(run)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run-service">
+          <mxGeometry y="44" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-service-retry" value="+ retry(run)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run-service">
+          <mxGeometry y="64" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-service-answer" value="+ answer(run, choice)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run-service">
+          <mxGeometry y="84" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="run" value="Run" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="runs-package">
+          <mxGeometry x="200" y="34" width="120" height="236" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-status" value="- status" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run">
+          <mxGeometry y="24" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-restarts" value="- restart count" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run">
+          <mxGeometry y="44" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-settings" value="- settings" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run">
+          <mxGeometry y="64" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-cost" value="- cost" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run">
+          <mxGeometry y="84" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="run">
+          <mxGeometry y="104" width="120" height="6" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-claim-op" value="+ claim(worker)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run">
+          <mxGeometry y="110" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-interrupt" value="+ interrupt()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run">
+          <mxGeometry y="130" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-requeue" value="+ requeue()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run">
+          <mxGeometry y="150" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-succeed" value="+ succeed()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run">
+          <mxGeometry y="170" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-fail" value="+ fail(code)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run">
+          <mxGeometry y="190" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-cancel-op" value="+ cancel()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run">
+          <mxGeometry y="210" width="120" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="claim" value="Claim" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="runs-package">
+          <mxGeometry x="370" y="65" width="140" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="claim-worker" value="- worker" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="claim">
+          <mxGeometry y="24" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="claim-restarts" value="- restart count" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="claim">
+          <mxGeometry y="44" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="run-queue" value="Run Queue" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="runs-package">
+          <mxGeometry x="190" y="290" width="140" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="submission" value="&#171;interface&#187;&lt;br&gt;&lt;b&gt;Run Submission&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="runs-package">
+          <mxGeometry x="10" y="346" width="140" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="submission-ops" value="+ enqueue(run)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="submission">
+          <mxGeometry y="36" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="claiming" value="&#171;interface&#187;&lt;br&gt;&lt;b&gt;Run Claiming&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="runs-package">
+          <mxGeometry x="190" y="346" width="140" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="claiming-claim" value="+ claim(worker)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="claiming">
+          <mxGeometry y="36" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="claiming-heartbeat" value="+ heartbeat(claim)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="claiming">
+          <mxGeometry y="56" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="claiming-complete" value="+ complete(claim)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="claiming">
+          <mxGeometry y="76" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="recovery" value="&#171;interface&#187;&lt;br&gt;&lt;b&gt;Run Recovery&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="runs-package">
+          <mxGeometry x="370" y="346" width="140" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="recovery-ops" value="+ requeue(timeout)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="recovery">
+          <mxGeometry y="36" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="worker" value="Worker" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="190" y="478" width="140" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker-attrs" value="- capacity" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="worker">
+          <mxGeometry y="24" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="worker">
+          <mxGeometry y="44" width="140" height="6" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker-ops" value="+ serve()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="worker">
+          <mxGeometry y="50" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sweeper" value="Stuck Run Sweeper" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="478" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="sweeper-ops" value="+ sweep()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="sweeper">
+          <mxGeometry y="24" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="run-execution" value="Run Execution" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="190" y="574" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="run-execution-ops" value="+ execute(run)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="run-execution">
+          <mxGeometry y="24" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="walker" value="&#171;interface&#187;&lt;br&gt;&lt;b&gt;Workflow Walker&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="562" width="130" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="walker-ops" value="+ walk(definition,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;state, execute)" style="text;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="walker">
+          <mxGeometry y="36" width="130" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="graph-walker" value="Graph Walker" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="668" width="120" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step-execution" value="Step Execution" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="574" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="step-execution-ops" value="+ execute(step, state)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="step-execution">
+          <mxGeometry y="24" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step-guard" value="&#171;interface&#187;&lt;br&gt;&lt;b&gt;Step Guard&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="660" width="110" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="step-guard-ops" value="+ check(run)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="step-guard">
+          <mxGeometry y="36" width="110" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="state-store" value="&#171;interface&#187;&lt;br&gt;&lt;b&gt;Run State Store&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="135" y="644" width="250" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="state-store-commit" value="+ commit_step(claim, result)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="state-store">
+          <mxGeometry y="36" width="250" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="state-store-append" value="+ append_event(claim, event)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="state-store">
+          <mxGeometry y="56" width="250" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="state-store-load" value="+ load(run)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="state-store">
+          <mxGeometry y="76" width="250" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="database-store" value="Database State Store" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="115" y="766" width="140" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="memory-store" value="Memory State Store" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="275" y="766" width="140" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d-service-run" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.23;" edge="1" parent="1" source="run-service" target="run">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-service-submission" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=0.3;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="run-service" target="submission">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a-run-claim" value="held by" style="endArrow=none;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.281;entryX=0;entryY=0.5;" edge="1" parent="1" source="run" target="claim">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-run-claim-s" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-run-claim">
+          <mxGeometry x="-0.7" relative="1" as="geometry"><mxPoint y="12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="a-run-claim-t" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" connectable="0" parent="a-run-claim">
+          <mxGeometry x="0.6" relative="1" as="geometry"><mxPoint y="12" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="r-queue-claiming" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="run-queue" target="claiming">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-queue-submission" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;exitX=0;exitY=0.5;entryX=0.75;entryY=0;" edge="1" parent="1" source="run-queue" target="submission">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="115" y="308"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-queue-recovery" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="run-queue" target="recovery">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="308"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="d-sweeper-recovery" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="sweeper" target="recovery">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-worker-claiming" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="worker" target="claiming">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-worker-execution" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="worker" target="run-execution">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-execution-walker" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.474;" edge="1" parent="1" source="run-execution" target="walker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-graph-walker" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.4615;entryY=1;" edge="1" parent="1" source="graph-walker" target="walker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-execution-step" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="run-execution" target="step-execution">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-step-guard" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=0.607;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-execution" target="step-guard">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-step-store" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=0.057;exitY=1;entryX=0.972;entryY=0;" edge="1" parent="1" source="step-execution" target="state-store">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-execution-store" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="run-execution" target="state-store">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-database-store" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.2;entryY=1;" edge="1" parent="1" source="database-store" target="state-store">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-memory-store" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.84;entryY=1;" edge="1" parent="1" source="memory-store" target="state-store">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

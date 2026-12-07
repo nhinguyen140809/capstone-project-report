@@ -47,17 +47,22 @@ requirements engineering agents, and the README. A term marked "to confirm" was 
 | checkpoint, interrupt | A point where the run pauses so that the user reviews a result and answers | review point | a point where the run stops until the user has reviewed a result |
 | rework, iteration | A repeat of earlier steps after the user's feedback or after a failed check; a round has a number | revision round | a repeat of earlier steps to correct a result |
 | artifact | A stored document of one kind (plan, personas, specification, backlog, ...), made of items | artifact | a document or diagram that is produced during requirements engineering, such as a requirements specification |
-| item | One entry inside an artifact, such as a requirement, a persona or a user story | item | one entry of an artifact, such as a requirement |
+| item | One entry inside an artifact, such as a requirement, a persona or a user story | entry | one element of an artifact, such as a requirement |
 | trace link | A typed link between two items, such as an item and the item it is derived from | trace link | a link that records where an item comes from |
-| `derived_from`, `grounded_in` | The fields that hold such links, to items and to quoted passages | link to its source | a link from an item to what it was made from |
+| `derived_from`, `grounded_in` | The fields that hold such links, to items and to quoted passages | link to its source | a link from an entry to what it was made from |
 | corpus | The set of documents that the personas are built on | document set | the documents that the personas are based on |
-| evidence, observation | A statement about a stakeholder, kept with a word-for-word quote from a document | quoted passage | a passage of a document that supports a statement |
+| evidence, observation | A statement about a stakeholder, kept with a word-for-word quote from a document | stakeholder statement; "quoted passage" for the quote itself | a passage of a document in which a member of a stakeholder group speaks about their own situation |
 | persona catalog | The artifact that holds the personas | personas | the personas, with links to their quoted passages |
 | validator, validation report | The agent that checks the specification and the backlog, and the issues it lists | check | an automatic check of the results that lists the problems it finds |
 | iteration guard (`max_iterations`) | The limit on repeated checks; a run that still fails closes after it | limit on repeated checks | the number of checks after which the run ends even if a problem remains |
 | prompt | The versioned instructions of an agent role | prompt | the text that tells the model of an agent what to do (glossary entry exists) |
 | project, thread | A project owns threads and artifacts. A thread is one conversation of a project: its messages are in order, each written by the user, an agent (with its role) or the system, and may point to artifacts and items. The chat also shows the notes of the steps of a run between the messages; the notes belong to steps, not to the thread (`features/threads`, `run/entities/work`) | project, conversation | one conversation between the user and the agents about a project, made of messages |
 | intent router | An agent that reads the waiting messages of the user and chooses the step that handles them; every run starts with it (read in `definition.v2.json`) | intent routing | the step in which an agent reads a message of the user and decides which step handles it |
+| plan (planner) | The artifact with the objectives, topics, stakeholder types, opening questions and stopping conditions | elicitation plan | the plan of what the interviews have to find out and from whom |
+| decision provider, decision layer | An optional model that answers three decisions with a confidence; off by default (read in `decisions.py`) | decision model | a separate model that returns a confidence with each answer |
+| assistant, assistance workflow | A second workflow with one agent that answers messages about the application with read-only tools (read in `docs/architecture/assistance.md`) | assistant | an agent that answers questions about the application |
+| item version | A kept earlier or current state of an item | entry version | one version of an entry of an artifact |
+| human decision | What the user answered at a checkpoint | review decision | the decision of the user at a review point |
 | sink, port, protocol, repository, router, schema | Parts of the software architecture | none | only in the implementation chapter, with a gloss |
 
 ## Ordinary words that the code also uses
@@ -70,7 +75,7 @@ it; if it means the everyday sense, make sure the sentence cannot be read the ot
 | work | what a run shows on the screen | "task" for a piece of work to be done, "result" for what is produced, "activity" for what people do |
 | run | one execution of the workflow | "execute" or "operate" for everyday use |
 | step | a node that ran | "step" is fine for a stage of a procedure; say "step of a run" for the code sense |
-| item | an entry of an artifact | "thing" or "element" for the everyday sense |
+| item | an entry of an artifact | "entry" for the code sense; "item" only in a term of the literature, such as backlog item |
 | note | a message of a step | "comment" for a remark in a document |
 | stage | a part of the workflow | "phase" for a period of the project |
 | agent | a model with one role (glossary entry exists) | do not use for a person or a program of another kind |

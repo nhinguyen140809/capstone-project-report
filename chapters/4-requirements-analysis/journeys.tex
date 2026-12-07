@@ -1,0 +1,50 @@
+\section{User Journeys}
+\label{sec:ra-journeys}
+
+A user journey is an account of how a user reaches one goal, from the start to the end.
+In a conversation of a project, the user can also put questions to the \term{\gls{assistant}}, the agent that answers questions about the system and the project without changing any result.
+The three journeys below use the invented example of the mentor platform, and they name the use cases of Section~\ref{sec:ra-use-cases} by their identifiers.
+
+\paragraph{From an Idea to a Backlog.}
+A product team wants to build a platform on which students can reach mentors, and one member of the team takes the following steps.
+\begin{quote}
+    \itshape\raggedright
+    register an account (\ref{uc:register}) $\rightarrow$ log in (\ref{uc:login}) $\rightarrow$ describe the platform (\ref{uc:derive}) $\rightarrow$ confirm the new project, after which the run starts $\rightarrow$ accept the \glspl{persona}, the analysis and the \gls{specification} at their review points (\ref{uc:review}) $\rightarrow$ export the \gls{specification} and the \gls{backlog} (\ref{uc:export})
+\end{quote}
+
+\paragraph{Giving New Input During a Run.}
+While the \gls{specification} is being written, the user doubts an entry of the analysis.
+\begin{quote}
+    \itshape\raggedright
+    write a comment on the entry (\ref{uc:comment}), while the run continues $\rightarrow$ at the review of the \gls{specification}, ask the agents to address the comment (\ref{uc:address}) $\rightarrow$ check the answer and resolve the comment (\ref{uc:resolve}) $\rightarrow$ send the message ``Students should also be able to book group sessions'' (\ref{uc:message}) $\rightarrow$ the interviewer asks the \glspl{persona} concerned how they meet mentors today $\rightarrow$ at the next review of the \gls{specification}, see the new requirement marked as requested by the user and as supported by the interviews
+\end{quote}
+
+\paragraph{Recovering from a Failure.}
+During the analysis, the \gls{modelprovider} returns an error.
+\begin{quote}
+    \itshape\raggedright
+    the run ends as failed $\rightarrow$ retry the run (\ref{uc:retry}) $\rightarrow$ the run continues from the last completed step, so the interviews are not paid for again
+\end{quote}
+
+Apart from these three journeys, the user can put questions to the \gls{assistant} at any time.
+Table~\ref{tab:ra-assistant-examples} shows four invented examples of different kinds, including one that the \gls{assistant} declines.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Invented examples of questions to the assistant.}
+    \label{tab:ra-assistant-examples}
+    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{0.36\linewidth}|p{0.2\linewidth}|X|}
+        \hline
+        \textbf{Question} & \textbf{Kind of question} & \textbf{Answer of the assistant} \\
+        \hline
+        ``Where did the requirement about booking a session come from?'' & Origin of an entry & Names the chain of trace links and the quoted passage, and links to the entry \\
+        \hline
+        ``What does latent need mean?'' & Meaning of a term & Explains the term in plain words \\
+        \hline
+        ``What is still blocking the work?'' & Open problems & Lists the open problems that the validator reported and the review point at which the run waits \\
+        \hline
+        ``Can you write my cover letter?'' & Unrelated question & States that it answers only questions about the system and the project \\
+        \hline
+    \end{tabularx}
+\end{table}

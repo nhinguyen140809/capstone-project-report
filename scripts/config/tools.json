@@ -1,0 +1,57 @@
+{
+  "plantuml": {
+    "version": "1.2026.10",
+    "url": "https://github.com/plantuml/plantuml/releases/download/v{version}/plantuml.jar",
+    "sha256": "e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686"
+  },
+  "tex_fmt": {
+    "version": "0.5.7",
+    "url": "https://github.com/WGUNDERWOOD/tex-fmt/releases/download/v{version}/{file}",
+    "builds": {
+      "darwin-arm64": { "file": "tex-fmt-aarch64-macos.tar.gz", "sha256": "f88ad74c446d6dcfec9657ef600d61f65f0ccdcf8401e2909bb3b093d23fff80" },
+      "darwin-x86_64": { "file": "tex-fmt-x86_64-macos.tar.gz", "sha256": "e39311252562a3608474639e182782ca51f319fa50a8abfca9cb09e59ed7f7ac" },
+      "linux-arm64": { "file": "tex-fmt-aarch64-linux.tar.gz", "sha256": "ad5a6c8a84f61de711f2d7659191cd7e813ad1881b384abed60df420e1eabdd1" },
+      "linux-x86_64": { "file": "tex-fmt-x86_64-linux.tar.gz", "sha256": "d0e30b9b811fdc1e66a9328d5c95e9d8e585019288ca39c07f643e0796bcc4a3" },
+      "windows-arm64": { "file": "tex-fmt-aarch64-windows.zip", "sha256": "d3ce79d3cecf1b6a66c0978125b924cace80904c0d55bf75dc96bebdca5fc978" },
+      "windows-x86_64": { "file": "tex-fmt-x86_64-windows.zip", "sha256": "807b6df5bef297eb8c44f79562bf9917b2e87f41e8e9c6b7f27e2df3f8cc9c98" }
+    }
+  },
+  "warning_only_checks": ["abbreviations", "undeclared", "requirements", "open", "labels", "bibliography", "format", "latex"],
+  "notes": {
+    "required": ["kind", "priority", "need", "why", "ask"],
+    "optional": ["cover", "suggest", "draft", "checked", "owner", "answer"],
+    "values": {
+      "kind": ["content", "reason", "fact", "source", "decision"],
+      "priority": ["high", "medium", "low"],
+      "owner": ["team", "supervisor"]
+    }
+  },
+  "terms": {
+    "skipped_files": [
+      "frontmatter/titlepage.tex", "frontmatter/supervisor-signature.tex",
+      "frontmatter/declaration.tex", "frontmatter/acknowledgement.tex"
+    ]
+  },
+  "undeclared_abbreviations": {
+    "skipped_files": ["frontmatter/titlepage.tex"],
+    "allowed": [
+      "II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "VL", "BMAD", "METHOD", "CAMEL",
+      "ID", "MB", "HTML", "PDF", "DOCX", "CSV", "AA"
+    ]
+  },
+  "label_wording": ["process(?:es|ed|ing)?", "data", "info", "misc", "stuff"],
+  "requirement_wording": {
+    "vague": [
+      "fast", "faster", "quick", "quickly", "slow", "easy", "easily", "simple", "intuitive",
+      "user[- ]friendly", "efficient", "efficiently", "flexible", "robust", "seamless",
+      "seamlessly", "appropriate", "appropriately", "adequate", "reasonable", "sufficient",
+      "optimal", "minimi[sz]es?", "maximi[sz]es?", "securely", "reliably", "real[- ]time",
+      "normally", "usually", "typically", "various", "several", "manages?", "handles?",
+      "as needed", "if needed", "if necessary", "if possible", "and/or"
+    ],
+    "open_list": [
+      "for example", "for instance", "e\\.g\\.", "such as", "etc", "and so on", "among others",
+      "including but not limited to", "at least(?!\\s+(?:\\d|one\\b))"
+    ]
+  }
+}

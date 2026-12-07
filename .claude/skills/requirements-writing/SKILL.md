@@ -1,6 +1,6 @@
 ---
 name: requirements-writing
-description: Writes, revises and reviews the requirements of this capstone report - stakeholders and their needs, user journeys, functional and non-functional requirements, priority and status, use case specifications and traceability. Applies whenever a task touches the requirements analysis chapter, a requirement, a use case specification or a traceability table, whenever the user asks whether a requirement is clear, measurable, testable, complete or consistent, and whenever a new or changed feature must appear in the report, even when the user only says "add this feature". Not for drawing use case diagrams (uml-diagrams) or for other report text (textbook-writing).
+description: Writes, revises and reviews the requirements of this capstone report - stakeholders and their needs, user journeys, functional and non-functional requirements, priority, use case specifications and traceability. Applies whenever a task touches the requirements analysis chapter, a requirement, a use case specification or a traceability table, whenever the user asks whether a requirement is clear, measurable, testable, complete or consistent, and whenever a new or changed feature must appear in the report, even when the user only says "add this feature". Not for drawing use case diagrams (uml-diagrams) or for other report text (textbook-writing).
 ---
 
 # Requirements writing
@@ -79,11 +79,18 @@ The examples use a library system; their numbers are not values for this report.
 Group rows by quality characteristic and keep the grouping and the verification methods the
 report already defines.
 
-## 7. Priority and status
+Where a number comes from decides whether it can be defended. Before proposing a threshold,
+read [references/thresholds.md](references/thresholds.md): it lists the sources in order of
+preference (a published figure, a limit of perception, a need turned into a figure, the
+expected load, a limit that bounds a cost) and says why a web application has no store to set
+them. The `suggest` field of the note names the source.
+
+## 7. Priority
 
 - Define each priority level with a criterion before the table that uses it.
-- Status says what the prototype does today: `Done`, `Partial` (the text says what is missing)
-  or `Planned`. Verify `Done` and `Partial` in the source repository; ask when you cannot.
+- The requirement tables have no status column. The implementation chapter states which
+  requirements the prototype meets, as `Done`, `Partial` (the text says what is missing) or
+  `Planned`, verified in the source repository.
 
 ## 8. Use cases
 
@@ -116,12 +123,12 @@ Each requirement:
 The whole set:
 
 - No two rows contradict or repeat each other.
-- Every need is covered and every row has a priority and a status.
+- Every need is covered and every row has a priority.
 - One name per concept, matching the glossary.
 - Counts written in the text, such as "eighteen functional requirements", are still true.
 
 Then build the report and run `python3 scripts/check.py`. Its `requirements` check reports vague
-words and open lists in requirement rows; the words are listed in `scripts/tools.json`. It only
+words and open lists in requirement rows; the words are listed in `scripts/config/tools.json`. It only
 warns, so judge each hit.
 
 ## 11. Report

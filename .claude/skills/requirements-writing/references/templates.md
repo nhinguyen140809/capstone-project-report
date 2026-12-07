@@ -28,18 +28,18 @@ needs are:
 
 ```latex
 \begingroup\setstretch{1.15}
-\begin{longtable}{|p{0.09\linewidth}|p{0.15\linewidth}|p{0.40\linewidth}|p{0.09\linewidth}|p{0.11\linewidth}|}
+\begin{longtable}{|p{0.09\linewidth}|p{0.15\linewidth}|p{0.51\linewidth}|p{0.09\linewidth}|}
     \caption{Functional requirements.}
     \label{tab:fr} \\
     \hline
-    \textbf{ID} & \textbf{Group} & \textbf{Requirement} & \textbf{Prio.} & \textbf{Status} \\
+    \textbf{ID} & \textbf{Group} & \textbf{Requirement} & \textbf{Prio.} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{ID} & \textbf{Group} & \textbf{Requirement} & \textbf{Prio.} & \textbf{Status} \\
+    \textbf{ID} & \textbf{Group} & \textbf{Requirement} & \textbf{Prio.} \\
     \hline
     \endhead
-    \defid{fr}{import} & Catalog & A librarian can import books from a CSV or XLSX file. & Must & Planned \\ \hline
+    \defid{fr}{import} & Catalog & A librarian can import books from a CSV or XLSX file. & Must \\ \hline
 \end{longtable}
 \endgroup
 ```
@@ -48,25 +48,25 @@ needs are:
 
 ```latex
 \begingroup\setstretch{1.15}\small
-\begin{longtable}{|p{0.09\linewidth}|p{0.16\linewidth}|p{0.34\linewidth}|p{0.15\linewidth}|p{0.11\linewidth}|}
+\begin{longtable}{|p{0.09\linewidth}|p{0.16\linewidth}|p{0.45\linewidth}|p{0.15\linewidth}|}
     \caption{Non-functional requirements.}
     \label{tab:nfr} \\
     \hline
-    \textbf{ID} & \textbf{Category} & \textbf{Requirement} & \textbf{Verification} & \textbf{Status} \\
+    \textbf{ID} & \textbf{Category} & \textbf{Requirement} & \textbf{Verification} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{ID} & \textbf{Category} & \textbf{Requirement} & \textbf{Verification} & \textbf{Status} \\
+    \textbf{ID} & \textbf{Category} & \textbf{Requirement} & \textbf{Verification} \\
     \hline
     \endhead
-    \defid{nfr}{search-time} & Performance & A search shows its first page of results within 2 s in 95\% of requests with 50 users at the same time. & Test & Planned \\ \hline
+    \defid{nfr}{search-time} & Performance & A search shows its first page of results within 2 s in 95\% of requests with 50 users at the same time. & Test \\ \hline
 \end{longtable}
 \endgroup
 ```
 
 ## Use case specification
 
-`styles/usecase.tex` defines the `usecase` environment. Its first argument is the name, its
+`styles/preamble/macros/usecase-table.tex` defines the `usecase` environment. Its first argument is the name, its
 second the key: the table is labeled `tab:<key>`. If the branch has no such file, say so
 instead of inventing another environment.
 

@@ -17,23 +17,33 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 ├── glossary.tex              # chữ viết tắt và term (xem mục Glossary)
 ├── refs.bib                  # tài liệu tham khảo (biblatex + biber, style IEEE)
 ├── styles/
-│   ├── preamble.tex          # nạp các file bên dưới theo đúng thứ tự, link và PDF properties
-│   ├── language.tex          # font, encoding, ngôn ngữ, công thức, tên các mục tự sinh
-│   ├── bibliography.tex      # biblatex
-│   ├── floats.tex            # hình, bảng, caption, listing, TikZ
-│   ├── layout.tex            # lề trang, giãn dòng, heading, mục lục
-│   ├── report-macros.tex     # macro \term, \defid và \diagram
-│   ├── people.tex            # lệnh khai báo và in tên sinh viên, giảng viên
-│   ├── glossary.tex          # định dạng bảng glossary
-│   ├── sequence.puml         # style chung của sequence diagram
-│   ├── usecase.tex           # environment cho use case detail
-│   └── uml.tex               # ký hiệu UML cho diagram vẽ bằng TikZ
+│   ├── preamble/             # phần được nạp vào preamble của report
+│   │   ├── main.tex          # file duy nhất main.tex ở gốc input: nạp setup/ rồi macros/
+│   │   ├── setup/            # thiết lập document
+│   │   │   ├── main.tex      # nạp các file bên dưới đúng thứ tự
+│   │   │   ├── language.tex      # font, encoding, ngôn ngữ, công thức, tên các mục tự sinh
+│   │   │   ├── bibliography.tex  # biblatex
+│   │   │   ├── floats.tex        # hình, bảng, caption, listing, TikZ
+│   │   │   ├── layout.tex        # lề trang, giãn dòng, heading, mục lục
+│   │   │   └── links.tex         # hyperref và PDF properties
+│   │   └── macros/           # lệnh và environment cho các chapter
+│   │       ├── main.tex      # nạp các file bên dưới đúng thứ tự
+│   │       ├── usecase-table.tex # environment cho bảng use case specification
+│   │       ├── uml-tikz.tex      # ký hiệu UML cho diagram vẽ bằng TikZ
+│   │       ├── diagrams.tex      # macro \diagram và scale chung của diagram
+│   │       ├── identifiers.tex   # ID đánh số: \newidentifier và \defid
+│   │       ├── terms.tex         # macro \term và định dạng bảng glossary
+│   │       └── people.tex        # khai báo và in tên sinh viên, giảng viên, do metadata.tex nạp
+│   └── sequence.puml         # style chung của sequence diagram
 ├── frontmatter/              # trang bìa, lời cam đoan, lời cảm ơn, tóm tắt, glossary
 │   └── attachments/          # các file PDF được include nguyên trang (phiếu giao đề tài, trang chữ ký)
 ├── chapters/
 │   ├── 1-introduction/
 │   │   ├── main.tex          # \chapter{...} và \input các section của chapter
 │   │   ├── motivation.tex
+│   │   ├── related-work/     # section gồm nhiều file
+│   │   │   ├── main.tex      # \section{...} và \input các file con
+│   │   │   └── ...
 │   │   └── ...
 │   ├── 2-theoretical-background/
 │   └── ...
@@ -43,7 +53,20 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 ├── figures/                  # hình minh họa, chia folder theo chapter; file source nằm trong folder src/ của từng chapter
 ├── papers/                   # paper và bảng literature review, chỉ nằm trên máy (git ignore)
 ├── references/               # report tham khảo của các khóa trước, chỉ nằm trên máy (git ignore)
-├── scripts/                  # build, cài công cụ, render diagram, format và check report
+├── scripts/                  # ở gốc chỉ có các lệnh chạy trực tiếp
+│   ├── build.py              # build report
+│   ├── check.py              # chạy các check
+│   ├── diagrams.py           # render diagram, check file draw.io
+│   ├── format_latex.py       # format file .tex và .bib
+│   ├── setup_tools.py        # cài công cụ
+│   ├── lib/                  # code mà các lệnh dùng
+│   │   ├── project.py        # đường dẫn và vị trí công cụ dùng chung
+│   │   ├── report/           # đọc và format phần chữ của report: file .tex, ghi chú @need
+│   │   ├── checks/           # các check mà check.py chạy
+│   │   └── figures/          # đọc, check và render diagram; riêng draw.io nằm trong drawio/
+│   ├── config/               # danh sách cài đặt và cấu hình check, gồm manifest npm của DBML renderer
+│   ├── tests/                # chia theo lib/: checks/, figures/, report/; test cho lệnh và tài liệu ở gốc
+│   └── ruff.toml             # cấu hình lint
 ├── .latexmkrc                # cấu hình build dùng chung cho local, VS Code và CI
 ├── tex-fmt.toml              # cấu hình format file LaTeX
 ├── .codespellrc              # cấu hình check spelling
@@ -55,6 +78,7 @@ Submission/Release của từng giai đoạn được lưu tại trang [Releases
 Convention:
 
 - Mỗi chương là một thư mục `chapters/<order>-<name>/`. File `main.tex` của chapter chứa lệnh `\chapter{}` và `\input` các section, mỗi section nằm trong một file riêng.
+- Section gồm nhiều file có thư mục riêng, trong đó `main.tex` chứa lệnh `\section{}` và `\input` các file con; file bên ngoài chỉ `\input` `main.tex` này.
 - Hình minh họa đặt trong `figures/<chapter name>/`. Preamble đã khai báo `\graphicspath{{figures/}}`, vì vậy đường dẫn trong `\includegraphics` chỉ cần tính từ `figures/`.
 - Mọi đường dẫn trong `\input` và `\include` đều tính từ thư mục gốc của repo, kể cả khi lệnh nằm trong file của một chapter.
 - Tên đề tài, giai đoạn, sinh viên, giảng viên và ngày tháng chỉ được khai báo tại `metadata.tex`. Trang bìa, các trang đầu và PDF properties đều lấy thông tin từ file này. Chẳng hạn, trước khi nộp giai đoạn 2, chỉ cần sửa `\newcommand{\reportphase}{Phase 2}` và `\reportdate` thay vì tìm và sửa từng vị trí.
@@ -172,10 +196,10 @@ Ngoài bản phân phối TeX và Perl, repo khai báo toàn bộ dependency cò
 
 | File | Nội dung | Nơi cài |
 |---|---|---|
-| `scripts/requirements.txt` | Python package (`PyMuPDF`, `codespell`, `ruff`) | `.venv/` |
-| `scripts/tools.json` | Phiên bản và checksum của PlantUML và `tex-fmt`; cấu hình của các check | `.tools/` |
-| `scripts/dbml/package.json`, `package-lock.json` | Phiên bản và checksum của DBML renderer (npm) | `.tools/` |
-| `scripts/tex-packages.txt` | TeX package, cài bằng `tlmgr` | bản TeX trên máy |
+| `scripts/config/requirements.txt` | Python package (`PyMuPDF`, `codespell`, `ruff`) | `.venv/` |
+| `scripts/config/tools.json` | Phiên bản và checksum của PlantUML và `tex-fmt`; cấu hình của các check | `.tools/` |
+| `scripts/config/dbml/package.json`, `package-lock.json` | Phiên bản và checksum của DBML renderer (npm) | `.tools/` |
+| `scripts/config/tex-packages.txt` | TeX package, cài bằng `tlmgr` | bản TeX trên máy |
 
 Các lệnh `python3 ...` trong README được viết cho macOS và Linux; trên Windows, thay `python3` bằng `python`.
 
@@ -195,8 +219,8 @@ Sequence diagram được viết bằng PlantUML, database diagram được vi�
 - PlantUML: mỗi file `.puml` bắt đầu bằng `!include ../../../styles/sequence.puml`. `scripts/build.py` render lại các file đã thay đổi. Extension LaTeX Workshop gọi trực tiếp `latexmk` nên không render; sau khi sửa file `.puml`, cần chạy `python3 scripts/diagrams.py`.
 - DBML: `scripts/build.py` render file `.dbml` giống file `.puml`. Layout do renderer tự sắp từ trái sang phải; dấu `?` của quan hệ optional không được vẽ (cột không có `(!)` đã thể hiện điều đó), note không được vẽ và màu trong source bị thay bằng màu xám. Toàn bộ schema không vừa một trang, do đó mỗi file chỉ chứa một số bảng và các cột mà phần chữ cần đến.
 - draw.io: export bằng `drawio -x -f pdf --crop -o <file>.pdf <file>.drawio`.
-- `python3 scripts/check_drawio.py <file>.drawio` check riêng một file draw.io; `python3 scripts/diagrams.py --force` render lại toàn bộ file `.puml` và `.dbml`.
-- Trong LaTeX, mọi diagram được include bằng `\diagram{<chapter name>/<name>.pdf}`. Macro này dùng một scale chung nên chữ của mọi diagram có cùng cỡ khi in (khoảng 10 pt); không đặt `width` cho diagram. Diagram quá khổ cần được tách thành nhiều hình.
+- `python3 scripts/diagrams.py --check <file>.drawio` check riêng một file draw.io; `python3 scripts/diagrams.py --force` render lại toàn bộ file `.puml` và `.dbml`.
+- Trong LaTeX, mọi diagram được include bằng `\diagram{<chapter name>/<name>.pdf}`. Macro này dùng một scale chung nên chữ của mọi diagram có cùng cỡ khi in (khoảng 9 pt); không đặt `width` cho diagram. Diagram quá khổ cần được tách thành nhiều hình.
 
 ## Glossary
 
@@ -211,7 +235,7 @@ Trong text, dùng `\gls{llm}`, `\glspl{llm}` (số nhiều) hoặc `\Gls{llm}` (
 
 ## Format file LaTeX
 
-File `.tex` được format theo hai bước: `scripts/sentences.py` đặt mỗi câu trên một dòng, sau đó [`tex-fmt`](https://github.com/WGUNDERWOOD/tex-fmt) (cấu hình tại `tex-fmt.toml`) chỉnh indentation và dòng trống. File `.bib` chỉ qua bước thứ hai. Một dòng mới được LaTeX hiểu như khoảng trắng nên PDF không thay đổi, còn diff chỉ hiển thị những câu đã sửa.
+File `.tex` được format theo hai bước: `scripts/lib/report/sentences.py` đặt mỗi câu trên một dòng, sau đó [`tex-fmt`](https://github.com/WGUNDERWOOD/tex-fmt) (cấu hình tại `tex-fmt.toml`) chỉnh indentation và dòng trống. File `.bib` chỉ qua bước thứ hai. Một dòng mới được LaTeX hiểu như khoảng trắng nên PDF không thay đổi, còn diff chỉ hiển thị những câu đã sửa.
 
 Comment, môi trường verbatim, dòng của bảng và định nghĩa macro được giữ nguyên. Dòng không được ngắt theo độ rộng; trong VS Code, câu dài được wrap trên màn hình.
 
@@ -245,7 +269,7 @@ Chỗ cần nội dung, lý do, số liệu, nguồn hoặc quyết định mà 
 
 Field bắt buộc là `kind`, `priority`, `need`, `why` và `ask`; field tuỳ chọn là `cover`, `suggest`, `draft`, `checked`, `owner` và `answer`.
 
-Người trả lời điền vào `answer:`; sau đó nội dung được viết từ câu trả lời và khối được xoá. Ý nghĩa của từng field nằm trong mục "Missing content" của `CLAUDE.md`, còn danh sách field và giá trị hợp lệ được khai báo trong `scripts/tools.json`.
+Người trả lời điền vào `answer:`; sau đó nội dung được viết từ câu trả lời và khối được xoá. Ý nghĩa của từng field nằm trong mục "Missing content" của `CLAUDE.md`, còn danh sách field và giá trị hợp lệ được khai báo trong `scripts/config/tools.json`.
 
 ```bash
 python3 scripts/check.py notes open   # báo khối viết sai và liệt kê khối đang chờ, ưu tiên cao trước
@@ -262,23 +286,23 @@ python3 scripts/check.py --uses "intent router"   # liệt kê nơi một term x
 
 | Check | Nội dung |
 |---|---|
-| `terms` | Term được dùng trước chỗ định nghĩa bằng `\term{...}` |
+| `terms` | Term được dùng trước chỗ định nghĩa bằng `\term{...}`; bỏ qua các file không phải nội dung của report (bìa, trang chữ ký, lời cam đoan, lời cảm ơn) trong `terms` của `scripts/config/tools.json` |
 | `identifiers` | ID (FR, NFR, UC, RQ, EQ) gõ tay thay vì dùng `\defid` và `\ref` |
 | `abbreviations` | Chữ viết tắt có trong glossary nhưng được gõ tay thay vì dùng `\gls` (chỉ cảnh báo) |
-| `undeclared` | Chữ viết tắt được gõ tay mà `glossary.tex` chưa khai báo: từ có ít nhất hai chữ in hoa và không có hai chữ thường liền nhau. Mỗi chữ báo một lần ở nơi xuất hiện đầu tiên; bỏ qua code, công thức và các file, chữ nằm trong `undeclared_abbreviations` của `scripts/tools.json` (chỉ cảnh báo) |
-| `requirements` | Từ mơ hồ (`fast`, `appropriate`) và danh sách bỏ ngỏ (`such as`, `etc`) trong dòng FR, NFR; danh sách từ nằm trong `scripts/tools.json` (chỉ cảnh báo) |
+| `undeclared` | Chữ viết tắt được gõ tay mà `glossary.tex` chưa khai báo: từ có ít nhất hai chữ in hoa và không có hai chữ thường liền nhau. Mỗi chữ báo một lần ở nơi xuất hiện đầu tiên; bỏ qua code, công thức và các file, chữ nằm trong `undeclared_abbreviations` của `scripts/config/tools.json` (chỉ cảnh báo) |
+| `requirements` | Từ mơ hồ (`fast`, `appropriate`) và danh sách bỏ ngỏ (`such as`, `etc`) trong dòng FR, NFR; danh sách từ nằm trong `scripts/config/tools.json` (chỉ cảnh báo) |
 | `notes` | Khối `@need` viết sai: thiếu field, field lạ, giá trị không hợp lệ, trùng tên, không đóng bằng `@end` |
 | `open` | Khối `@need` đang chờ câu trả lời hoặc chờ viết nội dung (chỉ cảnh báo) |
 | `floats` | Figure, table không được refer trong text |
 | `bibliography` | Entry trong `refs.bib` không được cite (chỉ cảnh báo) |
 | `diagrams` | Style, kích thước và file export của diagram |
-| `labels` | Từ không chính xác (`manage`, `data`, `etc`) trong label của file `.drawio` và `.puml`; danh sách từ gồm `requirement_wording` và `label_wording` trong `scripts/tools.json` (chỉ cảnh báo) |
+| `labels` | Từ không chính xác (`manage`, `data`, `etc`) trong label của file `.drawio` và `.puml`; danh sách từ gồm `requirement_wording` và `label_wording` trong `scripts/config/tools.json` (chỉ cảnh báo) |
 | `fonts` | Chữ quá nhỏ trong `main.pdf`: dưới 9 pt trong diagram, dưới 8 pt ở phần còn lại (cần build trước) |
 | `spelling` | Lỗi chính tả và spelling British (`codespell`, cấu hình tại `.codespellrc`) |
 | `format` | File `.tex`, `.bib` chưa được format bằng `scripts/format_latex.py` (chỉ cảnh báo) |
 | `latex` | Cảnh báo của `chktex` (chỉ cảnh báo) |
 
-Danh sách check chỉ cảnh báo nằm trong `warning_only_checks` của `scripts/tools.json`. ID được khai báo trong bảng bằng `\defid{fr}{login}` (in ra số tiếp theo, ví dụ FR-01) và được cite bằng `\ref{fr:login}`.
+Danh sách check chỉ cảnh báo nằm trong `warning_only_checks` của `scripts/config/tools.json`. ID được khai báo trong bảng bằng `\defid{fr}{login}` (in ra số tiếp theo, ví dụ FR-01) và được cite bằng `\ref{fr:login}`.
 
 Sau khi sửa script trong `scripts/`, cần format, lint (cấu hình tại `scripts/ruff.toml`) và chạy test. Trên Windows, thay `.venv/bin/python` bằng `.venv\Scripts\python.exe`.
 
@@ -290,8 +314,8 @@ Sau khi sửa script trong `scripts/`, cần format, lint (cấu hình tại `sc
 
 Cách mở rộng:
 
-- **Thêm một check:** viết hàm nhận thư mục gốc của repo và trả về danh sách lỗi, ghi một dòng docstring làm mô tả (hiển thị trong `check.py --help`), khai báo trong `CHECKS` của `scripts/check.py` và thêm một dòng vào bảng trên.
-- **Thêm một loại diagram:** viết module theo mô tả ở đầu `scripts/diagrams.py` và khai báo trong `KINDS`, hoặc trong `RENDERED` nếu build cần render loại đó.
+- **Thêm một check:** viết hàm trong `scripts/lib/checks/` nhận thư mục gốc của repo và trả về danh sách lỗi, ghi một dòng docstring làm mô tả (hiển thị trong `check.py --help`), khai báo trong `CHECKS` của `scripts/check.py` và thêm một dòng vào bảng trên.
+- **Thêm một loại diagram:** viết module trong `scripts/lib/figures/` theo mô tả ở đầu `scripts/lib/figures/kinds.py` và khai báo trong file đó: `KINDS`, hoặc `RENDERED` nếu build cần render loại đó.
 
 ## Cấu hình editor và Git
 

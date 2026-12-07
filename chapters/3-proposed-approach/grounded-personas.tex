@@ -1,0 +1,61 @@
+\section{Personas Grounded in Documents}
+\label{sec:pa-personas}
+
+\subsection{Limits of Personas Written from the Idea Alone}
+\label{sec:pa-persona-problem}
+
+A model can invent end users from the product idea alone, but their goals and concerns then come from its training, so the user cannot tell whether real people have them.
+Such \glspl{persona} can also introduce systematic biases into later tasks~\cite{li2025generatedpersonas}.
+Therefore, \sysname{} builds \glspl{groundedpersona} from documents in which people of the domain describe their own situation.
+
+The approach adapts \gls{majeval}, a framework that builds \glspl{persona} from documents of a domain, such as research papers, to judge the output of other systems (Section~\ref{sec:rw-persona})~\cite{chen2026majeval}.
+In contrast, \sysname{} takes documents from the user and from its own search, and it interviews the \glspl{persona} to elicit requirements.
+
+\subsection{Collection of Documents and Statements}
+\label{sec:pa-collection}
+
+The planner first writes an \term{elicitation plan}, which sets the topics of the interviews, the types of \glspl{stakeholder} and the conditions for ending an interview.
+It may ask the user a few questions about points that the idea leaves open.
+
+The corpus builder then assembles the \term{document set}, on which the \glspl{persona} are based.
+It takes the uploaded documents and also searches the web and academic papers with a tool (Section~\ref{sec:bg-structured-tools}).
+It keeps up to a set number of documents, preferring studies, surveys, interviews, forum discussions and records of complaints, and it drops pages on which a vendor or an organization describes itself.
+It can only select documents that the user or the search provided, and the system stops when there is none.
+
+The stakeholder miner reads these documents one at a time and extracts \term{\glspl{stakeholderstatement}}, passages in which a member of a \gls{stakeholder} group speaks about their own situation.
+Each statement is recorded with its \gls{stakeholder} group and the aspect that it concerns.
+The system checks that the passage appears verbatim in that document and discards the statement otherwise, so a quotation that the model invented is not kept.
+However, the check does not show that the author of the passage is typical of the group.
+
+Figure~\ref{fig:pa-grounding} details the action \emph{Build grounded personas} of Figure~\ref{fig:pa-workflow}.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{proposed-approach/persona-grounding-activity}
+    \caption{Activity diagram of the action Build grounded personas.}
+    \label{fig:pa-grounding}
+\end{figure}
+
+\subsection{Construction of the Personas}
+\label{sec:pa-construction}
+
+The persona generator merges the statements of each group and writes one \gls{persona} for each distinct aspect, or for several aspects that one person would plausibly combine.
+Every \gls{persona} is linked to its statements, and one without any is discarded.
+A \gls{persona} describes background data such as age and occupation, daily life, goals, constraints, priorities, concerns and habits of behavior.
+Where the statements support it, the priorities of different \glspl{persona} conflict, so that the interviews can show these conflicts.
+
+Documents rarely describe a person completely, so the model writes the details that no statement supports, such as a name.
+Each such detail is marked as an assumption, which shows the user which parts of a \gls{persona} are supported by evidence.
+On the mentor platform, suppose that a collected survey report quotes a student who says ``I cannot reach a mentor''.
+The persona generator may then write a \gls{persona} named Maya, a third-year biology student who commutes to campus and hopes to work in research.
+Maya's concern about reaching a mentor links to the quoted sentence, whereas the commute is marked as an assumption if no statement reports it.
+
+\subsection{Knowledge of a Persona Agent}
+\label{sec:pa-persona-agent}
+
+A \gls{personaagent} answers a question from its \gls{persona}, the \glspl{stakeholderstatement} of its group and the interview so far.
+The statements add what members of the group said in the documents, such as situations that they met or figures that they gave.
+The \gls{agent} may give opinions, but the facts about its situation should come from these sources, so that its answers stay close to the evidence.
+
+On the mentor platform, if the interviewer asks about mentors, Maya's \gls{agent} can answer from the quoted sentence.
+If the interviewer asks how much Maya would pay for the platform, the \gls{agent} should say that it does not know, because no source mentions a price.

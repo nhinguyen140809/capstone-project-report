@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import project
-import report_text
+from lib import project
+from lib.figures import layout
+from lib.report import report_text
 
 LAYOUT = r"""
 \def\thesislayout{
@@ -26,8 +27,11 @@ def make_report(folder: Path, one: str, two: str) -> Path:
         "main.tex": MAIN,
         "chapters/one.tex": one,
         "chapters/two.tex": two,
-        "styles/layout.tex": LAYOUT,
-        "styles/report-macros.tex": (project.ROOT / report_text.MACROS).read_text(encoding="utf-8"),
+        layout.LAYOUT: LAYOUT,
+        **{
+            name: (project.ROOT / name).read_text(encoding="utf-8")
+            for name in (layout.DIAGRAMS, report_text.IDENTIFIERS)
+        },
     }
     for name, text in files.items():
         (folder / name).parent.mkdir(parents=True, exist_ok=True)

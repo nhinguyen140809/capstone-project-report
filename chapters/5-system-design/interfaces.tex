@@ -1,0 +1,106 @@
+\section{Interfaces}
+\label{sec:sd-interfaces}
+
+This section describes how the user and the web app reach the system: the interface of the \gls{api} application, the rules of access, the conversation screen of the web app and the speed and accessibility of its pages.
+
+\subsection{Interface of the API Application}
+\label{sec:sd-api}
+
+The web app and the \gls{api} application communicate through one interface over \gls{http}.
+The interface offers one set of operations for all artifacts and one for all entries, whatever their kind.
+It also serves the structure of each kind, so the page reads the fields of a kind when it runs and a new kind needs no new operation.
+A change of an entry carries the version on which it is based (Section~\ref{sec:sd-versions}), and a request that starts work carries a key that makes a repeated request take effect once.
+Table~\ref{tab:sd-resources} lists the resources.
+
+\begingroup\setstretch{1.15}\footnotesize
+\begin{longtable}{|p{0.22\linewidth}|p{0.50\linewidth}|p{0.20\linewidth}|}
+    \caption{Resources of the interface.}
+    \label{tab:sd-resources} \\
+    \hline
+    \textbf{Resource} & \textbf{Operations} & \textbf{Requirements} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Resource} & \textbf{Operations} & \textbf{Requirements} \\
+    \hline
+    \endhead
+    Accounts and sessions & Register, log in, log out, list and end sessions & \ref{fr:register}, \ref{fr:sessions} \\ \hline
+    Settings and models & Settings of the user, the model of each role, the access keys of providers, usage & \ref{fr:provider-keys}, \ref{fr:role-models}, \ref{fr:usage} \\ \hline
+    Projects and members & Create, rename and delete a project, invite and remove a viewer, choose the language & \ref{fr:projects}, \ref{fr:invite}, \ref{fr:remove-member}, \ref{fr:language} \\ \hline
+    Conversations and messages & Create and delete a conversation, send a message, read the messages and their delivery status & \ref{fr:conversations}, \ref{fr:messages}, \ref{fr:message-status} \\ \hline
+    Runs & Read a run and its steps, follow its events, answer a review point, cancel and retry & \ref{fr:progress}, \ref{fr:accept-review}, \ref{fr:cancel}, \ref{fr:retry} \\ \hline
+    Artifacts and entries & List and read them, read versions, restore a version, read the trace and the coverage & \ref{fr:view-results}, \ref{fr:history}, \ref{fr:trace-views} \\ \hline
+    Comments & Add, reply to, edit, delete, resolve, reopen and address comments & \ref{fr:comment-add}--\ref{fr:comment-confirm} \\ \hline
+    Documents & Upload, list and delete & \ref{fr:upload}, \ref{fr:documents} \\ \hline
+    Exports & Create and download an export & \ref{fr:export} \\ \hline
+    Workflow definition & Read the steps, the stages, the choices of the review points and the structure of each kind & \ref{nfr:old-runs} \\ \hline
+\end{longtable}
+\endgroup
+
+\subsection{Access Rules}
+\label{sec:sd-access}
+
+Every request except the registration and the login carries a session, which is a cookie that the programs of the page cannot read and that is sent only over encrypted connections, and a request that changes data is accepted only from the origin of the web app (\ref{nfr:session}).
+Passwords are stored as salted hashes, and the access keys of model providers are encrypted with a master key that the server reads from its environment and are never returned (\ref{nfr:passwords}, \ref{nfr:keys}).
+
+\subsection{Conversation Screen}
+\label{sec:sd-conversation-screen}
+
+The conversation screen is the one on which the user spends the most time.
+It shows the stage of the run, the review point at which the run waits and the results that the run has changed, so the user need not open another screen to see them (\ref{nfr:one-page}).
+When a run waits at a review point, ends or fails, the system notifies the user who started it (\ref{fr:notify}).
+% @need notify-channel
+% kind: decision
+% priority: low
+% need: where the user is notified that a run waits, ends or fails
+% why: the requirement names the event and no channel, and the system sends no email
+% ask: Is the notification shown only in the application, or also through another channel?
+% suggest: a notice in the application, because the system sends no email (not confirmed)
+% checked: the requirements chapter and the architecture documents give no channel
+% owner: team
+% @end
+
+\subsection{Speed and Accessibility of the Pages}
+\label{sec:sd-pages}
+
+The pages meet the limits of \ref{nfr:page-load} by loading only what the first view needs.
+A screen loads its own code when the user opens it.
+Every list that it shows, such as the messages of a conversation, the events of a run, the entries of an artifact and the comments, is read in pages of a bounded size, which is a setting.
+Elements of a known size keep their space while their content loads, so the layout does not move.
+Events that arrive in quick succession are shown together, so the page answers an input of the user while a run streams its text.
+An automated test of the browser loads each page and measures the three measures of \ref{nfr:page-load}.
+
+The pages meet \ref{nfr:accessibility} in three ways.
+The screens are built from standard components, such as buttons, fields, dialogs and menus, that can be operated with a keyboard and that tell a screen reader their name, role and state.
+No meaning is carried by color alone: the status of a run, of a comment and of a message is also written as text.
+The progress of a run and the arrival of an answer are announced to a screen reader without moving the focus of the user.
+These ways follow the success criteria on keyboard operation, on the use of color and on status messages~\cite{wcag22}.
+Automated checks of every page in the browser tests verify what a tool can decide, and an inspection of the conversation page with a keyboard and a screen reader verifies the rest.
+
+\subsection{Further Design Decisions}
+\label{sec:sd-decisions}
+
+Table~\ref{tab:sd-decisions} collects the decisions that had credible options but are less hard to reverse than the ones above.
+The reasons follow from the drivers of Table~\ref{tab:sd-drivers}; none of them was measured.
+
+\begingroup\setstretch{1.15}\footnotesize
+\begin{longtable}{|p{0.20\linewidth}|p{0.18\linewidth}|p{0.33\linewidth}|p{0.19\linewidth}|}
+    \caption{Further design decisions.}
+    \label{tab:sd-decisions} \\
+    \hline
+    \textbf{Question and drivers} & \textbf{Options} & \textbf{Decision and reason} & \textbf{Trade-off} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Question and drivers} & \textbf{Options} & \textbf{Decision and reason} & \textbf{Trade-off} \\
+    \hline
+    \endhead
+    How are the steps ordered? (\ref{nfr:bounded-run}, \ref{nfr:old-runs}) & A loop in program code; an explicit state graph & A state graph held as data, because the returns to earlier steps and the stops at review points are then visible in one versioned definition (Sections~\ref{sec:bg-langgraph} and~\ref{sec:sd-definition-data}) & The library changes between versions, so the versions are fixed \\ \hline
+    What do the agents share? (\ref{fr:record-links}, \ref{nfr:entry-structure}) & The history of a chat; typed entries & Typed entries in the database, read in their current version with their keys, because a result must be linked, versioned and checked & Every result that an agent needs has to be written as an entry \\ \hline
+    Where are the calls to model providers made? (\ref{nfr:cost-limit}, \ref{nfr:call-records}) & Each step calls a provider; one module & One module that checks the limits before a call and returns the usage after it, because the limits and the usage have to hold for every call & No step can call a provider directly \\ \hline
+    How does the page learn the progress of a run? (\ref{fr:progress}, \ref{nfr:replay}) & The page asks the server again and again; a two-way channel; a channel that only sends data to the page & A channel that only sends data to the page, as server-sent events, because the server sends most of the data and the user starts few actions, repeated requests add delay and many empty requests, and a two-way channel needs reconnecting and replaying that we would write by hand & The stream can only read data, so every request that changes data needs its own check of its origin \\ \hline
+    How do the events pass from the worker to the stream? (\ref{nfr:replay}, \ref{nfr:install}) & A message broker; the event log of the database & The event log of the database, because it already connects the worker and the \gls{api} application, whereas a broker adds a server to install & One database write for each event and a read of the log, at an interval that is a setting, for each open stream \\ \hline
+    How is the data of a deleted project removed? (\ref{fr:projects}) & A foreign key in every module that deletes rows with the project; an operation of each module that the Projects module calls & An operation of each module, called in one transaction, with the files removed after it commits, because a foreign key leaves uploaded files in the file storage and makes every table depend on the table of the projects & An import from the Projects module to each module, which creates no cycle \\ \hline
+    How does the Conversations module learn that a conversation has an unfinished run? (\ref{fr:conversations}) & A call to the Runs module, which already imports Conversations; an interface that the Runs module implements; one module for both & An interface declared by the Conversations module and implemented by the Runs module (Table~\ref{tab:sd-module-imports}), because the conversations and the execution of runs change for different reasons & One more interface between two modules \\ \hline
+\end{longtable}
+\endgroup

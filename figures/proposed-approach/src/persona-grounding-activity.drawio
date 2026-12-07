@@ -1,0 +1,82 @@
+<mxfile>
+  <diagram id="grounding" name="grounding">
+    <mxGraphModel grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="start" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="492" y="65" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="o-plan" value="Elicitation plan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="58" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="collect" value="Collect documents" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="318" y="56" width="154" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="o-upload" value="Uploaded document" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="248" y="0" width="128" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="o-search" value="Search result" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="392" y="0" width="90" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="o-document" value="Selected document" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="335" y="118" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="extract" value="Extract stakeholder statements" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="325" y="178" width="140" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="o-statement" value="Stakeholder statement" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="158" y="178" width="138" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="build" value="Write the personas" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="178" width="120" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="o-persona" value="Persona" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="35" y="248" width="90" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="302" width="20" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="{either kind of input may be absent, but not both}" style="shape=note;size=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="34" y="0" width="174" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="note-line" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="note" target="o-upload">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="f1" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="start" target="collect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="o-plan" target="collect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f4" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;exitX=0.742;exitY=1;entryX=0.162;entryY=0;" edge="1" parent="1" source="o-upload" target="collect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f5" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.77;entryY=0;" edge="1" parent="1" source="o-search" target="collect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f6" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="collect" target="o-document">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f7" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="o-document" target="extract">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f8" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="extract" target="o-statement">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f9" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="o-statement" target="build">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f10" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="build" target="o-persona">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f11" style="endArrow=open;endSize=8;html=1;strokeColor=#000000;" edge="1" parent="1" source="o-persona" target="end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

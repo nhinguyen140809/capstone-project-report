@@ -3,8 +3,8 @@
 builtin = clear,rare,en-GB_to_en-US
 # Words that are correct here: a system status name, quoted Vietnamese, the degree BEng, and
 # spellings that are also American or are the usual heading of the faculty's reports, and the
-# metric ROUGE.
-ignore-words-list = cancelled,vai,beng,dialogue,acknowledgement,acknowledgements,rouge
+# metric ROUGE, and the key scrit of the identifiers of the criteria of the architectural style.
+ignore-words-list = cancelled,vai,beng,dialogue,acknowledgement,acknowledgements,rouge,scrit
 # LaTeX comments are not text of the report
 ignore-regex = (?<!\\)%.*
 # Files an editor build may leave next to the sources

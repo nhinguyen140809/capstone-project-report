@@ -1,0 +1,79 @@
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[shortlabels]{enumitem} % shortlabels keeps the [..] labels of the enumerate package
+
+% Usage: \begin{usecase}{Title of the use case}{uc-01} ... \end{usecase}
+% The second argument names the table: it is labelled tab:<id>, so the text can cite it with Table~\ref{tab:uc-01}.
+
+% The left column is just wide enough for the word below, so a label of several words wraps and a
+% longer word is hyphenated; the right column takes the rest of the line.
+\newcommand{\usecasewidestword}{requirements}
+\newlength{\usecaselabelwidth}
+\newcommand\tabularhead[2]{
+  \settowidth{\usecaselabelwidth}{\usecasewidestword}%
+  \begin{longtable}{|>{\raggedright\arraybackslash\hspace{0pt}}p{\usecaselabelwidth}|p{\dimexpr\linewidth-\usecaselabelwidth-4\tabcolsep-3\arrayrulewidth\relax}|}
+  \caption{Use case: #1}\label{tab:#2} \\
+    \hline
+    \textbf{Use case} & {\textbf{#1}} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Use case} & {\textbf{#1} (continued)} \\
+    \hline
+    \endhead
+    % A page that ends inside a flow gets a closing rule. It is drawn over the rule of the row
+    % above when the page ends after a row that has one, so the two never show as a double line.
+    \noalign{\kern-\arrayrulewidth\hrule height \arrayrulewidth}
+    \endfoot}
+
+% The rule below a row. A row command draws the rule of the row before it, so that a row that
+% continues the flow above can leave the rule out; the last row draws its own rule.
+\newif\ifusecaseruledue
+\newcommand\usecaserule{\ifusecaseruledue\hline\fi}
+\newcommand\usecaseruleafter{\global\usecaseruleduetrue}
+
+% A table breaks only between rows, so each step of a flow is a row of its own: a long flow then
+% continues on the next page under the "(continued)" line of the table. The left cell of a step
+% after the first stays empty, and the rule is drawn once, below the last step.
+% The step number sits at the left edge of the cell, and the text of a step that wraps is indented.
+% Inside the environment \item is the step of a flow (a list in a cell would need its own \item).
+\newcommand{\usecasestepindent}{1.45em}
+\newcounter{usecaselaststep}
+\newcounter{usecasesteprow}
+
+\newcommand\usecasestepopen[1]{%
+  \leftskip=\usecasestepindent\relax
+  \noindent\llap{\hbox to \usecasestepindent{#1\hfil}}\ignorespaces}
+
+% The break before a step is chosen before it is typeset, so that no conditional spans the cell
+% boundary. The first step of a flow opens no new row.
+\newcommand\usecasebreakfirst{}
+\newcommand\usecasebreaknext{\\ &}
+\newcommand\usecasestepbreak{%
+  \stepcounter{usecasesteprow}%
+  \csname usecasebreak\ifnum\value{usecasesteprow}>1 next\else first\fi\endcsname}
+
+% \item[4a.] gives the label, \item alone continues the numbers of the flow.
+\NewDocumentCommand{\usecaseitem}{o}{%
+  \usecasestepbreak
+  \IfNoValueTF{#1}
+    {\stepcounter{usecaselaststep}\usecasestepopen{\arabic{usecaselaststep}.}}
+    {\usecasestepopen{#1}}}
+
+\newcommand\addrow[2]{\usecaserule #1 & #2 \usecaseruleafter \\}
+
+% The last row of a table. Its rule allows no page break: after \hline a longtable that ends at the
+% foot of a page would repeat the rule at the top of the next one.
+\newcommand\addlastrow[2]{\usecaserule #1 & #2 \\ \noalign{\hrule height \arrayrulewidth}}
+
+% A flow numbered from 1.
+\newcommand\addmulrow[2]{%
+  \usecaserule #1 & \setcounter{usecaselaststep}{0}\setcounter{usecasesteprow}{0}#2 \usecaseruleafter \\}
+
+% More steps of the flow above. They continue its numbers and its rows, with no rule between.
+\newcommand\addbreakmulrow[1]{%
+  \noalign{\global\usecaseruleduefalse}
+  & \setcounter{usecasesteprow}{0}#1 \usecaseruleafter \\}
+
+\newenvironment{usecase}{\begingroup\setstretch{1.15}\let\item\usecaseitem\global\usecaseruleduefalse\tabularhead}
+{\end{longtable}\endgroup}

@@ -1,7 +1,13 @@
 \section{Summary}
 \label{sec:bg-summary}
 
-This chapter presented the technology stack of \sysname{}.
-The \gls{workflow} is a \gls{stategraph} built with LangGraph, the server program uses Python and FastAPI, and the web interface uses Next.js, React and TypeScript.
-Most choices follow from the need to run a long \gls{workflow} that stops for a person and to show its progress, with our team of three members.
+This chapter presented the concepts and the technologies that \sysname{} builds on.
+From \gls{re}, the project takes the iterative activities, with the negotiation of conflicts and \gls{validation}, three types of requirements with their quality characteristics, \glspl{userstory} and \gls{traceability}.
+A \gls{persona} gives a \gls{stakeholder} concrete content, and in a \gls{groundedpersona} this content is supported by quoted passages of documents.
+\Glspl{llm} can return \gls{structuredoutput}, call functions through tool use and draw on passages through \gls{rag}, but they have limitations such as \gls{hallucination} and \gls{sycophancy}.
+The \glspl{agent} of a \gls{maframework} can interact in several paradigms and structures.
+Generated requirements can be evaluated for diversity and with a rubric, and the runs by their cost.
+
+The system uses LangGraph for the \gls{workflow}, Python with FastAPI for the server program, and Next.js, React and TypeScript for the web interface.
+Most choices follow from the need to run a long \gls{workflow} that stops for a person and shows its progress, and from the size of our team.
 Chapter~\ref{chap:proposed-approach} will describe the proposed framework.

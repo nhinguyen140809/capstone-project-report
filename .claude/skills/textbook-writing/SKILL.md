@@ -99,9 +99,9 @@ aim as such ("is designed to", "aims to", "In the design, ..."), never as done.
 | Motivation, objectives, contributions, chapter summaries | None: state the aim and the contribution |
 | Scope | What this phase covers and demonstrates, and what it leaves to the next phase |
 | Comparison of related work or applications | The row of this project is marked, and the text below the table says what its marks rest on |
-| Requirements and design | The whole target design, with the parts that the prototype implements in a status column or one paragraph, outside the explanation of how the design works |
+| Requirements and design | The whole target design, without status marks; the lead-in of the requirements chapter points once to the implementation chapter |
 | Technology of the system | In the role and limitations of the technology concerned |
-| Implementation and demonstration | Only what exists |
+| Implementation and demonstration | Only what exists, and which requirements the prototype meets |
 | Next-phase plan | Everything that is still missing |
 
 When a status is removed from a passage, check that its place in this table states it. If that
@@ -114,6 +114,8 @@ place is not written yet, record it in the `cover` field of a note.
 - Follow [references/sentences.md](references/sentences.md) for the shape of each sentence and
   for the link between sentences.
 - Say who acts: "the analyst extracts the requirements".
+- Word each statement directly and formally, and use a literal expression rather than an image
+  whenever the reader understands it at once (references/sentences.md, Direct wording).
 - Use verbs rather than noun phrases ("evaluates", not "performs an evaluation of") and break
   long chains of modifiers.
 - Give one concrete instance after an abstract claim. Prefer the product idea used in the
@@ -156,7 +158,8 @@ Before finishing, read every hit of `grep -rnE '[Tt]he team' chapters` outside t
 2. **For truth.** Compare every claim with its source, using citing-sources for cited ones.
    Numbers and citations are unchanged, unless the user asked for a correction.
 3. **For sentences.** Apply [references/sentences.md](references/sentences.md) to every sentence
-   over 25 words and to every sentence that needs a second reading. Then read each paragraph from
+   over 25 words and to every sentence that needs a second reading. Check every sentence, short
+   ones too, for images that a literal expression can replace. Then read each paragraph from
    its start and name the relation of each sentence to the one before.
 4. **For machine patterns.** Follow
    [references/machine-patterns.md](references/machine-patterns.md).

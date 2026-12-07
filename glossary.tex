@@ -20,6 +20,14 @@ large amounts of text}]{llm}{LLM}{Large Language Model}
 \newacronym[description={the process of finding out, analyzing, writing down and checking what a system must do and under which constraints it must operate}]{re}{RE}{Requirements Engineering}
 \newacronym[description={a machine-based system that produces outputs such as predictions, recommendations or decisions for a given set of objectives}]{ai}{AI}{Artificial Intelligence}
 \newacronym[description={the law of the European Union on the protection of personal data}]{gdpr}{GDPR}{General Data Protection Regulation}
+\newacronym[description={a standard notation for diagrams that describe software}]{uml}{UML}{Unified Modeling Language}
+\newacronym[description={the guidelines of the World Wide Web Consortium that state how to make web content usable by people with disabilities}]{wcag}{WCAG}{Web Content Accessibility Guidelines}
+\newacronym[description={six qualities of a good user story}]{invest}{INVEST}{Independent, Negotiable, Valuable, Estimable, Small, Testable}
+\newacronym[description={a text format that holds data as named fields}]{json}{JSON}{JavaScript Object Notation}
+\newacronym[description={the average distance of the embeddings of a set of texts to their mean}]{mdc}{MDC}{Mean Distance to Centroid}
+\newacronym[description={the volume of the smallest convex set that contains the embeddings of a set of texts, computed after a reduction of their dimensions when the texts are few}]{chv}{CHV}{Convex Hull Volume}
+\newacronym[description={the use of computers and networks to store and process information}]{it}{IT}{Information Technology}
+\newacronym[description={a file format that keeps the layout of a document}]{pdf}{PDF}{Portable Document Format}
 
 % Names of models, metrics, tools and organizations
 \newglossaryentry{gpt}{name={GPT}, description={Generative Pre-trained Transformer, a family of large language models of OpenAI}}
@@ -30,6 +38,11 @@ large amounts of text}]{llm}{LLM}{Large Language Model}
 \newglossaryentry{quare}{name={QUARE}, description={Quality-Aware Requirements Analysis through Multi-Agent Dialectical Negotiation, a framework in which agents negotiate conflicts between quality requirements}}
 \newglossaryentry{rope}{name={ROPE}, description={Requirement-Oriented Prompt Engineering, an approach that trains people to write prompts as clear and complete requirements}}
 \newglossaryentry{xtrareg}{name={XTRAREG}, description={LLM-assisted Extraction of Regulatory Requirements, an approach that extracts regulatory requirements with a large language model and documents retrieved from legal sources}}
+\newglossaryentry{iec}{name={IEC}, description={International Electrotechnical Commission, which publishes international standards}}
+\newglossaryentry{acm}{name={ACM}, description={Association for Computing Machinery, a professional association for computing that publishes research and standards}}
+\newglossaryentry{ieee}{name={IEEE}, description={Institute of Electrical and Electronics Engineers, a professional association that publishes standards and research}}
+\newglossaryentry{iso}{name={ISO}, description={International Organization for Standardization, which publishes international standards}}
+\newglossaryentry{moscow}{name={MoSCoW}, description={a scheme that sorts requirements into the classes Must Have, Should Have, Could Have and Won't Have}}
 
 % Measures and evaluation terms
 \newglossaryentry{f1}{name={F1}, description={a score that combines precision and recall into one value and is high only when both are high}}
@@ -40,23 +53,35 @@ large amounts of text}]{llm}{LLM}{Large Language Model}
 % Terms of the field and of this project
 \newglossaryentry{agent}{name={agent}, description={a program in which a large language model plays one role and acts on the messages and documents it receives}}
 \newglossaryentry{artifact}{name={artifact}, description={a document or diagram that is produced during requirements engineering, such as a requirements specification}}
+\newglossaryentry{assistant}{name={assistant}, description={the agent that answers questions about the system and the project without changing any result}}
 \newglossaryentry{backlog}{name={backlog}, description={the ordered list of the features and tasks still to be done on a product}}
+\newglossaryentry{contextwindow}{name={context window}, description={the text that a model can refer to while it generates an answer, which has a limited size}}
 \newglossaryentry{elicitation}{name={requirements elicitation}, description={the activity in which engineers work with stakeholders to find out what they need}}
 \newglossaryentry{embedding}{name={embedding}, description={a list of numbers that a model computes for a text so that texts with a similar meaning get similar lists}}
+\newglossaryentry{epic}{name={epic}, description={a user story that is too large to implement as it is and is broken down into smaller ones}}
 \newglossaryentry{fewshot}{name={few-shot}, description={a way of prompting that gives a model a task together with a few examples}}
+\newglossaryentry{fitcriterion}{name={fit criterion}, plural={fit criteria}, description={a measurement with which one can test objectively whether a solution fits a requirement}}
 \newglossaryentry{groundedpersona}{name={grounded persona}, description={a persona based on statements found in documents about the domain and linked to the quoted passages that support it}}
+\newglossaryentry{hallucination}{name={hallucination}, description={text of a model that reads fluently but makes no sense or is not faithful to its input}}
 \newglossaryentry{hitl}{name={human-in-the-loop}, description={a design in which people give input or review results at chosen points of an automated run}}
 \newglossaryentry{intentrouting}{name={intent routing}, description={the step in which an agent reads a message of the user and decides which step of the workflow handles it}}
 \newglossaryentry{latentneed}{name={latent need}, description={a need that users have not put into words and others do not expect, although it strongly affects how attractive a product is to them}}
 \newglossaryentry{leasttomost}{name={least-to-most}, description={a way of prompting in which a model solves easier subproblems before harder ones}}
 \newglossaryentry{maframework}{name={multi-agent framework}, description={a framework that divides a task among several agents}}
+\newglossaryentry{modelprovider}{name={model provider}, description={a service that runs language models and answers the calls that programs make to it}}
 \newglossaryentry{persona}{name={persona}, description={a fictional character that represents a group of stakeholders, usually of the target users of a product}}
 \newglossaryentry{personaagent}{name={persona agent}, description={an agent that plays one persona}}
 \newglossaryentry{personaprompting}{name={persona prompting}, description={a way of prompting that tells a model which role to take}}
 \newglossaryentry{prompt}{name={prompt}, description={the text that tells a model what to do}}
+\newglossaryentry{revisionround}{name={revision round}, description={a repetition of earlier steps of the workflow to correct a result}}
 \newglossaryentry{reviewpoint}{name={review point}, description={a point where the system stops until a person has reviewed a result}}
+\newglossaryentry{searchservice}{name={search service}, description={a service that finds web pages or academic publications that match a query}}
 \newglossaryentry{specification}{name={specification}, description={the activity of writing requirements down in a standard form, and the document that results}}
+\newglossaryentry{stakeholderstatement}{name={stakeholder statement}, description={a passage of a document in which a member of a stakeholder group speaks about their own situation}}
 \newglossaryentry{stategraph}{name={state graph}, description={a diagram of steps, with the possible moves between them, whose steps all read and update one shared record}}
+\newglossaryentry{structuredoutput}{name={structured output}, description={an answer of a model that is constrained to follow a given schema}}
+\newglossaryentry{sycophancy}{name={sycophancy}, description={the tendency of a model to give answers that match the beliefs of the user rather than the truth}}
+\newglossaryentry{token}{name={token}, description={a unit of text that a language model processes, such as a word or a character}}
 \newglossaryentry{stakeholder}{name={stakeholder}, description={a person or group that a system affects and that therefore has a legitimate interest in it}}
 \newglossaryentry{tracelink}{name={trace link}, description={a record of where an entry of an artifact, such as a requirement, comes from}}
 \newglossaryentry{traceability}{name={requirements traceability}, description={the ability to follow the history of a requirement from its origin to its later use, and back again}}

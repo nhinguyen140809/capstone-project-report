@@ -3,9 +3,9 @@
     python3 scripts/setup_tools.py            Python packages, diagram tools, formatter and TeX packages
     python3 scripts/setup_tools.py --no-tex   leave TeX alone, e.g. when it runs in a container
 
-What is installed is declared in scripts/requirements.txt (Python, into .venv/),
-scripts/tools.json (PlantUML and the LaTeX formatter tex-fmt, into .tools/), scripts/dbml/ (DBML
-renderer, into .tools/) and scripts/tex-packages.txt (TeX, with tlmgr). Running it again installs
+What is installed is declared in scripts/config/requirements.txt (Python, into .venv/),
+scripts/config/tools.json (PlantUML and the LaTeX formatter tex-fmt, into .tools/), scripts/config/dbml/ (DBML
+renderer, into .tools/) and scripts/config/tex-packages.txt (TeX, with tlmgr). Running it again installs
 only what is missing or changed. Java, Node.js and the draw.io app are installed by hand.
 """
 
@@ -23,10 +23,10 @@ import venv
 import zipfile
 from pathlib import Path
 
-import project
+from lib import project
 
-REQUIREMENTS = project.SCRIPTS / "requirements.txt"
-TEX_PACKAGES = project.SCRIPTS / "tex-packages.txt"
+REQUIREMENTS = project.CONFIG / "requirements.txt"
+TEX_PACKAGES = project.CONFIG / "tex-packages.txt"
 # The processor names that platform.machine() uses, mapped to the ones in tools.json.
 PROCESSORS = {"amd64": "x86_64", "aarch64": "arm64"}
 

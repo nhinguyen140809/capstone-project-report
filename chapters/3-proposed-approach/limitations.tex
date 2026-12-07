@@ -1,0 +1,52 @@
+\section{Limitations and Planned Verification}
+\label{sec:pa-limitations}
+
+The approach has the following limitations:
+\begin{itemize}
+    \item \textbf{Simulated \glspl{stakeholder}:} the results are a starting point for work with real \glspl{stakeholder}, not a replacement for it.
+    \item \textbf{Remaining bias:} marking assumptions does not remove their influence, and adding details written by a model could make simulated answers more biased and more alike~\cite{li2025generatedpersonas}.
+    \item \textbf{Dependence on documents:} a need that neither the documents nor a \gls{persona} suggests is unlikely to appear.
+        A domain with few public documents is likely to yield few or narrow \glspl{persona} unless the user uploads some.
+    \item \textbf{Cost of grounding:} documents have to be searched, read and quoted before the first interview, which takes additional \glspl{token} and time.
+        % @need debate-omission
+        % kind: reason
+        % priority: high
+        % need: why the persona agents do not debate with each other to settle conflicts
+        % why: two reviewed frameworks use debate, and the committee is likely to ask why this one does not
+        % ask: Was debate left out because of cost, time, or a doubt that simulated stakeholders can
+        %   negotiate meaningfully?
+        % suggest: a simulated persona cannot commit a real group to a compromise, so the choice is left
+        %   to the user (not confirmed)
+        % checked: chapter 1, the architecture documents and the persona pipeline description of the
+        %   system state that personas do not react to each other and give no reason
+        % owner: team
+        % @end
+    \item \textbf{No debate:} the \glspl{personaagent} do not debate with each other, so disagreement is handled less fully than in frameworks whose \glspl{agent} negotiate (Section~\ref{sec:rw-gap}).
+\end{itemize}
+
+Table~\ref{tab:pa-verification} lists the comparisons planned for the next phase (Chapter~\ref{chap:next-phase}).
+None has been carried out, so no effect of the approach on the quality of requirements is established, and the benefit of \gls{traceability} will not be evaluated.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Planned verification of the main parts of the approach.}
+    \label{tab:pa-verification}
+    \begin{tabularx}{\linewidth}{|p{0.24\linewidth}|p{0.25\linewidth}|X|}
+        \hline
+        \textbf{Part of the approach} & \textbf{Concern addressed} & \textbf{Planned comparison} \\
+        \hline
+        Grounded personas & Ungrounded stakeholders & Several agents with grounded personas against several with personas written from the idea alone \\
+        \hline
+        Several persona agents & Few perspectives & Against methods that use no or one stakeholder perspective, and with 1, 3, 5 or 7 personas \\
+        \hline
+        Revision after the check & One pass in a fixed order & Against the same workflow without revision rounds after the check \\
+        \hline
+        Conflicts recorded without debate & Few perspectives & Adding debate rounds, to see whether more conflicts are settled \\
+        \hline
+        Human review & Unclear human role & Runs with different sets of review points, in which a script, a model or people review \\
+        \hline
+        Trace links & Weak links to sources & No measure is planned \\
+        \hline
+    \end{tabularx}
+\end{table}
