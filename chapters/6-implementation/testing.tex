@@ -1,0 +1,20 @@
+\section{Testing}
+\label{sec:impl-testing}
+
+The automated tests of the prototype replace the model providers and the search service by simulated answers, so they need no access key and cost nothing.
+The \term{code coverage} of a set of tests is the share of the statements of the source code that the tests execute.
+% @need coverage-source
+% kind: fact
+% priority: medium
+% need: the code coverage reported by the continuous integration of the prototype
+% why: the figures below were measured on one computer, because the pull request that adds the
+%   coverage reports of the server program to the continuous integration is not merged yet
+% ask: Once that pull request has run, do its three coverage comments give the same figures?
+% checked: the tests run locally on the version that this chapter describes
+% owner: team
+% @end
+We measured it for the three kinds of tests of the prototype.
+The unit tests of the web app run its pages and components against simulated answers of the server program, and they execute 94\% of the statements of the web app.
+The tests of the server program run the rules of the entries, the workflow with simulated models and the requests to the \gls{api}, and they execute 92\% of the statements of the server program.
+The end-to-end tests drive the web app in a browser against the server program, which answers with simulated models and a fixed set of documents, and they execute 81\% of its statements.
+No minimum of coverage is set, and the figures do not show that the tests check the right behavior, only which statements they execute.
