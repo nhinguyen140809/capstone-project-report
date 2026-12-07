@@ -1,0 +1,20 @@
+\section{Main Differences from the Design}
+\label{sec:impl-differences}
+
+The prototype differs from the design of Chapter~\ref{chap:system-design} in several places.
+This section describes the three main differences and the reasons for them, and Table~\ref{tab:impl-fr} counts the requirements that they leave out.
+
+\paragraph{Execution of runs.}
+In the design, workers execute the runs apart from the \gls{api} application (Section~\ref{sec:sd-execution}).
+In the prototype, the runs execute inside the process of the \gls{api} application.
+Workers need a database server that several processes can use at the same time, and logic that finds and continues the runs of a worker that stopped.
+One process was enough for the load of the demonstration, and we built the workflow first.
+As a result, a run that is in the middle of a step when the server program stops is marked as failed, and the user has to retry it.
+
+\paragraph{Comments and requested additions.}
+The comments of the user on entries (Section~\ref{sec:sd-comments}) and the requested additions, which are entries that the user asks the agents to add (Section~\ref{sec:sd-additions}), are not built.
+They need new data, new input to the agents and new screens, which exceeded the time of this phase.
+
+\paragraph{Viewers, access keys and notifications.}
+The sharing of a project with viewers, the access keys of model providers that a user stores, and the notifications of the user are not built.
+The demonstration has one user, and the research question of this phase,~\ref{rq:multiple-perspectives}, does not depend on them.
