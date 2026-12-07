@@ -141,11 +141,11 @@ Each evaluation question is answered with measures computed from the packages an
         \hline
         \textbf{Question} & \textbf{Computed measures} & \textbf{Rubric criteria} \\
         \hline
-        \ref{evq:coverage} & Number of distinct requirements; \acrshort{mdc}, \acrshort{chv} and Vendi Score; share of the expected \gls{stakeholder} types covered; number of \glspl{latentneed} & A1, A2, A4 \\
+        \ref{evq:coverage} & Number of distinct requirements; \acrshort{mdc}, \acrshort{chv} and Vendi Score; share of the expected \gls{stakeholder} types covered; number of \glspl{latentneed} & \ref{packagecrit:coverage}, \ref{packagecrit:stakeholder-coverage}, \ref{packagecrit:insight} \\
         \hline
-        \ref{evq:grounding} & Share of \gls{persona} traits and requirements that can be traced to a source document; Vendi Score of the \glspl{persona} & E1 to E6 \\
+        \ref{evq:grounding} & Share of \gls{persona} traits and requirements that can be traced to a source document; Vendi Score of the \glspl{persona} & \ref{personacrit:realism}--\ref{personacrit:usefulness} \\
         \hline
-        \ref{evq:quality} & None & B1 to B5, C1 to C6, A3, A5 to A7; ranking of the packages of a scenario \\
+        \ref{evq:quality} & None & \ref{requirementcrit:necessary}--\ref{requirementcrit:correct}, \ref{storycrit:independent}--\ref{storycrit:testable}, \ref{packagecrit:relevance}, \ref{packagecrit:consistency}--\ref{packagecrit:usefulness}; ranking of the packages of a scenario \\
         \hline
         \ref{evq:cost} & Input, output and cached tokens, cost and duration, per run and per \gls{agent} role, including the shared backlog generator of the baselines & None \\
         \hline
@@ -176,8 +176,8 @@ The overlap of two runs is the share of the requirements of one run that have a 
 
 A rubric, as Section~\ref{sec:bg-metrics-judge} explains, lists the criteria of a rating with a description of the possible scores.
 The rubric of the evaluation has 24 criteria at four levels, listed in Table~\ref{tab:eval-rubric}.
-Criteria A1 to A7 rate a package as a whole, B1 to B5 each requirement, C1 to C6 each \gls{userstory}, and E1 to E6 the \glspl{persona} and their interviews.
-B1 to B5 are a subset of the characteristics of a requirement in \gls{iso}/\gls{iec}/\gls{ieee} 29148, and C1 to C6 are the \acrshort{invest} criteria.
+Criteria \ref{packagecrit:coverage}--\ref{packagecrit:usefulness} rate a package as a whole, \ref{requirementcrit:necessary}--\ref{requirementcrit:correct} each requirement, \ref{storycrit:independent}--\ref{storycrit:testable} each \gls{userstory}, and \ref{personacrit:realism}--\ref{personacrit:usefulness} the \glspl{persona} and their interviews.
+\ref{requirementcrit:necessary}--\ref{requirementcrit:correct} are a subset of the characteristics of a requirement in \gls{iso}/\gls{iec}/\gls{ieee} 29148, and \ref{storycrit:independent}--\ref{storycrit:testable} are the \acrshort{invest} criteria.
 Each criterion is scored from 1 (very poor) through 2 (poor), 3 (acceptable) and 4 (good) to 5 (excellent).
 The table describes the scores 1, 3 and 5, and the scores 2 and 4 lie between them.
 
@@ -195,33 +195,33 @@ The table describes the scores 1, 3 and 5, and the scores 2 and 4 lie between th
     \hline
     \endhead
     \multicolumn{6}{|l|}{\textbf{Package}} \\ \hline
-    A1 & Coverage of needs & Do the requirements cover the needs that the idea implies? & Most needs are missing & The main needs are covered, several secondary ones are missing & Nearly every expected need is covered \\ \hline
-    A2 & \Gls{stakeholder} coverage & Are the needs of every \gls{stakeholder} type of the scenario addressed? & Only one type is addressed & Most types appear, some only briefly & Every type has specific needs \\ \hline
-    A3 & Relevance & Are the requirements specific to this idea rather than generic? & Mostly generic & About half are specific & Nearly all are specific \\ \hline
-    A4 & Insight & Does the set find \glspl{latentneed}, edge cases or risks? & Nothing beyond the idea & A few needs or risks that are not obvious & Several important needs, risks or edge cases that a reader might have missed \\ \hline
-    A5 & Consistency & Is the set free of contradictions and duplicates? & Many & A few minor overlaps & None \\ \hline
-    A6 & Feasibility & Could an ordinary team build what is asked? & Much is unrealistic & Mostly realistic, some doubtful & Fully realistic \\ \hline
-    A7 & Overall usefulness & How useful is the set as a starting point for a team? & The team would start over & Useful after substantial editing & Usable almost as it is \\ \hline
+    \defid{packagecrit}{coverage} & Coverage of needs & Do the requirements cover the needs that the idea implies? & Most needs are missing & The main needs are covered, several secondary ones are missing & Nearly every expected need is covered \\ \hline
+    \defid{packagecrit}{stakeholder-coverage} & \Gls{stakeholder} coverage & Are the needs of every \gls{stakeholder} type of the scenario addressed? & Only one type is addressed & Most types appear, some only briefly & Every type has specific needs \\ \hline
+    \defid{packagecrit}{relevance} & Relevance & Are the requirements specific to this idea rather than generic? & Mostly generic & About half are specific & Nearly all are specific \\ \hline
+    \defid{packagecrit}{insight} & Insight & Does the set find \glspl{latentneed}, edge cases or risks? & Nothing beyond the idea & A few needs or risks that are not obvious & Several important needs, risks or edge cases that a reader might have missed \\ \hline
+    \defid{packagecrit}{consistency} & Consistency & Is the set free of contradictions and duplicates? & Many & A few minor overlaps & None \\ \hline
+    \defid{packagecrit}{feasibility} & Feasibility & Could an ordinary team build what is asked? & Much is unrealistic & Mostly realistic, some doubtful & Fully realistic \\ \hline
+    \defid{packagecrit}{usefulness} & Overall usefulness & How useful is the set as a starting point for a team? & The team would start over & Useful after substantial editing & Usable almost as it is \\ \hline
     \multicolumn{6}{|l|}{\textbf{Requirement}} \\ \hline
-    B1 & Necessary & Is the requirement needed for this idea? & Not needed or out of scope & Useful but could be dropped & Clearly needed; removing it leaves a gap \\ \hline
-    B2 & Unambiguous & Can it be read in only one way? & Vague or several readings & One main reading, some terms undefined & Precise, one reading \\ \hline
-    B3 & Singular & Does it state exactly one requirement? & Bundles several & Mostly one, with a minor addition & Exactly one \\ \hline
-    B4 & Verifiable & Could a test or a measurement show that it is met? & No way to test it & Testable in principle, criterion unclear & A clear test or measure \\ \hline
-    B5 & Correct & Is it consistent with the scenario? & Contradicts the scenario & Partly matches, with assumptions not in the scenario & Fully consistent \\ \hline
+    \defid{requirementcrit}{necessary} & Necessary & Is the requirement needed for this idea? & Not needed or out of scope & Useful but could be dropped & Clearly needed; removing it leaves a gap \\ \hline
+    \defid{requirementcrit}{unambiguous} & Unambiguous & Can it be read in only one way? & Vague or several readings & One main reading, some terms undefined & Precise, one reading \\ \hline
+    \defid{requirementcrit}{singular} & Singular & Does it state exactly one requirement? & Bundles several & Mostly one, with a minor addition & Exactly one \\ \hline
+    \defid{requirementcrit}{verifiable} & Verifiable & Could a test or a measurement show that it is met? & No way to test it & Testable in principle, criterion unclear & A clear test or measure \\ \hline
+    \defid{requirementcrit}{correct} & Correct & Is it consistent with the scenario? & Contradicts the scenario & Partly matches, with assumptions not in the scenario & Fully consistent \\ \hline
     \multicolumn{6}{|l|}{\textbf{User story}} \\ \hline
-    C1 & Independent & Can it be built without other stories? & Needs several others & Depends on one or two & Self-contained \\ \hline
-    C2 & Negotiable & Does it state a need and leave the solution open? & Dictates the solution & Some details of the solution, need clear & States the need, solution open \\ \hline
-    C3 & Valuable & Are there a clear user and a clear benefit? & No clear user or benefit & Benefit given, value weak & Clear user, goal and benefit \\ \hline
-    C4 & Estimable & Could a team estimate the effort? & Too vague & Estimable with assumptions & Clear enough now \\ \hline
-    C5 & Small & Does it fit in one iteration? & Clearly an epic & Large, may need splitting & Fits easily \\ \hline
-    C6 & Testable & Are the acceptance criteria complete and checkable? & None, or not checkable & Some, incomplete & Complete and checkable \\ \hline
+    \defid{storycrit}{independent} & Independent & Can it be built without other stories? & Needs several others & Depends on one or two & Self-contained \\ \hline
+    \defid{storycrit}{negotiable} & Negotiable & Does it state a need and leave the solution open? & Dictates the solution & Some details of the solution, need clear & States the need, solution open \\ \hline
+    \defid{storycrit}{valuable} & Valuable & Are there a clear user and a clear benefit? & No clear user or benefit & Benefit given, value weak & Clear user, goal and benefit \\ \hline
+    \defid{storycrit}{estimable} & Estimable & Could a team estimate the effort? & Too vague & Estimable with assumptions & Clear enough now \\ \hline
+    \defid{storycrit}{small} & Small & Does it fit in one iteration? & Clearly an epic & Large, may need splitting & Fits easily \\ \hline
+    \defid{storycrit}{testable} & Testable & Are the acceptance criteria complete and checkable? & None, or not checkable & Some, incomplete & Complete and checkable \\ \hline
     \multicolumn{6}{|l|}{\textbf{\Glspl{persona} and interviews}} \\ \hline
-    E1 & Realism & Are the \glspl{persona} believable people? & Generic or exaggerated & Plausible but thin & Believable and specific \\ \hline
-    E2 & Distinctness & Do the \glspl{persona} differ in needs and views? & Interchangeable & Some differences & Clearly different, some in tension \\ \hline
-    E3 & Grounding & Are the traits of the \glspl{persona} supported by the listed evidence? & No support & Some traits supported & Every key trait supported \\ \hline
-    E4 & Question quality & Are the interview questions specific and open? & Generic or leading & Mostly relevant, few follow-up questions & Specific, open, good follow-up questions \\ \hline
-    E5 & Answer consistency & Do the answers stay in character? & Contradict the \gls{persona} & Mostly in character & Always in character \\ \hline
-    E6 & Usefulness & Did the interviews bring out useful needs? & Nothing new & A few useful points & Several valuable insights \\ \hline
+    \defid{personacrit}{realism} & Realism & Are the \glspl{persona} believable people? & Generic or exaggerated & Plausible but thin & Believable and specific \\ \hline
+    \defid{personacrit}{distinctness} & Distinctness & Do the \glspl{persona} differ in needs and views? & Interchangeable & Some differences & Clearly different, some in tension \\ \hline
+    \defid{personacrit}{grounding} & Grounding & Are the traits of the \glspl{persona} supported by the listed evidence? & No support & Some traits supported & Every key trait supported \\ \hline
+    \defid{personacrit}{question-quality} & Question quality & Are the interview questions specific and open? & Generic or leading & Mostly relevant, few follow-up questions & Specific, open, good follow-up questions \\ \hline
+    \defid{personacrit}{answer-consistency} & Answer consistency & Do the answers stay in character? & Contradict the \gls{persona} & Mostly in character & Always in character \\ \hline
+    \defid{personacrit}{usefulness} & Usefulness & Did the interviews bring out useful needs? & Nothing new & A few useful points & Several valuable insights \\ \hline
 \end{longtable}
 \endgroup
 
@@ -249,7 +249,7 @@ Each is written in the same template, its requirements and \glspl{userstory} are
 Only we keep the list that links each code to its method.
 Each package is rated by two raters with a background in software engineering.
 A rater receives the four packages of one scenario together, in a shuffled order.
-Every rater rates criteria A1 to A7, B1 to B5 and C1 to C6 for every package, and E1 to E6 only for the 16 packages of \sysname{} and its variant without grounding, since the other methods have no \glspl{persona} of their own.
+Every rater rates criteria \ref{packagecrit:coverage}--\ref{packagecrit:usefulness}, \ref{requirementcrit:necessary}--\ref{requirementcrit:correct} and \ref{storycrit:independent}--\ref{storycrit:testable} for every package, and \ref{personacrit:realism}--\ref{personacrit:usefulness} only for the 16 packages of \sysname{} and its variant without grounding, since the other methods have no \glspl{persona} of their own.
 The \glspl{userstory} of Zero-shot and iReDev come from the shared backlog generator.
 Before the rating, every rater rates one practice package, which is not among the 32, and the raters discuss their scores together.
 After the rating, each rater ranks the four packages of the scenario and chooses the one that they would give to a development team.
@@ -258,7 +258,7 @@ Each rater also states their role, their experience, how well they know \gls{iso
 The ratings are entered in two spreadsheet templates that do not name any method.
 In the first, one copy for each pair of a package and a rater, separate sheets hold the scores of the requirements, the stories, the set as a whole with three written answers (missing needs, strongest point, weakest point) and the \glspl{persona}.
 The second, one copy for each rater, holds the background of the rater, the ranking of the packages, and the time spent, the confidence and comments on the rubric.
-The scores of the people answer \ref{evq:coverage} through A1, A2 and A4, \ref{evq:grounding} through E1 to E6, and \ref{evq:quality} through the other criteria and the ranking.
+The scores of the people answer \ref{evq:coverage} through \ref{packagecrit:coverage}, \ref{packagecrit:stakeholder-coverage} and \ref{packagecrit:insight}, \ref{evq:grounding} through \ref{personacrit:realism}--\ref{personacrit:usefulness}, and \ref{evq:quality} through the other criteria and the ranking.
 Their comparison with the scores of the judge decides whether the judge can be used for the runs that no person rates.
 MetaGPT-WritePRD, \gls{mare}, \gls{quare} and the variants of \ref{evq:design-choices} are rated only by the judge.
 

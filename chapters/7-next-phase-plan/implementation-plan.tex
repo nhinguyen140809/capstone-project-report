@@ -20,7 +20,7 @@ The next phase will add explicit rounds of debate between the \glspl{personaagen
 \subsection{Quality of the Results}
 \label{sec:impl-quality}
 
-The evaluation needs an \term{evaluation harness}, a program that runs each compared method on each scenario in the same way and with the same models (Section~\ref{sec:eval-setup}).
+The evaluation needs an evaluation harness, a program that runs each compared method on each scenario in the same way and with the same models (Section~\ref{sec:eval-setup}).
 Once \sysname{} is connected to the harness, we will also use it to improve the accuracy of the results in small, measured steps.
 Each step changes one of three things: the tools that the \glspl{agent} can call, the \glspl{prompt} that instruct them, or the environment in which they run, such as the models and the settings of a run.
 After each change, the harness runs the same scenarios again, so that a change is kept only when the measures improve.

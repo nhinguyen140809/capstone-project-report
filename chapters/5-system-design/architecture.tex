@@ -57,7 +57,7 @@ Every block serves at least one requirement, and Section~\ref{sec:sd-traceabilit
     Database access & Opens the connections and the transactions of the database; each module holds the tables of its own data & \ref{nfr:replay}, \ref{nfr:restart}, \ref{nfr:comment-concurrency} \\ \hline
     Security services & Hashing of passwords, encryption of keys and the limit on the rate of requests & \ref{nfr:keys}, \ref{nfr:passwords}, \ref{nfr:login-rate} \\ \hline
     Settings & Reads the settings of the system once at its start, such as the default model of each role and the monthly budget, and passes them on explicitly & \ref{nfr:role-config}, \ref{nfr:budget-config} \\ \hline
-    Evaluation harness & Executes the workflow without the \gls{api} application, for the experiments of the next phase and for the automated tests & \ref{nfr:simulated} \\ \hline
+    \term{Evaluation harness} & Executes the workflow without the \gls{api} application, for the experiments of the next phase and for the automated tests & \ref{nfr:simulated} \\ \hline
 \end{longtable}
 \endgroup
 % @need client-type
