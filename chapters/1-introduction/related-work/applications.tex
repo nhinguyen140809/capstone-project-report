@@ -62,7 +62,7 @@ Figure~\ref{fig:rw-iredev} shows the interface after the run, with the artifact 
 Spec Kit is an open-source toolkit that adds a chain of commands to a coding agent~\cite{speckit2026}.
 The commands write a specification, clarify it, plan the design and split the work into tasks.
 A \term{\gls{userstory}} is a short statement of a requirement that says who needs something from a system, what that is and, optionally, why~\cite[Sec.~1]{lucassen2016userstories}.
-In the trial, Spec Kit produced a specification that contained five \glspl{userstory}, ranked from P1 to P3, 25 numbered functional requirements and a checklist for the quality of the specification.
+In the trial, Spec Kit produced a specification that contained five \glspl{userstory}, ranked in three priority levels, 25 numbered functional requirements and a checklist for the quality of the specification.
 Each story has acceptance criteria, the conditions that a result must meet to be accepted, written as a given situation, an action and an outcome.
 According to its documentation, each task also carries a label with the \gls{userstory} that it belongs to~\cite{speckit2026}.
 
@@ -70,7 +70,7 @@ According to its documentation, each task also carries a label with the \gls{use
 BMAD-METHOD is an open-source set of \glspl{agent} for agile software development~\cite{bmad2026}, an approach in which software is built and released in small steps~\cite[p.~74]{sommerville2016software}.
 Its \glspl{agent} can discuss a question together and show where their viewpoints differ~\cite{bmad2026}.
 In the trial, it first turned the notes of the \glspl{stakeholder} into a source file in which every quote links back to its place in the original notes.
-From this file it produced a product document for the whole initiative, with eleven objectives and five epics, which are large features that are later split into \glspl{userstory}.
+From this file it produced a product document for the whole initiative, with eleven objectives and five \term{\glspl{epic}}, which are large features that are later split into \glspl{userstory}.
 Each epic cites the notes that motivated it, so the links back to the notes stop at the level of epics.
 The trial ended at this product document, so it produced no \glspl{userstory} and no acceptance criteria.
 According to its documentation, a later step breaks each epic into ordered stories and writes acceptance criteria for each of them, but the documentation states no priority for the stories~\cite{bmad2026howitworks}.
@@ -81,7 +81,7 @@ It is an integrated development environment, a desktop program in which develope
 In the chat pane the user describes the feature, answers clarifying questions and approves each document before the next phase starts.
 
 In the trial, Kiro read both the product idea and the notes of the \glspl{stakeholder} from the project folder.
-It produced 33 requirements in ten categories, a design document with an architecture and a database schema, and 12 tasks.
+It produced 33 requirements in ten categories, a design document with an architecture, a database \term{schema} that describes its tables and their fields, and 12 tasks.
 Each requirement is marked \texttt{MUST}, \texttt{SHOULD} or \texttt{MAY}, so Kiro ranks the requirements.
 % @need kiro-trial-mode
 % kind: fact
@@ -110,7 +110,7 @@ Figure~\ref{fig:rw-kiro} shows the requirements document in Kiro, with the three
 ChatPRD is a web-based editor that writes product documents, among them \term{\glspl{prd}}, which state what a product has to do and for whom~\cite{chatprd2026writing}.
 The user describes a product in a chat pane and selects a template, and ChatPRD writes a structured document in an editor that keeps every version of it.
 In the trial, the document of ChatPRD opened with a summary, business and user goals, and non-goals.
-It then contained eight \glspl{userstory}, functional requirements with the priorities P0 and P1, a user experience in seven steps, success metrics, technical considerations and a plan of four milestones.
+It then contained eight \glspl{userstory}, functional requirements with two priority levels, a user experience in seven steps, success metrics, technical considerations and a plan of four milestones.
 The priorities rank the functional requirements, whereas the \glspl{userstory} have none.
 ChatPRD produced no acceptance criteria for individual requirements.
 Figure~\ref{fig:rw-chatprd} shows the generated \gls{prd} in the editor, with the chat pane on the left and the document on the right.
