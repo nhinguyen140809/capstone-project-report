@@ -1,8 +1,8 @@
 \section{Non-Functional Requirements}
-\label{sec:sd-nfr}
+\label{sec:ra-nfr}
 
 An \gls{nfr} states how well the system must work.
-Table~\ref{tab:sd-nfr} groups the requirements by the quality characteristics of the product quality model of \gls{iso}/\gls{iec} 25010~\cite{iso25010}.
+Table~\ref{tab:ra-nfr} groups the requirements by the quality characteristics of the product quality model of \gls{iso}/\gls{iec} 25010~\cite{iso25010}.
 The model names nine characteristics, of which the table uses seven.
 Table~\ref{tab:ra-nfr-needs} states the needs that each of the seven serves.
 % @need omitted-quality-characteristics
@@ -27,10 +27,10 @@ Where a requirement of the table concerns a function that is not of Must Have, i
         \hline
         \textbf{Quality characteristic} & \textbf{Needs served} \\
         \hline
-        Performance efficiency & To follow a long run and to cancel or retry it, and to limit the cost (\ref{nfr:cost-limit}) \\ \hline
+        Performance efficiency & To follow a long run and to cancel or retry it, to limit the cost (\ref{nfr:cost-limit}), and to use the pages without waiting for them (\ref{nfr:page-load}) \\ \hline
         Reliability & To follow a long run and to cancel or retry it, and to comment while the \glspl{agent} work (\ref{nfr:comment-concurrency}) \\ \hline
         Security & To restrict access to a project, and the needs of the providers of external services \\ \hline
-        Interaction capability & All needs of the user, because each is met through the pages of the system \\ \hline
+        Interaction capability & All needs of the user, because each is met through the pages of the system, and to use the pages with a disability of sight, hearing or movement (\ref{nfr:accessibility}) \\ \hline
         Functional suitability & To obtain checked results with an identified origin \\ \hline
         Maintainability & The needs of the development team \\ \hline
         Flexibility & The needs of the development team \\ \hline
@@ -51,6 +51,14 @@ A salted hash is a one-way code that is computed from a password and a random va
 The System Usability Scale is a questionnaire of ten items about the usability of a system~\cite{hyzy2022sus}.
 A score on the scale ranges from 0 to 100.
 
+The limits on time follow published guidance for the web.
+A response within 1 s is about the limit at which the flow of thought of the user stays uninterrupted~\cite{nielsen1993usability}, and \ref{nfr:response-time} sets this limit for the requests that need no call to a model provider.
+The speed of a page is judged by three measures of the Web Vitals of Google, each with a limit that Google recommends at the 75th percentile of page loads~\cite{walton2024webvitals}, which is met when 75\% of the loads stay within it.
+The \term{largest contentful paint} is the time from the start of a page load until the largest text block, image or video in view is displayed.
+The \term{interaction to next paint} is the delay between an input of the user and the next update of the page that shows its result, taken as the value that all or nearly all inputs of a visit stay below.
+The \term{cumulative layout shift} is a score of how much the elements in view move without an action of the user.
+The \term{\gls{wcag}} state how to make web content usable by people with disabilities, and a page meets their Level AA when it satisfies all the success criteria of Levels A and AA~\cite{wcag22}.
+
 % @need run-time-and-cost
 % kind: decision
 % priority: medium
@@ -64,7 +72,7 @@ A score on the scale ranges from 0 to 100.
 \begingroup\setstretch{1.15}\small
 \begin{longtable}{|p{3.6em}|p{\dimexpr\linewidth-6.6em-6\tabcolsep-4\arrayrulewidth\relax}|p{3em}|}
     \caption{Non-functional requirements.}
-    \label{tab:sd-nfr} \\
+    \label{tab:ra-nfr} \\
     \hline
     \textbf{ID} & \textbf{Requirement} & \textbf{Verif.} \\
     \hline
@@ -82,12 +90,30 @@ A score on the scale ranges from 0 to 100.
     % ask: Are these the load and the response times that the system has to meet?
     % suggest: the values as written; the planning document of the prototype names about 10 to 20
     %   users as a first guess (not confirmed and not measured)
-    % checked: no measurement of the prototype exists
+    % checked: no measurement of the prototype exists; the limit of 1 s is the limit for an
+    %   uninterrupted flow of thought in Nielsen (1993), read as an excerpt on the site of the
+    %   Nielsen Norman Group on 6 December 2026; no source gives the limit of 2 s or the 20 users
     % owner: team
     % @end
     \tablegroup{3}{Performance efficiency}
     \defid{nfr}{response-time} & While 20 users each follow a run of their own at the same time, 95\% of the requests that the application sends to the server and that need no call to a model provider are answered within 1 s. & T \\ \hline
     \defid{nfr}{event-delay} & While 20 users each follow a run of their own at the same time, 95\% of the events of a run appear on an open page of the conversation within 2 s of their creation. & T \\ \hline
+    % @need page-load-conditions
+    % kind: decision
+    % priority: medium
+    % need: the conditions under which the speed of a page is measured: the devices, the connection,
+    %   the pages and the number of loads
+    % why: the limits are those that Google recommends for the page loads of real users, and a test
+    %   needs a fixed setting to give a result
+    % ask: Does the system have to support mobile devices, and on which device and connection, for
+    %   which pages and over how many loads is the speed of a page measured?
+    % suggest: a current desktop browser on a broadband connection, every page of the application and
+    %   20 loads of each page (not confirmed and not measured)
+    % checked: Web Vitals gives the limits at the 75th percentile of page loads across mobile and
+    %   desktop devices and states no test condition; no measurement of the prototype exists
+    % owner: team
+    % @end
+    \defid{nfr}{page-load} & For 75\% of the loads of each page of the application, the largest contentful paint is at most 2.5 s, the interaction to next paint is at most 200 ms and the cumulative layout shift is at most 0.1. & T \\ \hline
     % @need step-limit
     % kind: decision
     % priority: medium
@@ -104,7 +130,18 @@ A score on the scale ranges from 0 to 100.
     \defid{nfr}{disconnect} & A run continues when the user closes the application or loses the connection. & T \\ \hline
     \defid{nfr}{replay} & An application that connects again shows all the events of the run that it missed, in their order. & T \\ \hline
     \defid{nfr}{resume} & A retried run makes no new call to a model provider for a step that was completed before the run failed. & T \\ \hline
-    \defid{nfr}{restart} & After a restart of the server, a run that had not started or was waiting for the user is not lost, and a run that was executing a step is marked as failed and can be retried. & T \\ \hline
+    % @need restart-limits
+    % kind: decision
+    % priority: medium
+    % need: the time within which a run continues after the part of the system that executes it
+    %   stops, and the number of times that it is executed again before it is marked as failed
+    % why: the requirement is tested against these numbers
+    % ask: Are 2 minutes and 2 further executions the limits that the team wants?
+    % suggest: 2 minutes and 2 further executions (not confirmed and not measured)
+    % checked: the planning notes and the architecture drafts of the prototype give no values
+    % owner: team
+    % @end
+    \defid{nfr}{restart} & After a restart of the server, a run that had not started or was waiting for the user is not lost. When the part of the system that executes a run stops during a step, the run continues from the state saved after its last completed step within 2 minutes of the stop, and a run that stops this way for the third time is marked as failed and can be retried. & T \\ \hline
     % Before shortening: \defid{nfr}{comment-concurrency} & A comment can be saved while a run writes the same artifact, and neither the comment nor the change that the run makes is rejected or lost. & T \\ \hline
     \defid{nfr}{comment-concurrency} & When a comment is saved while a run writes the same \gls{artifact}, both the comment and the change of the run are kept. & T \\ \hline
     \tablegroup{3}{Security}
@@ -154,19 +191,25 @@ A score on the scale ranges from 0 to 100.
     % @end
     \tablegroup{3}{Interaction capability}
     \defid{nfr}{one-page} & The page of a conversation shows the current stage, the review point at which the run waits and the results that the run has changed, so that the user need not open another page to see them. & D \\ \hline
-    \defid{nfr}{usability-study} & In a study with 5 or more participants from outside the team, the mean score on the System Usability Scale is 68 or higher. & U \\ \hline
-    \tablegroup{3}{Functional suitability}
-    % @need entry-structure-definition
-    % kind: content
+    % @need accessibility-checks
+    % kind: decision
     % priority: medium
-    % need: the structure of each kind of entry and the kinds of entries that a trace link may join
-    % why: without them the requirement cannot be tested
-    % ask: Will the design chapter list the structures and the permitted links?
-    % cover: a table in the design chapter that the requirement can refer to
-    % checked: this chapter does not list them
+    % need: who checks the conformance of every page and with which means
+    % why: the requirement is a pass or fail condition over all pages, and the guidelines cover more
+    %   than an automated check can test
+    % ask: Is Level AA the level that the team wants, and do automated checks of every page together
+    %   with a manual check of the main pages suffice?
+    % suggest: Level AA of version 2.2, automated checks on every page in the browser tests and a
+    %   manual check of the conversation page with a keyboard and a screen reader (not confirmed)
+    % checked: the specification defines Level AA as all success criteria of Levels A and AA; no
+    %   accessibility check exists in the prototype or in the requirements
     % owner: team
     % @end
-    \defid{nfr}{entry-structure} & The system saves an entry only if it has the structure that its kind requires and its trace links join permitted kinds of entries. & T \\ \hline
+    \defid{nfr}{accessibility} & Every page of the application meets all the success criteria of Levels A and AA of the \gls{wcag} 2.2. & T, I \\ \hline
+    \defid{nfr}{usability-study} & In a study with 5 or more participants from outside the team, the mean score on the System Usability Scale is 68 or higher. & U \\ \hline
+    \tablegroup{3}{Functional suitability}
+    % Before removing the tables: \defid{nfr}{entry-structure} & The system saves an entry only if it has the structure that its kind requires (Table~\ref{tab:sd-entry-kinds}) and its trace links join permitted kinds of entries (Table~\ref{tab:sd-link-types}). & T \\ \hline
+    \defid{nfr}{entry-structure} & The system saves an entry only if it has the structure that its kind requires, and its trace links join only the kinds of entries that the type of the link permits. & T \\ \hline
     \defid{nfr}{no-cycles} & No entry is derived from itself or depends on itself through a chain of trace links. & T \\ \hline
     \defid{nfr}{stale-change} & A change that is based on an outdated version of an entry is rejected. & T \\ \hline
     \tablegroup{3}{Maintainability}

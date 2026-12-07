@@ -1,0 +1,178 @@
+\section{Behavior}
+\label{sec:sd-behavior}
+
+This section describes how the building blocks work together: how a run is executed and kept correct, how the page follows it, how the decisions, messages and comments of the user reach it, and what happens when something fails.
+
+\subsection{Life Cycle of a Run}
+\label{sec:sd-lifecycle}
+
+A run has one of six statuses, and Figure~\ref{fig:sd-run-lifecycle} shows the transitions between them.
+A run is \emph{unfinished} while it is queued, running or interrupted, and it is \emph{interrupted} while it waits at a review point.
+The number of times that a stopped worker's run is queued again is limited by \ref{nfr:restart}.
+A cancelled run keeps what its completed steps wrote.
+A retry of a failed run creates a new run that starts from the saved state after the last completed step, and the system first restores the entries of the project to that state in one transaction.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/run-lifecycle}
+    \caption{State machine of a run.}
+    \label{fig:sd-run-lifecycle}
+\end{figure}
+
+\subsection{One Unfinished Run in a Project}
+\label{sec:sd-single-run}
+
+Two conversations of one project could start runs that write the same entry (\ref{fr:single-run}).
+The system can allow no second run while one is unfinished in the project, or it can let runs execute together and repeat a step that finds, when it saves its results, that another run has changed an entry that it writes.
+The second option wastes the calls to a model that the repeated step has already made.
+We chose the first option: the system checks that the project has no unfinished run and writes the new run in one transaction, so that of two start requests that arrive together one is rejected, and its answer names the conversation that holds the run.
+The rule counts the runs of the main workflow only, because an answer of the assistant is a run of another workflow (Section~\ref{sec:sd-assistant}) that writes nothing.
+
+Entries, versions and trace links are therefore written by one party at a time, and the check of the version of an entry remains as a last guard (\ref{nfr:stale-change}).
+The cost is that a run which waits at a review point also holds the project: the other conversations wait until the user answers or cancels, a message sent there is marked as not delivered, and the page says which conversation holds the run.
+
+\subsection{Steps of a Run}
+\label{sec:sd-steps}
+
+A run is a sequence of steps, each one action of one agent, and Figure~\ref{fig:sd-step-activity} shows what the system does for each.
+Before it calls a model, the system checks the cost limit of the run, the monthly budget of the user and the number of steps, so that the run stops before it exceeds a limit (\ref{nfr:cost-limit}, \ref{nfr:bounded-run}).
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/step-activity}
+    \caption{Activity diagram of one step of a run.}
+    \label{fig:sd-step-activity}
+\end{figure}
+
+The Entries, Comments and Conversations modules each save their part of the output in the one transaction of Section~\ref{sec:sd-execution}, after the domain rules have checked it (Section~\ref{sec:sd-workflow}).
+The events that show the progress of the step, such as the text as it is produced, are saved earlier, each in a short transaction of its own; the stream sends only events that are already in the database, so that every event that the page received can be sent again (\ref{nfr:replay}).
+The point between two steps, where everything that the previous step wrote is saved, is a \term{safe point}.
+Cancel requests, messages that arrived and comments that the user asked to address take effect at a safe point, never in the middle of a step.
+
+\subsection{Events and the Page}
+\label{sec:sd-events}
+
+The page shows the progress of a run and must show it again, complete, after a reload or a lost connection (\ref{fr:progress}, \ref{nfr:replay}).
+The system writes every event to a log in the database, with a number that increases by one in each run, and the stream follows that log, so that a page that connects again receives the events after the last one that it has.
+The worker cannot send the events to the page itself, because the page is connected to the \gls{api} application and not to the worker.
+Table~\ref{tab:sd-decisions} records how the progress reaches the page and how the events pass from the worker to the stream.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/run-sequence}
+    \caption{Sequence diagram of a message that starts a run, of its execution by a worker and of the events that follow.}
+    \label{fig:sd-run-sequence}
+\end{figure}
+
+Figure~\ref{fig:sd-run-sequence} shows the main path: the \gls{api} application answers at once that the run is queued, so that the answer does not wait for the first model call, and then the worker, which claims the run and executes it step by step, and the stream work side by side.
+
+\subsection{Review Points and Messages}
+\label{sec:sd-review}
+
+The run stores as its settings the review points that are enabled and the cost limit (\ref{fr:run-settings}).
+The choices of each review point come from the definition of the workflow, which the web app reads, so that a change of the workflow changes the choices without a change of the page.
+A free-text answer is treated as a message.
+
+A message that arrives while a run executes is stored as not delivered.
+At the next safe point, the \emph{intent router}, the agent that reads the messages of the user and chooses the step that handles each, reads the waiting messages and the current results (\ref{fr:messages}).
+The message is marked as delivered once the agents have read it (\ref{fr:message-status}).
+A message that arrives after a run starts a new run at the step that writes the result concerned, and it stays not delivered when the run fails or is cancelled before it is read.
+% @need open-point-question
+% kind: decision
+% priority: medium
+% need: how the system asks the user about an open point during a run and takes the answer
+% why: the requirement lets the run go on when the question stays unanswered, and the design has no place where the question is kept or the answer is read
+% ask: Is the question a message of the system in the conversation, answered by a message of the user at the next safe point, or a separate record?
+% cover: where the question is kept, how the answer reaches the step that needs it, and what the run does while the question is open
+% suggest: a message of the system in the conversation, with the answer read as an ordinary message at the next safe point (not confirmed)
+% draft: When an open point can be decided only by the user, the system puts a question to the user as a message in the conversation and goes on; the answer is read like any other message at the next safe point.
+% checked: the requirements chapter, the use case of a run and this chapter give the behavior and no place for the question
+% owner: team
+% @end
+
+\subsection{Requested Additions}
+\label{sec:sd-additions}
+
+A user may ask for an entry that the workflow did not produce, such as a requirement or a persona, and Figure~\ref{fig:sd-addition-sequence} shows which components handle such a request, while the decisions that the user sees are in Figure~\ref{fig:ra-message-activity}.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/addition-sequence}
+    \caption{Sequence diagram of the components that handle a request to add an entry.}
+    \label{fig:sd-addition-sequence}
+\end{figure}
+
+The entry is added at the highest result that lacks it, and the later steps run as usual (\ref{fr:request-keep}).
+The request is recorded as input of the user and linked from the first version of the entry (\ref{fr:request-not-evidence}), and the origin that the page shows is derived by following these links backward and not from a flag that an agent sets (\ref{fr:request-origin}).
+
+\subsection{Comments}
+\label{sec:sd-comments}
+
+A comment is a remark of the user on a passage of an entry, an entry or an artifact, and Figure~\ref{fig:sd-comment-lifecycle} shows its four states.
+A comment is open when it is new or reopened, pending when the user has asked for it to be addressed, addressed when a step has answered it, and resolved when the user has closed it.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/comment-lifecycle}
+    \caption{State machine of a comment.}
+    \label{fig:sd-comment-lifecycle}
+\end{figure}
+
+When the user asks for comments to be addressed, the system continues from the earliest step that writes an artifact with a chosen comment, and starts a new run if the project has none unfinished.
+A comment that the user asks for while others are being addressed joins the same pass without interrupting the running step.
+
+A comment is stored with its entry, the passage that it quotes and its replies, and it follows the entry through new versions (\ref{fr:comment-anchor}).
+The system marks a comment whose passage no longer appears in the entry, and the step that receives it decides whether to change the entry, decline or ask.
+A selection of text can carry a comment only when it lies within the value of one field, so that the passage can be found again.
+A comment is stored on its own, so that saving a comment and writing an entry never wait for each other and neither is lost (\ref{nfr:comment-concurrency}).
+
+\subsection{Deleting a Project}
+\label{sec:sd-deletion}
+
+Deleting a project removes data that several modules hold (\ref{fr:projects}), in the way that Table~\ref{tab:sd-decisions} records.
+A test creates data in every module for one project, deletes it and checks that nothing of the project remains, so a module with a new kind of project data fails until it removes that data.
+
+Besides the total of each run, the Runs module keeps the total cost of each user in each calendar month, which the deletion of a project leaves alone, so deleting a project does not reset the budget (\ref{nfr:cost-limit}).
+% @need deleted-project-usage
+% kind: decision
+% priority: medium
+% need: whether the cost of the runs of a deleted project still counts against the monthly budget
+% why: the budget is defined over the calls made in the projects of a user, and a deletion that removed their cost would let a user restore the budget by deleting the project
+% ask: Should the cost of a deleted project stay in the monthly budget of its owner?
+% cover: the rule, and what the user sees of the budget after a deletion
+% suggest: yes, because the cost was already incurred (not confirmed)
+% draft: The cost of the calls made in a project stays in the monthly budget of the user who started them after the project is deleted.
+% checked: the requirements for the cost limit and the budget give no rule for a deleted project
+% owner: team
+% @end
+
+\subsection{Failure, Cancellation, Retry and Restart}
+\label{sec:sd-failures}
+
+Table~\ref{tab:sd-failures} states what the system does for each event that stops or changes a run.
+Every failure ends the run with a code that names the cause, and the run keeps what its completed steps wrote.
+
+\begingroup\setstretch{1.15}\footnotesize
+\begin{longtable}{|p{0.27\linewidth}|p{0.50\linewidth}|p{0.15\linewidth}|}
+    \caption{Handling of events that stop or change a run.}
+    \label{tab:sd-failures} \\
+    \hline
+    \textbf{Event} & \textbf{Behavior} & \textbf{Requirements} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Event} & \textbf{Behavior} & \textbf{Requirements} \\
+    \hline
+    \endhead
+    A model provider returns an error, or a call exceeds its time limit & The step fails, the run fails, and the user can retry it & \ref{fr:retry} \\ \hline
+    The cost limit, the monthly budget or the number of steps is reached & No further call is made and the run fails; after the user raises the limit or the budget, a retry starts with the new values & \ref{nfr:cost-limit}, \ref{nfr:bounded-run} \\ \hline
+    An output breaks a rule of the entries, or another write changed an entry first & The result of the step is rejected, nothing of it is saved and the run fails & \ref{nfr:entry-structure}, \ref{nfr:stale-change} \\ \hline
+    The user closes the page or loses the connection & The run continues, and the page shows the missed events when it connects again & \ref{nfr:disconnect}, \ref{nfr:replay} \\ \hline
+    The user cancels the run & The step that executes ends, no further step starts, and the pending comments return to their earlier state & \ref{fr:cancel} \\ \hline
+    The user retries a failed run & A new run starts after the last completed step, makes no new call for a completed step and addresses the comments that returned to open & \ref{fr:retry}, \ref{nfr:resume} \\ \hline
+    The \gls{api} application restarts & No run changes: the workers keep executing, and the page connects again and receives the events that it missed & \ref{nfr:restart}, \ref{nfr:replay} \\ \hline
+    A worker stops while it executes a step & The run is queued again, a worker executes the interrupted step again from the saved state, and a run that stops more often than the limit allows is marked as failed and can be retried & \ref{nfr:restart} \\ \hline
+    A worker that the sweeper has replaced goes on working & Its writes are refused because the run is held under a newer claim, so it stops working on the run and discards what it produced, and the run continues under the new claim & \ref{nfr:restart} \\ \hline
+    The owner deletes the project while a worker executes one of its runs & Its writes are refused because the run no longer exists, so it stops working on the run and discards what it produced; the cost of the calls already made stays in the monthly budget & \ref{fr:projects}, \ref{nfr:cost-limit} \\ \hline
+\end{longtable}
+\endgroup

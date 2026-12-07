@@ -1,0 +1,109 @@
+\section{Data}
+\label{sec:sd-data}
+
+This section defines the entries that the agents write and the links between them, the rules that keep them correct, the way they are stored and the tables of the database.
+
+\subsection{Entries and Their Links}
+\label{sec:sd-entries}
+
+The results of the \glspl{agent} are stored as entries, grouped into artifacts such as the personas, the analysis, the specification and the backlog, and each entry records the entries that it was made from (Section~\ref{sec:pa-artifacts}).
+Figure~\ref{fig:sd-trace-model} shows the main chain as a class diagram, in which an arrow points to what an entry was made from.
+A version of an entry points to the input of the user that caused it, which is a review decision, a message or a comment.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/trace-model}
+    \caption{Class diagram of the entries and their trace links.}
+    \label{fig:sd-trace-model}
+\end{figure}
+
+The diagram shows the main chain, and the other entries refer to the entries that they concern: an assumption, an ambiguity or a conflict concerns an entry, a conflict involves personas, a validator problem flags an entry, a requirement or a user story may depend on another, and the agents may link an entry to one that it duplicates or supersedes.
+The structure of each kind of entry and the kinds that each type of link may join are part of the workflow definition (Section~\ref{sec:sd-definition-data}), and the system saves an entry only if it has the structure of its kind (\ref{nfr:entry-structure}).
+
+\subsection{Integrity Rules}
+\label{sec:sd-integrity}
+
+The domain rules check every write, whether it comes from a step or from a request of the user, and they reject a write that breaks a rule; a step whose write is rejected fails and saves nothing (Section~\ref{sec:sd-steps}).
+Besides the structure of the kind of the entry, the rules are:
+\begin{itemize}
+    \item a link joins two existing entries of one project, of kinds that the workflow definition allows for the type of the link, and never an entry to itself or the same pair twice with the same meaning;
+    \item following parent, derived-from, depends-on or supersedes links never leads back to the entry (\ref{nfr:no-cycles});
+    \item a supersedes link marks its target as superseded in the same transaction, and an agent changes an existing entry only in its lifecycle fields, so that any other change is a new entry that supersedes the old one;
+    \item every name that is stored as text, such as a role, a kind or a link type, exists in the version of the workflow definition that the run uses.
+\end{itemize}
+The database adds constraints on keys, references and duplicate links as a last barrier, so that a fault of the application cannot leave them broken.
+
+\subsection{Versions, Origin and Deletion}
+\label{sec:sd-versions}
+
+A stored entry is never overwritten: every change creates a new version, and the earlier versions are kept, even after the entry is deleted (\ref{fr:versions}).
+A change carries the number of the version on which it is based, and the system rejects it when a newer version exists (\ref{nfr:stale-change}).
+A version also records the input of the user that caused it.
+Because a step that addresses several comments writes one version, a version refers to a list of inputs, and the page can show the input from a version and the versions from an input (\ref{fr:input-links}, \ref{fr:input-versions}).
+
+A restore, allowed while no step is running in the project, creates a new version with the content of an earlier one (\ref{fr:history}).
+The links that an entry had at a version are restored with it, which is possible because every link records when it was created and when it was removed.
+% @need restore-trace-links
+% kind: fact
+% priority: medium
+% need: how the links of an entry are restored together with an earlier version
+% why: the text states that they are restored and does not say how
+% ask: Does a restore bring back the links that the entry had at that version, and how?
+% cover: what happens to the links created or removed after that version
+% suggest: links carry creation and removal marks, so the links at a version can be recomputed (not confirmed in the code)
+% checked: the issue about the restore after a run ends says that this is to verify
+% owner: team
+% @end
+
+Deleting an entry hides it from the lists and keeps its history (\ref{fr:delete-confirm}).
+The agents never delete an entry: they replace it with a new one that supersedes it, or change its priority.
+A link that is about words stores the quoted words itself, so that the passages stay visible when the user deletes the document that they came from (\ref{fr:documents}).
+
+\subsection{Storage of Entries}
+\label{sec:sd-storage}
+
+The entries have thirteen kinds with different fields, and the workflow can add a kind or change a field while old runs remain readable (\ref{nfr:old-runs}).
+The system also has to check the structure of each entry (\ref{nfr:entry-structure}) and to save entries, versions, links and state in one transaction (Section~\ref{sec:sd-steps}).
+Table~\ref{tab:sd-storage-options} compares three ways to store the entries against these needs.
+
+\begin{table}[tbp]
+    \centering
+    \footnotesize
+    \caption{Options for the storage of entries.}
+    \label{tab:sd-storage-options}
+    \begin{tabularx}{\linewidth}{|p{0.30\linewidth}|p{0.24\linewidth}|X|}
+        \hline
+        \textbf{Option} & \textbf{Benefits} & \textbf{Costs or risks} \\
+        \hline
+        One table per kind & The database checks the fields and their types & A new kind or field changes the database, and every function across kinds, such as the trace or the history, is written for each table \\ \hline
+        One shared table with the kind-specific content in one field that is checked against a schema with a version (chosen) & A new kind needs no change of the database, and the trace, the versions and the comments work on one table & The database does not check the content, so the application has to \\ \hline
+        One shared table with a typed column for every field of every kind & The database checks the types & Most columns are empty for each entry, and a new field changes the database \\ \hline
+    \end{tabularx}
+\end{table}
+
+We chose the shared table with a checked content field, in two levels: an artifact, which the user opens and reviews, and the entries inside it.
+The cost is that the checks of Section~\ref{sec:sd-integrity} carry the whole responsibility for the content, and a query on a single field of the content is harder than on a column.
+A smaller choice follows from the same needs: the links are rows of one table in the same database, so that a step saves entries and links in one transaction, and a graph extension or a graph database was set aside.
+The trace of an entry follows a chain of about six links, so the cost is that a deep search is slower than in a graph database (\ref{nfr:no-cycles}).
+
+\subsection{Database}
+\label{sec:sd-database}
+
+The database is relational.
+Figure~\ref{fig:sd-entries-database} shows the tables of the entries, their versions, links and comments, and Figure~\ref{fig:sd-execution-database} shows the tables of the runs, their steps and events, the messages and the monthly usage; both show only the columns that the text relies on.
+The total cost of the calls of each user in each calendar month is kept in a table of its own, apart from the runs.
+Further tables hold the accounts, sessions, settings and encrypted keys of providers, the projects with their members and uploaded documents, the exports and notifications, and the keys that make a repeated request take effect once.
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/entries-database}
+    \caption{Database diagram of the entries, versions, links and comments.}
+    \label{fig:sd-entries-database}
+\end{figure}
+
+\begin{figure}[!tb]
+    \centering
+    \diagram{system-design/execution-database}
+    \caption{Database diagram of the runs, steps, events, messages and monthly usage.}
+    \label{fig:sd-execution-database}
+\end{figure}

@@ -18,6 +18,11 @@ from lib import project
 from lib.figures import layout
 
 SUFFIX = "dbml"
+# Space between tables of one column and between columns, in inches of the graph.
+TABLE_GAP = 0.45
+COLUMN_GAP = 1.8
+# Draws the graph that the renderer writes; it uses the viz.js of the renderer.
+DOT_TO_SVG = Path(__file__).with_name("dot_to_svg.cjs")
 # This file holds the style; changing it outdates every export.
 STYLE_FILE = Path(__file__)
 # The report's style: black on white, light gray for table names and to group.
@@ -91,6 +96,74 @@ def _place_marks(edge) -> str:
     return PLACED_TEXT.sub(move, group)
 
 
+NODE_START = re.compile(r'^\s*"([^"]+)" \[id=', re.MULTILINE)
+INVISIBLE_EDGE = re.compile(r'^(\s*)"([^"]+)":f0 -> "([^"]+)":f0( \[style=invis[^\n]*)$')
+TABLE_EDGE = re.compile(r'^(\s*)"([^"]+)":(f\d+):e -> "([^"]+)":(f\d+):w( \[[^\n]*)$')
+EDGE_LABELS = re.compile(r'headlabel=("[^"]*"), taillabel=("[^"]*")')
+
+
+def table_sizes(graph: str) -> dict:
+    """The length of the description of each table in the graph, which grows with its columns."""
+    starts = [(found.start(), found.group(1)) for found in NODE_START.finditer(graph)]
+    ends = [position for position, _ in starts[1:]] + [graph.index("\n", graph.rindex("</TABLE>>"))]
+    return {name: graph.count("\n", position, end) for (position, name), end in zip(starts, ends)}
+
+
+def spokes_on_the_right(graph: str) -> set:
+    """Pairs (spoke, hub) that are drawn to the right of the hub.
+
+    A table that many tables refer to is the center of the picture: the referring tables are split between
+    its left and its right, taller ones first, so that both sides stay about as high.
+    """
+    sizes = table_sizes(graph)
+    spokes_of = {}
+    for line in graph.split("\n"):
+        found = TABLE_EDGE.match(line)
+        if found:
+            spokes_of.setdefault(found.group(4), set()).add(found.group(2))
+    right = set()
+    for hub, spokes in spokes_of.items():
+        if len(spokes) < 2:
+            continue
+        left_height = right_height = 0
+        for spoke in sorted(spokes, key=lambda name: (-sizes.get(name, 0), name)):
+            if right_height < left_height:
+                right.add((spoke, hub))
+                right_height += sizes.get(spoke, 0)
+            else:
+                left_height += sizes.get(spoke, 0)
+    return right
+
+
+def tightened(graph: str) -> str:
+    """Lay the tables out around the table that the others refer to.
+
+    The renderer draws every table inside an ellipse, which keeps the tables far apart; a plain node does not.
+    It also puts every table that refers to another one in a single column on the left, so the picture is
+    long. Drawing half of the referring tables to the right of the referenced one makes it shorter.
+    """
+    graph = graph.replace("node [penwidth=0,", "node [shape=plain, penwidth=0,", 1)
+    right = spokes_on_the_right(graph)
+    lines = graph.split("\n")
+    for number, line in enumerate(lines):
+        invisible = INVISIBLE_EDGE.match(line)
+        if invisible and (invisible.group(2), invisible.group(3)) in right:
+            lines[number] = (
+                f'{invisible.group(1)}"{invisible.group(3)}":f0 -> "{invisible.group(2)}":f0{invisible.group(4)}'
+            )
+        shown = TABLE_EDGE.match(line)
+        if shown and (shown.group(2), shown.group(4)) in right:
+            attributes = EDGE_LABELS.sub(r"headlabel=\2, taillabel=\1", shown.group(6)).replace(
+                "dir=forward", "dir=back"
+            )
+            lines[number] = (
+                f'{shown.group(1)}"{shown.group(4)}":{shown.group(5)}:e -> '
+                f'"{shown.group(2)}":{shown.group(3)}:w{attributes}'
+            )
+    graph = "\n".join(lines)
+    return graph.replace("rankdir=LR;", f"rankdir=LR; nodesep={TABLE_GAP}; ranksep={COLUMN_GAP};", 1)
+
+
 def restyle(svg: str) -> str:
     return EDGE.sub(_place_marks, SHAPE.sub(_restyle_shape, svg))
 
@@ -111,11 +184,18 @@ def draw(source: Path, folder: Path):
         raise project.RenderError(f"{missing} not found: run python3 scripts/setup_tools.py")
     prepared = folder / source.name
     prepared.write_text(without_optional_marks(source.read_text(encoding="utf-8")), encoding="utf-8")
+    graph = folder / f"{source.stem}.dot"
     picture = folder / f"{source.stem}.svg"
-    command = [node, str(renderer), "-i", str(prepared), "-f", "svg", "-o", str(picture)]
+    command = [node, str(renderer), "-i", str(prepared), "-f", "dot", "-o", str(graph)]
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode != 0 or not graph.exists():
+        raise project.RenderError(f"DBML renderer failed: {(result.stderr or result.stdout).strip()}")
+    graph.write_text(tightened(graph.read_text(encoding="utf-8")), encoding="utf-8")
+    modules = renderer.parent.parent.parent.parent
+    command = [node, str(DOT_TO_SVG), str(modules), str(graph), str(picture)]
     result = subprocess.run(command, capture_output=True, text=True)
     if result.returncode != 0 or not picture.exists():
-        raise project.RenderError(f"DBML renderer failed: {(result.stderr or result.stdout).strip()}")
+        raise project.RenderError(f"drawing the DBML graph failed: {(result.stderr or result.stdout).strip()}")
     svg = restyle(picture.read_text(encoding="utf-8"))
     sizes = {float(size) for size in FONT_SIZE.findall(svg)}
     if len(sizes) != 1:
