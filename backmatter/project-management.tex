@@ -1,159 +1,268 @@
 \chapter{Project Management}
 \label{apx:project-management}
 
-% @need pm-jira-log
-% kind: source
+This appendix records how the work of the specialized project was planned and divided, so that its progress and the work of each member can be followed.
+It first gives an overview of the work areas and of the sprints, then the log of every task by sprint, and ends with the workload of each member.
+
+We planned the work in Jira, a tool for tracking the tasks of a team, in sprints of about two weeks.
+A sprint is a fixed period in which a team completes a set of tasks chosen at its start.
+Each task in Jira has a key such as \texttt{DNA-11} and can be split into subtasks, each assigned to one member.
+Sprints 1 to 3, from 22 August to 13 October 2026, are recorded in Jira.
+For the weeks after 13 October, Jira holds only the checking and the submission of the report, because we then tracked the work in the pull requests of the two repositories, one for the system and one for this report.
+The log of sprints 4 to 7 is therefore rebuilt from the changes merged into these repositories, grouped in sprints of two weeks.
+
+% @need pm-reconstructed-assignees
+% kind: decision
 % priority: high
-% need: the implementation log from Jira, with its sprints
-% why: the rules ask for an implementation log taken from Jira, and the present log is rebuilt
-%   from the version history of the repositories
-% ask: Does the team keep the tasks in Jira, and can it export the sprints with their tasks, dates and assignees?
-% cover: one table of the tasks per sprint, after an overview per work area
-% checked: the draft branch, whose log comes from the commits of the system repository
+% need: confirmation of the assignees that Jira does not record, and of the sprints after 13 October
+% why: the assignees marked with an asterisk and the tasks of sprints 4 to 7 were filled in from
+%   the role of each member and the merged changes, so the team has to confirm them
+% ask: Are the tasks of sprints 4 to 7 and the assignees marked with an asterisk correct?
+% checked: the Jira sprint report of 7 December 2026, the commits of the system repository and of
+%   this report repository
 % owner: team
 % @end
-% @need pm-workload
-% kind: fact
-% priority: high
-% need: the members who did each task, and the workload of each member
-% why: the rules ask for the division of the work with the workload of each member, and the
-%   column Assigned to is empty
-% ask: Who did each task, and what share of the work, for example in hours or story points, did each member take?
-% cover: the column Assigned to of every table, and a table of the workload per member and area
-% owner: team
-% @end
-This appendix records how the specialized project was organized, so that its progress can be followed and the work of each member traced.
-It starts with an overview of the work areas and of the timeline, and then gives the details: the phases of the project and the log of the implementation.
-In every table, the column \emph{Assigned to} names the members responsible for each task.
-
-The timeline and the log are reconstructed from the version history of the two repositories of the project: the repository of the system, which holds 92 commits between 28 September and 24 November 2026, and the repository of this report.
-We built the system with GitHub Flow: every change was made in a pull request, checked by continuous integration and merged into the main branch as one commit.
-
-\section{Overview}
+\section{Overview by Work Area}
 \label{apx:pm-overview}
-The work of the project falls into six areas, listed in Table~\ref{tab:apx-areas}.
-The areas followed each other with some overlap: the planning and the design came first; the web app was then built for about a month against simulated \gls{api} responses, while the backend and the agents were developed; the backend joined the web app in November; and the report was written in the second half of November.
+
+The work of the project falls into the five areas of Table~\ref{tab:apx-areas}.
+Figure~\ref{fig:apx-sprints} shows in which sprints each area was active.
+The research came first and ended with the reproduction of earlier studies in sprint 3.
+The design, the web app and the backend with its agents started together in sprint 3 and ran until sprint 6, and the report was written mainly in sprints 6 and 7.
 
 \begin{table}[H]
     \centering
     \caption{Work areas of the project.}
     \label{tab:apx-areas}
-    \begin{tabularx}{\linewidth}{|p{3.4cm}|X|p{3cm}|}
+    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|>{\raggedright\arraybackslash}p{3.4cm}|p{1.3cm}|}
         \hline
-        \textbf{Area} & \textbf{Scope} & \textbf{Assigned to} \\
+        \textbf{Area} & \textbf{Scope} & \textbf{Members} & \textbf{Sprints} \\
         \hline
-        Planning and design & Goals, scope and key decisions; design documents of the architecture, the data, the \gls{api} and the user interface & \\ \hline
-        Web app (frontend) & Design system, screens and data access of the web app; simulated \gls{api}; tests of the web app & \\ \hline
-        Backend & \gls{api} application, persistence, run execution, event log and streaming, exports, assistant & \\ \hline
-        Agent workflow & Workflow definition, agent roles and prompts, search tool, integrity checks & \\ \hline
-        Evaluation & Evaluation plan, scenarios and demonstration run & \\ \hline
-        Report & Writing, diagrams and review of this report & \\ \hline
+        Research & Analysis and review of earlier studies, study of multi-agent frameworks, reproduction of earlier implementations & \membernhi{}, \memberduy{}, \memberai{} & 1--3 \\
+        \hline
+        Design & Architecture, data, \acrshort{api} and user interface design, and their later changes & \membernhi{}, \memberai{} & 3, 5--6 \\
+        \hline
+        Web app & Screens and data access of the web app, simulated \acrshort{api}, faces and acts of the agents & \membernhi{}, \memberai{}, \memberduy{} & 3--6 \\
+        \hline
+        Backend and agents & Agent workflow, backend application, persistence, run execution, assistant, tests and deployment & \memberduy{} & 3--6 \\
+        \hline
+        Report & Writing, diagrams and checking of this report & \membernhi{}, \memberduy{}, \memberai{} & 2, 5--7 \\
+        \hline
     \end{tabularx}
 \end{table}
 
-% @need pm-gantt
-% kind: content
-% priority: medium
-% need: a timeline figure of the work areas, drawn with draw.io
-% why: a timeline shows at a glance when each area was active; the draft branch had one in TikZ,
-%   which the rules no longer allow
-% ask: Should the timeline be drawn once the dates of the Jira sprints are confirmed?
-% cover: one bar per work area, by week or by sprint
-% owner: team
-% @end
+\begin{figure}[H]
+    \centering
+    \diagram{appendix/sprint-timeline.pdf}
+    \caption{Sprints in which each work area was active.}
+    \label{fig:apx-sprints}
+\end{figure}
 
-\section{Timeline}
-\label{apx:pm-timeline}
-Table~\ref{tab:apx-timeline} details the phases of the project in each area.
+\section{Sprints}
+\label{apx:pm-sprints}
 
-\begingroup\setstretch{1.15}
-\begin{longtable}{|p{0.15\linewidth}|p{0.12\linewidth}|p{0.45\linewidth}|p{0.16\linewidth}|}
-    \caption{Timeline of the specialized project.}
-    \label{tab:apx-timeline} \\
-    \hline
-    \textbf{Period (2026)} & \textbf{Area} & \textbf{Main results} & \textbf{Assigned to} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Period (2026)} & \textbf{Area} & \textbf{Main results} & \textbf{Assigned to} \\
-    \hline
-    \endhead
-    26--28 Sep & Setup & Repository of the report with its build and continuous integration & \\ \hline
-    26--28 Sep & Setup & Planning document of the system: goals, scope, key decisions, risks and setup checklist; contributing guide & \\ \hline
-    1--9 Oct & Web app & Skeleton of the web app with the component library and the design system & \\ \hline
-    10 Oct & Design & Design documents of the architecture, the data shape, the \gls{api} and the user interface & \\ \hline
-    13 Oct -- 9 Nov & Web app & Screens and data access of the web app, built against simulated \gls{api} responses (see Table~\ref{tab:apx-log}) & \\ \hline
-    10 Nov & Backend & Backend behind the versioned \gls{api} contract & \\ \hline
-    13 Nov & Agents & Questions before planning, search tool of the corpus builder, retry of a failed stage & \\ \hline
-    16--17 Nov & Report & Chapters laid out and written; \gls{uml} diagrams; bibliography; status of the requirements & \\ \hline
-    20--27 Nov & Report & Review of the background and related work; alignment with the system; evaluation plan and demonstration run & \\ \hline
-    21--24 Nov & Web app & User and developer layouts; faces and acts of the agents & \\ \hline
-    23--24 Nov & Backend & Assistant for questions about the application; fixes of authorization, evidence quotes and rework & \\ \hline
-\end{longtable}
-\endgroup
+Table~\ref{tab:apx-sprints} gives the dates and the goal of each sprint, with the number of tasks of Table~\ref{tab:apx-log} that it holds.
+
+\begin{table}[H]
+    \centering
+    \caption{Sprints of the specialized project.}
+    \label{tab:apx-sprints}
+    \begin{tabularx}{\linewidth}{|p{1.2cm}|p{2.9cm}|X|p{1.1cm}|}
+        \hline
+        \textbf{Sprint} & \textbf{Dates (2026)} & \textbf{Goal} & \textbf{Tasks} \\
+        \hline
+        1 & 22 Aug -- 8 Sep & Analyze current research approaches and search the related literature & 13 \\
+        \hline
+        2 & 9 Sep -- 30 Sep & Review the literature on requirements engineering, personas and multi-agent frameworks; write the first background sections & 26 \\
+        \hline
+        3 & 30 Sep -- 13 Oct & Reproduce earlier studies; build the first agent workflow; design the architecture and the user experience; set up the web app & 18 \\
+        \hline
+        4 & 14 Oct -- 27 Oct & Build the workbench, the sign-in and the document views of the web app against a simulated \acrshort{api}; start the backend & 11 \\
+        \hline
+        5 & 28 Oct -- 10 Nov & Complete the screens of the web app; put the backend behind the \acrshort{api} contract & 18 \\
+        \hline
+        6 & 11 Nov -- 24 Nov & Add agent features and the assistant; add the user and developer views; write the chapters and draw the diagrams & 24 \\
+        \hline
+        7 & 25 Nov -- 7 Dec & Restructure, complete and check the report & 14 \\
+        \hline
+    \end{tabularx}
+\end{table}
 
 \section{Implementation Log}
 \label{apx:pm-log}
-Table~\ref{tab:apx-log} lists the main changes in the order in which they were merged, one task per row.
-Routine changes, such as refactoring, formatting and changes of the tooling, are left out.
 
-\begingroup\setstretch{1.15}
-\begin{longtable}{|p{0.12\linewidth}|p{0.12\linewidth}|p{0.48\linewidth}|p{0.16\linewidth}|}
-    \caption{Implementation log of the project.}
+Table~\ref{tab:apx-log} lists the tasks of each sprint.
+The key is the Jira key of the subtask, or a dash for a task rebuilt from the repositories.
+An asterisk after a name marks an assignee that Jira does not record and that we filled in from the role of the member.
+Routine changes, such as refactoring and changes of the tooling, are left out.
+The last two tasks, the checking and the submission of the report, were still open on 7 December 2026.
+
+\begin{longtable}{|p{0.1\linewidth}|>{\raggedright\arraybackslash}p{0.15\linewidth}|>{\raggedright\arraybackslash}p{0.45\linewidth}|>{\raggedright\arraybackslash}p{0.2\linewidth}|}
+    \caption{Implementation log of the specialized project.}
     \label{tab:apx-log} \\
     \hline
-    \textbf{Date (2026)} & \textbf{Area} & \textbf{Change} & \textbf{Assigned to} \\
+    \textbf{Key} & \textbf{Area} & \textbf{Task} & \textbf{Assigned to} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{Date (2026)} & \textbf{Area} & \textbf{Change} & \textbf{Assigned to} \\
+    \textbf{Key} & \textbf{Area} & \textbf{Task} & \textbf{Assigned to} \\
     \hline
     \endhead
-    26 Sep & Report & Repository of the report with its local build and continuous integration & \\ \hline
-    28 Sep & Planning & Planning document, overview page and contributing guide of the system & \\ \hline
-    1 Oct & Web app & Skeleton of the web app with the component library, the chat shell and the test tooling & \\ \hline
-    9 Oct & Web app & Design system and user interface components & \\ \hline
-    10 Oct & Design & Design documents of the architecture, the data shape, the \gls{api} and the user interface & \\ \hline
-    14 Oct & Web app & Workbench: activity bar, project workspace, tabs, top bar, status bar and command palette & \\ \hline
-    15 Oct & Web app & Login, registration and sessions & \\ \hline
-    15 Oct & Web app & Simulated \gls{api} serving projects, threads and runs & \\ \hline
-    18 Oct & Web app & Project list and project frame & \\ \hline
-    21 Oct & Web app & Idempotency key on the requests that start work & \\ \hline
-    27 Oct & Web app & Workflow definition, artifact kinds and content schemas & \\ \hline
-    27 Oct & Web app & Reading and changing artifacts and items & \\ \hline
-    27 Oct & Web app & Exports of a project & \\ \hline
-    28 Oct & Web app & Trace links, traces and traceability views & \\ \hline
-    29 Oct & Web app & Runs and run settings of a project & \\ \hline
-    30 Oct & Web app & Review requests and their answers & \\ \hline
-    31 Oct & Web app & Threads and messages & \\ \hline
-    31 Oct & Web app & Run status and stop in the status bar & \\ \hline
-    31 Oct & Web app & Model catalog and model settings of the user & \\ \hline
-    31 Oct & Web app & Profile, password, sessions and settings of the user & \\ \hline
-    1 Nov & Web app & Monthly usage and budget in the status bar & \\ \hline
-    2 Nov & Web app & Outline and status of the documents; documents in the side panel and in tabs & \\ \hline
-    3 Nov & Design & Changes of a document accepted only during a review; quotes of both items of a link & \\ \hline
-    6 Nov & Web app & Editing, browsing and restoring records with their links and history & \\ \hline
-    6 Nov & Web app & Documents drawn as layouts, conversations and profiles & \\ \hline
-    7 Nov & Web app & Activity of a project: chat, panel and prompt & \\ \hline
-    7 Nov & Web app & Sending messages, answering reviews and choosing run settings & \\ \hline
-    9 Nov & Web app & Trace pages: linking, unlinking and opening items & \\ \hline
-    10 Nov & Backend & Backend behind the versioned \gls{api} contract & \\ \hline
-    13 Nov & Agents & Questions asked before planning & \\ \hline
-    13 Nov & Agents & Search tool of the corpus builder & \\ \hline
-    13 Nov & Backend & Retry of a failed stage from its saved state & \\ \hline
-    13 Nov & Web app & Phases of the work shown in time order & \\ \hline
-    16 Nov & Report & Chapters laid out and written; diagrams redrawn in \gls{uml}; bibliography; prompts in the appendix & \\ \hline
-    20--22 Nov & Report & Review of the background and related work; alignment of the report with the system & \\ \hline
-    21 Nov & Design & user interface hints for kinds, personas and workflow acts & \\ \hline
-    22 Nov & Web app & User and developer views, chosen by host & \\ \hline
-    22 Nov & Web app & Faces of the agents and their acts & \\ \hline
-    22 Nov & Web app & Chat with the reader beside it; pages of the user view & \\ \hline
-    23 Nov & Web app & Two layouts of the desk; prompt with sources, dictation and a draft & \\ \hline
-    23 Nov & Web app & Motions of the faces; acts in the chat; personas shown in blocks & \\ \hline
-    23 Nov & Backend & Assistant that answers messages about the application & \\ \hline
-    23 Nov & Backend & Fixes of authorization, evidence quotes, item conflicts and the assumption loop & \\ \hline
-    24 Nov & Backend & Rework no longer copies the document and is told what failed & \\ \hline
-    24 Nov & Design & Stakeholder types reduced to their word pattern & \\ \hline
-    27 Nov & Report & Evaluation plan; agent descriptions updated; layout of the \gls{uml} diagrams fixed & \\ \hline
+    \multicolumn{4}{|l|}{\textbf{Sprint 1 (weeks 34--35, 22 Aug -- 8 Sep)}} \\ \hline
+    \texttt{DNA-11} & Research & Analysis of \gls{llmrei} & \memberduy{} \\ \hline
+    \texttt{DNA-12} & Research & Analysis of \gls{gpt}-powered interview scripts & \memberai{} \\ \hline
+    \texttt{DNA-13} & Research & Analysis of Elicitron & \memberduy{} \\ \hline
+    \texttt{DNA-14} & Research & Analysis of \gls{mare} & \memberai{} \\ \hline
+    \texttt{DNA-15} & Research & Analysis of VibeIntent & \membernhi{} \\ \hline
+    \texttt{DNA-16} & Research & Analysis of \gls{quare} & \membernhi{} \\ \hline
+    \texttt{DNA-17} & Research & Search on synthetic users & \membernhi{} \\ \hline
+    \texttt{DNA-18} & Research & Search on synthetic customers & \membernhi{} \\ \hline
+    \texttt{DNA-19} & Research & Search on multi-agent systems for requirements engineering & \memberai{} \\ \hline
+    \texttt{DNA-20} & Research & Search on requirements elicitation & \memberduy{} \\ \hline
+    \texttt{DNA-21} & Research & Search on personas & \memberduy{} \\ \hline
+    \texttt{DNA-24} & Research & Further multi-agent studies in requirements engineering: iReDev & \membernhi{}* \\ \hline
+    \texttt{DNA-23} & Research & Research gap and research story & Team \\ \hline
+    \multicolumn{4}{|l|}{\textbf{Sprint 2 (weeks 37--38, 9 Sep -- 30 Sep)}} \\ \hline
+    \texttt{DNA-30} & Research & Review of \gls{quare} & \membernhi{} \\ \hline
+    \texttt{DNA-31} & Research & Review of \gls{mare} & \memberai{} \\ \hline
+    \texttt{DNA-32} & Research & Review of \gls{llmrei} & \memberduy{} \\ \hline
+    \texttt{DNA-33} & Research & Review of VibeIntent & \membernhi{} \\ \hline
+    \texttt{DNA-34} & Research & Review of \gls{gpt}-powered interview scripts & \memberai{} \\ \hline
+    \texttt{DNA-35} & Research & Review of iReDev & \membernhi{} \\ \hline
+    \texttt{DNA-36} & Research & Review of a study of \gls{llm} performance in requirement generation & \membernhi{} \\ \hline
+    \texttt{DNA-37} & Research & Review of a comparison of \glspl{llm} and human experts in requirements engineering & \memberduy{} \\ \hline
+    \texttt{DNA-38} & Research & Review of a study on training people to use \glspl{llm} from requirements & \memberai{} \\ \hline
+    \texttt{DNA-45} & Research & Review of a study of prompt-based \glspl{llm} for requirements classification & \membernhi{} \\ \hline
+    \texttt{DNA-46} & Research & Review of a case study of extracting \gls{gdpr} requirements with an \gls{llm} & \memberduy{} \\ \hline
+    \texttt{DNA-47} & Research & Review of Elicitron & \memberduy{} \\ \hline
+    \texttt{DNA-40} & Research & Review of a study on realistic user personas & \memberai{} \\ \hline
+    \texttt{DNA-41} & Research & Review of Multi-Agent-as-Judge & \membernhi{} \\ \hline
+    \texttt{DNA-42} & Research & Review of PersonaGym & \memberduy{} \\ \hline
+    \texttt{DNA-43} & Research & Review of Social Agents & \memberai{} \\ \hline
+    \texttt{DNA-44} & Research & Review of a study on \gls{llm}-generated personas & \memberduy{} \\ \hline
+    \texttt{DNA-49} & Research & Study of TinyTroupe & \memberduy{} \\ \hline
+    \texttt{DNA-50} & Research & Study of MetaGPT & \membernhi{} \\ \hline
+    \texttt{DNA-51} & Research & Study of AutoGen & \memberai{} \\ \hline
+    \texttt{DNA-52} & Research & Study of LangGraph & \memberduy{} \\ \hline
+    \texttt{DNA-53} & Research & Study of CrewAI & \membernhi{} \\ \hline
+    \texttt{DNA-54} & Research & Study of CAMEL-AI & \memberai{} \\ \hline
+    \texttt{DNA-28} & Report & Background: requirements engineering & \membernhi{} \\ \hline
+    \texttt{DNA-29} & Report & Background: personas & \memberduy{} \\ \hline
+    \texttt{DNA-55} & Report & Related work & \memberai{}* \\ \hline
+    \multicolumn{4}{|l|}{\textbf{Sprint 3 (weeks 40--41, 30 Sep -- 13 Oct)}} \\ \hline
+    \texttt{DNA-56} & Research & Reproduction and evaluation of the implementations of earlier studies & \memberai{} \\ \hline
+    \texttt{DNA-60} & Backend and agents & Repository and project skeleton of the agent workflow & \memberduy{} \\ \hline
+    \texttt{DNA-61} & Backend and agents & State and data models of the requirements documents & \memberduy{} \\ \hline
+    \texttt{DNA-62} & Backend and agents & Agents of the workflow & \memberduy{} \\ \hline
+    \texttt{DNA-63} & Backend and agents & Order of work between the agents & \memberduy{} \\ \hline
+    \texttt{DNA-64} & Backend and agents & Saved states and sessions & \memberduy{} \\ \hline
+    \texttt{DNA-65} & Backend and agents & Points where a person reviews the work & \memberduy{} \\ \hline
+    \texttt{DNA-66} & Backend and agents & Logging, tests and demonstration & \memberduy{} \\ \hline
+    \texttt{DNA-67} & Design & Architecture: logical view & \membernhi{}* \\ \hline
+    \texttt{DNA-68} & Design & Architecture: physical view & \memberai{}* \\ \hline
+    \texttt{DNA-69} & Design & \gls{api} design & \membernhi{}* \\ \hline
+    \texttt{DNA-70} & Design & Database schema design & \memberai{}* \\ \hline
+    \texttt{DNA-71} & Design & User journey and screen map & \membernhi{}* \\ \hline
+    \texttt{DNA-72} & Design & Chat and elicitation screens & \memberai{}* \\ \hline
+    \texttt{DNA-73} & Design & Display and control of the workflow & \membernhi{}* \\ \hline
+    \texttt{DNA-74} & Design & Workspace of the documents & \memberai{}* \\ \hline
+    -- & Web app & Skeleton of the web app with the component library, chat shell and test tooling & \membernhi{}* \\ \hline
+    -- & Web app & Design system and user interface components & \memberai{}* \\ \hline
+    \multicolumn{4}{|l|}{\textbf{Sprint 4 (weeks 42--43, 14 Oct -- 27 Oct)}} \\ \hline
+    -- & Web app & Workbench: activity bar, project workspace, tabs, top bar, status bar and command palette & \membernhi{}* \\ \hline
+    -- & Web app & Sign-in, registration and sessions & \memberai{}* \\ \hline
+    -- & Web app & Simulated \gls{api} serving projects, threads and runs & \memberduy{}* \\ \hline
+    -- & Web app & Project list and project frame & \memberai{}* \\ \hline
+    -- & Web app & Division of the web app code into modules & \membernhi{}* \\ \hline
+    -- & Web app & Idempotency key on the requests that start work & \memberduy{}* \\ \hline
+    -- & Web app & Workflow definition, document kinds and their content schemas in the web app & \membernhi{}* \\ \hline
+    -- & Web app & Reading and changing documents and their items & \membernhi{}* \\ \hline
+    -- & Web app & Exports of a project & \memberai{}* \\ \hline
+    -- & Backend and agents & Backend application behind the \gls{api} contract: persistence and run execution & \memberduy{}* \\ \hline
+    -- & Backend and agents & Prompts of the agent roles & \memberduy{}* \\ \hline
+    \multicolumn{4}{|l|}{\textbf{Sprint 5 (weeks 44--45, 28 Oct -- 10 Nov)}} \\ \hline
+    -- & Web app & Trace links, traces and traceability views & \memberai{}* \\ \hline
+    -- & Web app & Runs and run settings of a project & \membernhi{}* \\ \hline
+    -- & Web app & Review requests and their answers & \membernhi{}* \\ \hline
+    -- & Web app & Threads and messages & \memberai{}* \\ \hline
+    -- & Web app & Run status and stop in the status bar & \memberai{}* \\ \hline
+    -- & Web app & Model catalog and model settings of the user & \memberai{}* \\ \hline
+    -- & Web app & Profile, password, sessions and settings of the user & \memberai{}* \\ \hline
+    -- & Web app & Monthly usage and budget in the status bar & \memberai{}* \\ \hline
+    -- & Web app & Outline and status of the documents in the side panel and in tabs & \membernhi{}* \\ \hline
+    -- & Web app & Editing, browsing and restoring records with their links and history & \membernhi{}* \\ \hline
+    -- & Web app & Documents drawn as layouts, conversations and profiles & \memberai{}* \\ \hline
+    -- & Web app & Activity of a project: chat, panel and prompt & \membernhi{}* \\ \hline
+    -- & Web app & Trace pages: linking, unlinking and opening items & \memberai{}* \\ \hline
+    -- & Design & Changes of a document accepted only during a review & \membernhi{}* \\ \hline
+    -- & Backend and agents & Backend behind the versioned \gls{api} contract & \memberduy{}* \\ \hline
+    -- & Backend and agents & Event log and streaming of the progress of a run & \memberduy{}* \\ \hline
+    -- & Backend and agents & Tests and continuous integration of the backend & \memberduy{}* \\ \hline
+    -- & Report & Drafts of the background and the related work & \memberai{}* \\ \hline
+    \multicolumn{4}{|l|}{\textbf{Sprint 6 (weeks 46--47, 11 Nov -- 24 Nov)}} \\ \hline
+    -- & Backend and agents & Questions asked before planning & \memberduy{}* \\ \hline
+    -- & Backend and agents & Search tool of the corpus builder & \memberduy{}* \\ \hline
+    -- & Backend and agents & Retry of a failed stage from its saved state & \memberduy{}* \\ \hline
+    -- & Backend and agents & Fixes of authorization, evidence quotes, item conflicts and the assumption loop & \memberduy{}* \\ \hline
+    -- & Backend and agents & Assistant that answers messages about the application & \memberduy{}* \\ \hline
+    -- & Backend and agents & Rework that no longer copies the document and is told what failed & \memberduy{}* \\ \hline
+    -- & Web app & Phases of the work shown in time order & \membernhi{}* \\ \hline
+    -- & Web app & Shared motion components and loading layouts & \memberai{}* \\ \hline
+    -- & Web app & User and developer views, chosen by host & \membernhi{}* \\ \hline
+    -- & Web app & Faces of the agents and their acts & \memberai{}* \\ \hline
+    -- & Web app & Chat with the reader beside it; pages of the user view & \membernhi{}* \\ \hline
+    -- & Web app & Two layouts of the desk; prompt with sources, dictation and a draft & \membernhi{}* \\ \hline
+    -- & Web app & Motions of the faces; acts in the chat & \memberai{}* \\ \hline
+    -- & Web app & Personas shown in blocks & \memberai{}* \\ \hline
+    -- & Web app & Commands of the assistant run in the chat & \membernhi{}* \\ \hline
+    -- & Web app & Design system shown in tabs by purpose & \memberai{}* \\ \hline
+    -- & Backend and agents & Deployment of the system in containers & \memberduy{}* \\ \hline
+    -- & Design & Hints for the interface: kinds, personas and workflow acts & \membernhi{}* \\ \hline
+    -- & Design & Stakeholder types reduced to their word pattern & \membernhi{}* \\ \hline
+    -- & Report & Chapters laid out and written; bibliography; prompts in the appendix & \memberai{}* \\ \hline
+    -- & Report & Diagrams redrawn in \gls{uml} & \memberai{}* \\ \hline
+    -- & Report & Demonstration run and its case study & \memberai{}* \\ \hline
+    -- & Report & Review of the background and the related work & \memberai{}* \\ \hline
+    -- & Report & Alignment of the report with the system; workflow figure redrawn & \memberduy{}* \\ \hline
+    \multicolumn{4}{|l|}{\textbf{Sprint 7 (weeks 48--49, 25 Nov -- 7 Dec)}} \\ \hline
+    -- & Report & Evaluation plan and updated agent descriptions & \memberai{}* \\ \hline
+    -- & Report & Report restructured after a comparison with earlier reports & \memberai{}* \\ \hline
+    -- & Report & Trial and comparison of similar applications & \memberai{}* \\ \hline
+    -- & Report & Plan for the next phase & \memberai{}* \\ \hline
+    -- & Report & Writing rules, front pages and styles of the report & \membernhi{}* \\ \hline
+    -- & Report & Introduction: motivation, related work and technology stack & \membernhi{}* \\ \hline
+    -- & Report & Background: concept sections & \membernhi{}* \\ \hline
+    -- & Report & Proposed approach chapter & \membernhi{}* \\ \hline
+    -- & Report & Requirements analysis chapter & \membernhi{}* \\ \hline
+    -- & Report & System design chapter & \membernhi{}* \\ \hline
+    -- & Report & Check of the references of chapters 1 to 3 & \memberduy{}* \\ \hline
+    -- & Report & Check of the system design against the system & \memberduy{}* \\ \hline
+    \texttt{DNA-83} & Report & Report checking (to do) & Team \\ \hline
+    \texttt{DNA-84} & Report & Report submission (to do) & Team \\ \hline
 \end{longtable}
-\endgroup
+
+\section{Workload}
+\label{apx:pm-workload}
+
+Table~\ref{tab:apx-workload} counts the tasks of Table~\ref{tab:apx-log} by area and member.
+Jira records no hours or story points, so the number of tasks is the measure of the workload, although tasks differ in size.
+Each member took about one third of the tasks.
+\memberduy{} carried the backend and the agents, \membernhi{} and \memberai{} shared the design and the web app, and all three shared the research and the report.
+
+\begin{table}[H]
+    \centering
+    \caption{Number of tasks by area and member.}
+    \label{tab:apx-workload}
+    \begin{tabularx}{\linewidth}{|X|p{1.9cm}|p{1.9cm}|p{1.9cm}|p{1cm}|p{1cm}|}
+        \hline
+        \textbf{Area} & \textbf{\membernhi{}} & \textbf{\memberduy{}} & \textbf{\memberai{}} & \textbf{Team} & \textbf{Total} \\
+        \hline
+        Research & 13 & 12 & 11 & 1 & 37 \\ \hline
+        Design & 7 & 0 & 4 & 0 & 11 \\ \hline
+        Web app & 15 & 2 & 17 & 0 & 34 \\ \hline
+        Backend and agents & 0 & 19 & 0 & 0 & 19 \\ \hline
+        Report & 7 & 4 & 10 & 2 & 23 \\ \hline
+        \textbf{Total} & \textbf{42} & \textbf{37} & \textbf{42} & \textbf{3} & \textbf{124} \\ \hline
+        Share of the assigned tasks & 35\% & 31\% & 35\% & -- & -- \\ \hline
+    \end{tabularx}
+\end{table}
