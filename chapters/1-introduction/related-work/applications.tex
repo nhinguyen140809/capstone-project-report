@@ -1,103 +1,66 @@
 \subsection{Similar Applications}
 \label{sec:rw-applications}
 
-This subsection compares five applications that use \gls{ai} to write requirements or to interview \glspl{personaagent}.
+This subsection looks at five applications that use \gls{ai} to write requirements or to interview \glspl{personaagent}, and compares them with this project.
 They fall into three groups.
-The first is iReDev, a research platform that interviews simulated end users before it writes a \gls{specification}.
-The second consists of Spec Kit, BMAD-METHOD and Kiro, which write requirements as the first step of building software with a \term{coding agent}, a program that writes program code on request.
-The third contains only ChatPRD, a commercial editor for product documents.
+iReDev is a research platform that interviews simulated end users before it writes a \gls{specification}.
+Spec Kit, BMAD-METHOD and Kiro write requirements as the first step of building software with a \term{coding agent}, a program that writes program code on request.
+ChatPRD is a commercial editor for product documents.
 
-On 2~December 2026, we compared the applications by running each of them on one test idea, CampusPark, a system for reserving spots in the parking lots of a university campus.
-The idea came with a short file of fictional notes that we wrote to represent the \glspl{stakeholder} of the campus, such as the parking office and the security officers.
-Only three of the five applications used these notes.
-iReDev accepts only a one-line description, so it received the idea without the notes.
-Spec Kit did not read the notes, although they were in its project folder.
-BMAD-METHOD and Kiro read them from the project folder, whereas we pasted them into the chat of ChatPRD.
-The trial checks which functions each application offers and does not assess the quality of its output.
+To compare them, we ran each application on the same test idea, CampusPark, a system for reserving spots in the parking lots of a university campus.
+We also wrote a short file of fictional notes from the \glspl{stakeholder} of the campus, such as the parking office and the security officers.
+Not every application used these notes: iReDev accepts only a one-line description, and Spec Kit ignored the notes in its project folder.
+BMAD-METHOD and Kiro read the notes from the project folder, and we pasted them into the chat of ChatPRD.
+The trial shows which functions each application offers; it does not judge the quality of their output.
 
 \paragraph{iReDev.}
-iReDev is open source, which means that its code is public.
-It turns a one-line description into a software requirements \gls{specification} through nine steps~\cite{iredevrepo}.
-Five \gls{llm} \glspl{agent} and two human roles carry the description through these steps.
-In the first steps, the platform holds a customer interview, writes a business requirements document and identifies the user roles.
-Each role is then interviewed, and the answers lead to a user requirements document and a use-case model.
-In the last steps, it writes a system requirements \gls{specification} and a software requirements \gls{specification} and reviews the result.
-The platform runs in a web browser and keeps every generated document in one list, called the artifact pool.
+iReDev is an open-source platform, so its code is public~\cite{iredevrepo}.
+It turns a one-line description into a software requirements \gls{specification} in nine steps, carried out by five \gls{llm} \glspl{agent} and two human roles.
+It first interviews a customer, writes a business requirements document and identifies the user roles.
+It then interviews each role and turns the answers into a user requirements document and a use-case model.
+Finally, it writes a system requirements \gls{specification} and a software requirements \gls{specification} and reviews them.
+All generated documents are kept in one list in the web browser, called the artifact pool.
 
-% @need iredev-review-failure
-% kind: fact
-% priority: medium
-% need: confirmation that the review step of iReDev failed, and with which error
-% why: the error that the screenshot of the run showed was a locked Git file in the step that
-%   writes the system requirements specification, not in the review step
-% ask: Which step failed, and was the cause in iReDev or on the computer of the trial?
-% cover: the failed step and its cause, or the removal of the statement
-% checked: the screenshot of the run
-% owner: team
-% @end
-In the trial, the platform asked ten questions in the customer interview and offered two \gls{ai}-generated candidate answers to each of them.
-The platform then identified nine user roles and produced a software requirements \gls{specification}.
-Its review step failed with an error, but the web interface still reported the run as complete.
-The documentation of iReDev describes neither a priority for each requirement nor a link from a requirement back to the interview answer that it comes from~\cite{iredevrepo}.
-% @need screenshot-readability
-% kind: content
-% priority: medium
-% need: new screenshots of iReDev, Kiro and ChatPRD without personal data, with readable text
-% why: the text of the present ones is about 5 pt or less on the page, whereas figures need
-%   9 pt; the one of iReDev shows a folder path of a computer, the one of ChatPRD an account name
-% ask: Can they be taken again with a narrower window, a larger zoom and no personal data?
-% cover: the same parts of each interface; for ChatPRD after the document is finished
-% owner: team
-% @end
-Figure~\ref{fig:rw-iredev} shows the interface after the run, with the artifact pool listing the generated documents.
+In the trial, iReDev asked ten questions in the customer interview and suggested two answers, generated by \gls{ai}, for each of them.
+It then found nine user roles and produced a software requirements \gls{specification}.
+Its documentation mentions neither a priority for each requirement nor a link from a requirement back to the interview answer that it comes from~\cite{iredevrepo}.
+Figure~\ref{fig:rw-iredev} shows the artifact pool at the end of the run: the progress bar is at 100\%, and the documents are listed in the order of the steps.
+The interface is in Chinese; its heading means artifact pool.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{introduction/iredev-final}
-    \caption{iReDev web interface after the run.}
+    \includegraphics[width=0.45\linewidth]{introduction/iredev-final}
+    \caption{Artifact pool of iReDev after the run.}
     \label{fig:rw-iredev}
 \end{figure}
 
 \paragraph{Spec Kit.}
 Spec Kit is an open-source toolkit that adds a chain of commands to a coding agent~\cite{speckit2026}.
-The commands write a specification, clarify it, plan the design and split the work into tasks.
+These commands write a specification, clarify it, plan the design and split the work into tasks.
 A \term{\gls{userstory}} is a short statement of a requirement that says who needs something from a system, what that is and, optionally, why~\cite[Sec.~1]{lucassen2016userstories}.
-In the trial, Spec Kit produced a specification that contained five \glspl{userstory}, ranked in three priority levels, 25 numbered functional requirements and a checklist for the quality of the specification.
-Each story has acceptance criteria, the conditions that a result must meet to be accepted, written as a given situation, an action and an outcome.
-According to its documentation, each task also carries a label with the \gls{userstory} that it belongs to~\cite{speckit2026}.
+In the trial, the specification of Spec Kit held five \glspl{userstory} in three levels of priority, 25 numbered functional requirements and a checklist for its quality.
+Each story comes with acceptance criteria, the conditions that a result must meet to be accepted, written as a situation, an action and an outcome.
+Its documentation adds that each task is labeled with the \gls{userstory} that it belongs to~\cite{speckit2026}.
 
 \paragraph{BMAD-METHOD.}
-BMAD-METHOD is an open-source set of \glspl{agent} for agile software development~\cite{bmad2026}, an approach in which software is built and released in small steps~\cite[p.~74]{sommerville2016software}.
-Its \glspl{agent} can discuss a question together and show where their viewpoints differ~\cite{bmad2026}.
-In the trial, it first turned the notes of the \glspl{stakeholder} into a source file in which every quote links back to its place in the original notes.
-From this file it produced a product document for the whole initiative, with eleven objectives and five \term{\glspl{epic}}, which are large features that are later split into \glspl{userstory}.
-Each epic cites the notes that motivated it, so the links back to the notes stop at the level of epics.
-The trial ended at this product document, so it produced no \glspl{userstory} and no acceptance criteria.
-According to its documentation, a later step breaks each epic into ordered stories and writes acceptance criteria for each of them, but the documentation states no priority for the stories~\cite{bmad2026howitworks}.
+BMAD-METHOD is an open-source set of \glspl{agent} for agile software development~\cite{bmad2026}, in which software is built and released in small steps~\cite[p.~74]{sommerville2016software}.
+Its \glspl{agent} can also discuss a question together and show where their views differ~\cite{bmad2026}.
+In the trial, BMAD-METHOD first turned the notes of the \glspl{stakeholder} into a source file in which each quote links back to its place in the notes.
+From this file it wrote a product document with eleven objectives and five large features, each to be split later into \glspl{userstory}.
+Every feature cites the notes behind it, so the links to the notes reach the features but go no further.
+The trial stopped at this product document, so no \glspl{userstory} or acceptance criteria were produced.
+According to its documentation, a later step splits each feature into stories in the order in which they will be built and writes acceptance criteria for each, and an architect \gls{agent} records the technical decisions; the stories are given no priority~\cite{bmad2026howitworks}.
 
 \paragraph{Kiro.}
-Kiro is a development tool that writes requirements, a design and a list of tasks in successive phases~\cite{kiro2026specs}.
-It is an integrated development environment, a desktop program in which developers write and run code, with an added chat pane.
-In the chat pane the user describes the feature, answers clarifying questions and approves each document before the next phase starts.
+Kiro is an integrated development environment, a desktop program in which developers write and run code, with an added chat pane~\cite{kiro2026specs}.
+In the chat pane, the user describes a feature and answers clarifying questions, and Kiro then writes the requirements, a design and a list of tasks, one phase after another.
+The user approves each document before the next phase starts.
 
 In the trial, Kiro read both the product idea and the notes of the \glspl{stakeholder} from the project folder.
-It produced 33 requirements in ten categories, a design document with an architecture, a database \term{schema} that describes its tables and their fields, and 12 tasks.
-Each requirement is marked \texttt{MUST}, \texttt{SHOULD} or \texttt{MAY}, so Kiro ranks the requirements.
-% @need kiro-trial-mode
-% kind: fact
-% priority: medium
-% need: how Kiro was run in the trial, for example with which mode and request
-% why: its documentation says that the requirements file holds user stories, and the file of
-%   the trial held none
-% ask: Which mode and request were used, and did any file of the run hold user stories?
-% cover: the way Kiro was run
-% checked: https://kiro.dev/docs/specs/ read on 3 December 2026, and the screenshot
-% owner: team
-% @end
-The documents of the trial held no \glspl{userstory}, although the documentation of Kiro states that its requirements file captures user stories and acceptance criteria~\cite{kiro2026specs}.
-Each task has acceptance criteria and refers to the requirement that it satisfies.
-In the trial, we therefore found links only from the tasks to the requirements.
-Figure~\ref{fig:rw-kiro} shows the requirements document in Kiro, with the three files listed on the left and the three phases above the document.
+It produced 33 requirements in ten categories, a design document with an architecture and the tables of a database, and 12 tasks.
+Each requirement is marked \texttt{MUST}, \texttt{SHOULD} or \texttt{MAY}, which ranks the requirements, but none of them is written as a \gls{userstory}.
+Each task has acceptance criteria and names the requirement that it satisfies, so the only links that we found lead from the tasks to the requirements.
+Figure~\ref{fig:rw-kiro} shows the requirements document, with the three generated files on the left and the three phases above the document.
 
 \begin{figure}[H]
     \centering
@@ -107,13 +70,22 @@ Figure~\ref{fig:rw-kiro} shows the requirements document in Kiro, with the three
 \end{figure}
 
 \paragraph{ChatPRD.}
-ChatPRD is a web-based editor that writes product documents, among them \term{\glspl{prd}}, which state what a product has to do and for whom~\cite{chatprd2026writing}.
-The user describes a product in a chat pane and selects a template, and ChatPRD writes a structured document in an editor that keeps every version of it.
-In the trial, the document of ChatPRD opened with a summary, business and user goals, and non-goals.
-It then contained eight \glspl{userstory}, functional requirements with two priority levels, a user experience in seven steps, success metrics, technical considerations and a plan of four milestones.
-The priorities rank the functional requirements, whereas the \glspl{userstory} have none.
-ChatPRD produced no acceptance criteria for individual requirements.
-Figure~\ref{fig:rw-chatprd} shows the generated \gls{prd} in the editor, with the chat pane on the left and the document on the right.
+ChatPRD is a web-based editor for product documents, such as \term{\glspl{prd}}, which state what a product has to do and for whom~\cite{chatprd2026writing}.
+The user describes a product in a chat pane and picks a template, and ChatPRD writes a structured document in an editor that keeps all its versions.
+In the trial, the document opened with a summary, business and user goals, and non-goals.
+It went on with eight \glspl{userstory}, functional requirements in two levels of priority, a user experience in seven steps, success metrics, technical considerations and a plan of four milestones.
+Only the functional requirements have priorities; the \glspl{userstory} have none, and no requirement has acceptance criteria.
+% @need screenshot-readability
+% kind: content
+% priority: medium
+% need: a new screenshot of ChatPRD without personal data, with readable text
+% why: the text of the present one is about 5 pt on the page, whereas figures need 9 pt, and it
+%   shows an account name
+% ask: Can it be taken again with a narrower window, a larger zoom and no account name?
+% cover: the chat pane and the finished document
+% owner: team
+% @end
+Figure~\ref{fig:rw-chatprd} shows the generated \gls{prd} in the editor, with the chat pane on the left.
 
 \begin{figure}[H]
     \centering
@@ -122,9 +94,9 @@ Figure~\ref{fig:rw-chatprd} shows the generated \gls{prd} in the editor, with th
     \label{fig:rw-chatprd}
 \end{figure}
 
-Table~\ref{tab:rw-applications} compares the five applications with this project on six properties.
-They follow from Section~\ref{sec:motivation}, where needs come from asking \glspl{stakeholder} (persona interviews) and from documents (persona sources, links to sources).
-Conflicts between these needs are also to be found, and the result is to be a requirements document with priorities.
+Table~\ref{tab:rw-applications} compares the five applications with this project on seven properties.
+The first six come from Section~\ref{sec:motivation}: needs come from asking \glspl{stakeholder} and from documents, conflicts between needs have to be found, and the result is a requirements document with priorities.
+The seventh shows whether an application goes on from the requirements toward building the software.
 \begin{description}[nosep]
     \item[Persona interviews] The application puts questions to \glspl{personaagent} and records their answers.
     \item[Persona sources] The \glspl{personaagent} draw on documents, and the application records which passages they draw on.
@@ -135,6 +107,8 @@ Conflicts between these needs are also to be found, and the result is to be a re
         Support is partial when it only brings out differences between the viewpoints of its own \glspl{agent}.
     \item[Links to sources] The application keeps links from its requirements back to the input they come from.
         Support is partial when the links join only the items it produces, cover only notes made from the input, or lead toward the implementation.
+    \item[Design and tasks] The application also writes a technical design and splits the work into tasks for building the software.
+        Support is partial when it only lists technical considerations or milestones.
 \end{description}
 
 \begin{table}[H]
@@ -143,17 +117,17 @@ Conflicts between these needs are also to be found, and the result is to be a re
     \setlength{\tabcolsep}{2.5pt}
     \caption{Comparison of similar applications with this project.}
     \label{tab:rw-applications}
-    \begin{tabularx}{\linewidth}{|l|*{6}{>{\centering\hspace{0pt}\arraybackslash}X|}}
+    \begin{tabularx}{\linewidth}{|l|*{7}{>{\centering\hspace{0pt}\arraybackslash}X|}}
         \hline
-        \textbf{Application} & \textbf{\Gls{persona} interviews} & \textbf{\Gls{persona} sources} & \textbf{Requirements document} & \textbf{Prioritized stories} & \textbf{\Gls{stakeholder} conflicts} & \textbf{Links to sources} \\
+        \textbf{Application} & \textbf{\makecell[t]{\Gls{persona}\\interviews}} & \textbf{\makecell[t]{\Gls{persona}\\sources}} & \textbf{\makecell[t]{Require-\\ments\\document}} & \textbf{\makecell[t]{Priori-\\tized\\stories}} & \textbf{\makecell[t]{Stake-\\holder\\conflicts}} & \textbf{\makecell[t]{Links to\\sources}} & \textbf{\makecell[t]{Design\\and tasks}} \\
         \hline
-        iReDev & \yes & \no & \yes & \no & \no & \no \\
-        Spec Kit & \no & \no & \yes & \yes & \no & \partly \\
-        BMAD-METHOD & \no & \no & \yes & \no & \partly & \partly \\
-        Kiro & \no & \no & \yes & \partly & \no & \partly \\
-        ChatPRD & \no & \no & \yes & \partly & \no & \no \\
+        iReDev & \yes & \no & \yes & \no & \no & \no & \no \\
+        Spec Kit & \no & \no & \yes & \yes & \no & \partly & \yes \\
+        \makecell[l]{BMAD-\\METHOD} & \no & \no & \yes & \no & \partly & \partly & \yes \\
+        Kiro & \no & \no & \yes & \partly & \no & \partly & \yes \\
+        ChatPRD & \no & \no & \yes & \partly & \no & \no & \partly \\
         \hline
-        \makecell[l]{\textbf{This project}\\(prototype)} & \yes & \yes & \yes & \yes & \yes & \yes \\
+        \makecell[l]{\textbf{This project}\\(prototype)} & \yes & \yes & \yes & \yes & \yes & \yes & \no \\
         \hline
     \end{tabularx}
 
@@ -161,8 +135,8 @@ Conflicts between these needs are also to be found, and the result is to be a re
     \footnotesize Note: \yes{} = supported; \partly{} = partial, as defined above; \no{} = not found in the trial or the documentation.
 \end{table}
 
-The marks of the five applications rest on the trial and on their documentation, whereas those of this project rest on its prototype.
-Table~\ref{tab:rw-app-strengths} adds, for each application, its main strength and its main weakness for the purpose of this project.
+The marks of the five applications come from the trial and from their documentation, and those of this project from its prototype.
+Table~\ref{tab:rw-app-strengths} adds the main strength and the main weakness of each application from the point of view of this project.
 
 \begin{table}[H]
     \centering
@@ -187,8 +161,8 @@ Table~\ref{tab:rw-app-strengths} adds, for each application, its main strength a
     \end{tabularx}
 \end{table}
 
-The applications also have strengths that are outside the scope of this project.
-For this project, their main limitation is the source of the requirements.
-iReDev builds its interviewees from role descriptions rather than from documents about the domain, and the other four conduct no interviews, so they take the needs only from their user and from the files that the user supplies.
-None of the five therefore combines interviews of \glspl{groundedpersona} with the writing of a prioritized requirements document, which this project aims to do.
+Spec Kit, BMAD-METHOD and Kiro go further than this project: they turn the requirements into a design and tasks for building the software, which is outside the scope of this project.
+For this project, their main limitation lies in where the requirements come from.
+iReDev builds its interviewees from role descriptions rather than from documents about the domain, and the other four interview no one, so they take the needs only from their user and from the files that the user gives them.
+None of the five therefore combines interviews of \glspl{groundedpersona} with a prioritized requirements document, which is what this project aims at.
 Section~\ref{sec:rw-gap} compares representative studies and states the research gap.
