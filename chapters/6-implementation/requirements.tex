@@ -1,0 +1,51 @@
+\section{Requirements Met by the Prototype}
+\label{sec:impl-requirements}
+
+A requirement is met when the source code or an automated test shows that the system carries it out, or that the user can carry it out in the user layout.
+A group of requirements is met only when all its requirements are met.
+It is partly met when some of them are missing, or when the user can carry them out only through the \gls{api} or in the developer layout.
+Table~\ref{tab:impl-fr} gives this status for each group of the functional requirements of Table~\ref{tab:ra-fr}, with what is limited or missing.
+
+The prototype therefore carries out the main path of the design, from a product idea through the elicitation, the analysis and the review points to a checked backlog with trace links.
+Comments are the only group with no part built.
+
+\begin{table}[!tb]
+    \centering
+    \footnotesize
+    \setstretch{1.15}
+    \caption{Functional requirements met by the prototype, by group.}
+    \label{tab:impl-fr}
+    \begin{tabularx}{\linewidth}{|p{0.17\linewidth}|p{0.11\linewidth}|c|X|}
+        \hline
+        \textbf{Group} & \textbf{Status} & \textbf{Met} & \textbf{What is limited or missing} \\
+        \hline
+        Account and project & Partly met & 2 of 12 & Sessions, documents and the models of the roles only through the \acrshort{api}; one conversation per project; upload only when a project is created, and not in PDF or DOCX. Missing: viewers, stored access keys. \\
+        \hline
+        Run & Partly met & 7 of 8 & The limit of one unfinished run applies to each conversation, not to each project. \\
+        \hline
+        Elicitation & Partly met & 5 of 7 & The \acrshort{api} can add a persona linked to no statement. Missing: the mark of assumptions in a persona. \\
+        \hline
+        Analysis, specification, backlog and check & Partly met & 3 of 6 & Further interviews only for a conflict without a proposed solution; a user story may lack an estimate. Missing: the check against \gls{iso}/\gls{iec}/\gls{ieee} 29148 and the \acrshort{invest} criteria. \\
+        \hline
+        Traceability and versions & Partly met & 2 of 4 & Missing: the view of the user input that led to a version. \\
+        \hline
+        Review and messages & Partly met & 5 of 6 & A message does not reach every agent. \\
+        \hline
+        Comments & Not built & 0 of 10 & All. \\
+        \hline
+        Requested additions & Partly met & 1 of 8 & Missing: recording, looking for and marking a requested entry. \\
+        \hline
+        Results and entries & Partly met & 1 of 5 & Versions, trace links and the coverage only in the developer layout; a restore only while a review point waits. Missing: the confirmation before a deletion, the review after a restore. \\
+        \hline
+        Export and usage & Partly met & 0 of 2 & No export in PDF or DOCX; the usage only through the \acrshort{api}. \\
+        \hline
+        Assistant and notification & Partly met & 1 of 7 & The assistant cannot read the content of a result and has no rule for questions outside the system or about the domain. Missing: notifications. \\
+        \hline
+        \textbf{All groups} & & \textbf{27 of 75} & \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Of the 30 non-functional requirements, 17 are met, 6 are partly met, 2 are not built and 5 are not measured.
+Automated tests check~\ref{nfr:bounded-run}, \ref{nfr:replay}, \ref{nfr:resume}, \ref{nfr:session}, \ref{nfr:entry-structure}, \ref{nfr:stale-change} and~\ref{nfr:simulated}, and the status of the others rests on the source code.
+The thresholds of~\ref{nfr:response-time}, \ref{nfr:event-delay}, \ref{nfr:page-load}, \ref{nfr:accessibility} and~\ref{nfr:usability-study} are not measured, because no load test, no measurement of page loads, no check of every page against \gls{wcag} 2.2 and no study with users has been carried out.

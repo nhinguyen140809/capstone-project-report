@@ -1,0 +1,12 @@
+\section{Overview of the Prototype}
+\label{sec:impl-prototype}
+
+The prototype consists of a server program and a web app, built with the technologies of Section~\ref{sec:bg-technology}.
+The server program offers the \gls{api}, executes the runs of the workflow and stores the projects, their results and their runs in a database.
+The web app has two layouts, between which the user chooses in the settings.
+The \term{user layout} shows the projects of the user and, for each project, a conversation in which the user follows a run, answers its review points and reads the results.
+The \term{developer layout} adds pages for the entries, versions and trace links of a project, its coverage and its usage.
+The design has one actor, the user (Table~\ref{tab:ra-actors}), so this chapter counts a function as available to the user only when the user layout offers it.
+
+Each of the 12 agent roles, including the \gls{assistant}, has a \gls{prompt} in a text file whose name carries a version number, which states the role, the goal, the procedure and the rules of the agent and leaves a place for the data of each call.
+The definition of the workflow names the version of the prompt that each role uses, so the prompt of one role can change while the others stay as they are, and an automated test checks that every prompt has the required parts.
