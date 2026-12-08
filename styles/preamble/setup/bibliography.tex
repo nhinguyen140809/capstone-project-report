@@ -1,5 +1,7 @@
 % References: IEEE style, numbered in the order of citation.
 \usepackage[style=ieee,sorting=none]{biblatex}
+% The entries are smaller than the 12 pt body text; the minimum for small text is 8 pt.
+\renewcommand*{\bibfont}{\normalfont\footnotesize}
 \AtEveryBibitem{%
   \clearfield{issn} % Remove issn
   \clearfield{doi} % Remove doi
