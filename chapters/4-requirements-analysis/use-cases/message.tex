@@ -7,6 +7,13 @@ In the figure, a message waits until the running step ends, and a request for a 
 The figure does not show the confirmation that a deletion needs.
 Inside the action ``Collect support for the entry'', it does not show the interviews, which the user can skip, or the confirmation that the user gives when no support is found.
 
+\begin{figure}[!ht]
+    \centering
+    \diagram{requirements-analysis/message-activity.pdf}
+    \caption{UML activity diagram of the handling of a message.}
+    \label{fig:ra-message-activity}
+\end{figure}
+
 \begin{usecase}{Instruct the agents by a message}{uc-message}
     \addrow{Use case ID}{\ref{uc:message}}
     \addrow{Actors}{User; model provider}
@@ -72,10 +79,3 @@ Inside the action ``Collect support for the entry'', it does not show the interv
     }
     \addlastrow{Postconditions}{The results hold the new entry, or the user has been informed why they do not.}
 \end{usecase}
-
-\begin{figure}[H]
-    \centering
-    \diagram{requirements-analysis/message-activity.pdf}
-    \caption{UML activity diagram of the handling of a message.}
-    \label{fig:ra-message-activity}
-\end{figure}
