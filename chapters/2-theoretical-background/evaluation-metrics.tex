@@ -5,7 +5,7 @@ Generated requirements can be evaluated by how widely they cover the possible ne
 In the next phase, we will evaluate \sysname{} with measures of these kinds.
 
 % The evaluation does not use reference requirements (decided on 2026-12-03), so the reference-based
-% measures are commented out. Embeddings are defined in sec:bg-rag, cosine similarity below.
+% measures are commented out. Embeddings and cosine similarity are defined below.
 %
 % Entry of refs.bib that the commented text needs:
 %   @inproceedings{zhang2020bertscore,
@@ -51,7 +51,7 @@ In the next phase, we will evaluate \sysname{} with measures of these kinds.
 \label{sec:bg-metrics-diversity}
 
 Coverage and diversity metrics describe how varied a set of requirements is.
-They rely on the \glspl{embedding} of Section~\ref{sec:bg-rag}, which are similar for texts with a similar meaning.
+They rely on \term{\glspl{embedding}}, vectors (lists of numbers) that a model computes for texts, such that texts with a similar meaning get similar vectors.
 Each of the $n$ requirements of a set is turned into an \gls{embedding} $\mathbf{e}_i \in \mathbb{R}^d$, a vector of $d$ numbers.
 The set then becomes $n$ points $E = \{\mathbf{e}_1, \dots, \mathbf{e}_n\}$ in a space of $d$ dimensions.
 
