@@ -51,7 +51,7 @@ Only \sysname{} has all three, which is the difference that the evaluation has t
         \hline
         \textbf{Method} & \textbf{Group} & \textbf{Interviews} & \textbf{Perspectives} & \textbf{Grounded \glspl{persona}} & \textbf{\Gls{backlog}} \\
         \hline
-        Zero-shot & Baseline & No & 0 & -- & Shared \\
+        \gls{zeroshot} & Baseline & No & 0 & -- & Shared \\
         MetaGPT-WritePRD & Baseline & No & 0 & -- & Shared \\
         \gls{mare} & Baseline & Yes & 1 & No & Shared \\
         iReDev & Baseline & Yes & Several & No & Shared \\
@@ -67,18 +67,15 @@ Only \sysname{} has all three, which is the difference that the evaluation has t
 \end{table}
 
 \paragraph{Baselines.}
-Zero-shot is the simplest baseline: one call of an \gls{llm} writes the requirements from the scenario, with a \gls{prompt} that contains no example and does not depend on the domain.
+\Gls{zeroshot} is the simplest baseline.
 MetaGPT-WritePRD is an adaptation of one action of MetaGPT, a framework in which \glspl{agent} play the roles of a software company~\cite{hong2024metagpt}.
 It uses one call of an \gls{llm} that fills the fields of the \gls{prd} that the product manager of MetaGPT writes, and it runs neither the other \glspl{agent} nor the procedures of MetaGPT.
-The other three baselines are reimplementations from the artifact of OpenRE-Bench, a benchmark that runs several multi-agent frameworks of requirements engineering behind one interface~\cite{cheng2026openrebench}:
+\gls{mare} and \gls{quare} are reimplementations from the artifact of OpenRE-Bench, a benchmark that runs several multi-agent frameworks of requirements engineering behind one interface~\cite{cheng2026openrebench}:
 \begin{itemize}
-    \item \textbf{\gls{mare}} has five \glspl{agent} that collect, model, check and document requirements~\cite{mare2024}.
-        Its collector interviews one \gls{stakeholder} \gls{agent} with a generic profile.
-    \item \textbf{iReDev} has six \glspl{agent}, among them an interviewer and two simulated \glspl{stakeholder}, an end user and a deployer~\cite{jin2026iredev}.
-        Its \glspl{agent} draw on knowledge of requirements engineering methods, not on evidence about the \glspl{stakeholder}.
-    \item \textbf{\gls{quare}} has five \glspl{agent}, each for one quality attribute such as safety or efficiency, which negotiate their goals and produce a goal model~\cite{cheng2026quare}.
-        It interviews no \gls{stakeholder}, and the reimplementation runs one round of negotiation without retrieval.
+    \item \textbf{\gls{mare}} has a collector that interviews one \gls{stakeholder} \gls{agent} with a generic profile.
+    \item \textbf{\gls{quare}} interviews no \gls{stakeholder}, and the reimplementation runs one round of negotiation without retrieval.
 \end{itemize}
+The iReDev baseline uses the public source code of iReDev~\cite{iredevrepo}.
 No baseline writes a prioritized \gls{backlog} of \glspl{userstory}.
 The requirements of every baseline are therefore passed to one \term{shared backlog generator}, which receives only the scenario and these requirements and writes the \gls{backlog}.
 The results report such a \gls{backlog} as, for example, ``\gls{mare} + shared backlog'', so that it is not taken as a capability of the baseline.
@@ -112,6 +109,7 @@ They differ in the factors that are expected to affect elicitation: the domain, 
 
 \begin{table}[H]
     \centering
+    \small
     \caption{Scenarios of the planned evaluation.}
     \label{tab:eval-scenarios}
     \begin{tabularx}{\linewidth}{|X|l|c|c|}
@@ -167,7 +165,7 @@ Each evaluation question is answered with measures computed from the packages an
 \end{table}
 
 The \acrshort{mdc} \eqref{eq:bg-mdc}, the \acrshort{chv} \eqref{eq:bg-chv} and the Vendi Score \eqref{eq:bg-vendi} are computed from the \glspl{embedding} of the distinct requirements of a run, as Section~\ref{sec:bg-metrics-diversity} describes.
-The share of \gls{stakeholder} types covered is the share of the expected types that at least one requirement addresses.
+Coverage of \gls{stakeholder} types is the proportion of the expected types that at least one requirement addresses.
 For \ref{evq:stability}, the coefficient of variation of a measure is its standard deviation over the runs of a scenario divided by its mean.
 The overlap of two runs is the share of the requirements of one run that have a requirement with a similar meaning in the other run, averaged over all pairs of runs.
 
@@ -180,7 +178,6 @@ Because the volume of a hull cannot be computed in the many dimensions of an \gl
 
 A rubric, as Section~\ref{sec:bg-metrics-judge} explains, lists the criteria of a rating with a description of the possible scores.
 The rubric of the evaluation has 24 criteria in four groups, which Table~\ref{tab:eval-rubric-groups} lists.
-The criteria of a requirement are a subset of the characteristics of a requirement in \gls{iso}/\gls{iec}/\gls{ieee} 29148, and those of a \gls{userstory} are the \acrshort{invest} criteria.
 Each criterion is scored from 1 (very poor) through 2 (poor), 3 (acceptable) and 4 (good) to 5 (excellent).
 Appendix~\ref{apx:eval-rubric} gives the question of every criterion and describes its scores.
 
@@ -195,9 +192,9 @@ Appendix~\ref{apx:eval-rubric} gives the question of every criterion and describ
         \hline
         A package as a whole & \ref{packagecrit:coverage}--\ref{packagecrit:usefulness}: coverage of needs, \gls{stakeholder} coverage, relevance, insight, consistency, feasibility, overall usefulness & This project \\
         \hline
-        Each requirement & \ref{requirementcrit:necessary}--\ref{requirementcrit:correct}: necessary, unambiguous, singular, verifiable, correct & \gls{iso}/\gls{iec}/\gls{ieee} 29148 \\
+        Each requirement & \ref{requirementcrit:necessary}--\ref{requirementcrit:correct}: necessary, unambiguous, singular, verifiable, correct & \gls{iso}/\gls{iec}/\gls{ieee} 29148~\cite{iso29148} \\
         \hline
-        Each \gls{userstory} & \ref{storycrit:independent}--\ref{storycrit:testable}: independent, negotiable, valuable, estimable, small, testable & \acrshort{invest} \\
+        Each \gls{userstory} & \ref{storycrit:independent}--\ref{storycrit:testable}: independent, negotiable, valuable, estimable, small, testable & \acrshort{invest}~\cite{wake2003invest} \\
         \hline
         The \glspl{persona} and their interviews & \ref{personacrit:realism}--\ref{personacrit:usefulness}: realism, distinctness, grounding, question quality, answer consistency, usefulness & This project \\
         \hline
@@ -212,7 +209,7 @@ It rates one package in five, chosen at random, a second time, so that its agree
 \label{sec:eval-human}
 
 People rate a part of the results, both to answer the questions directly and to check whether the scores of the judge can be trusted.
-They rate four methods on all eight scenarios: \sysname{}, which is the subject of the evaluation; \sysname{} w/o grounding, which \ref{evq:grounding} needs; Zero-shot, the simplest baseline; and iReDev, the closest existing method, because it interviews several simulated \glspl{stakeholder}.
+They rate four methods on all eight scenarios: \sysname{}, which is the subject of the evaluation; \sysname{} w/o grounding, which \ref{evq:grounding} needs; \gls{zeroshot}, the simplest baseline; and iReDev, the closest existing method, because it interviews several simulated \glspl{stakeholder}.
 For each pair of a method and a scenario, one of the runs is chosen at random with a fixed seed, which gives 32 packages.
 
 The packages are anonymized before the rating.
@@ -222,7 +219,6 @@ Four raters with a background in software engineering take part, and each packag
 A rater receives the four packages of a scenario together, in a shuffled order, and rates four scenarios.
 When a package has more than 10 requirements or 10 \glspl{userstory}, the rater rates a random sample of 10 of each.
 Every rater rates criteria \ref{packagecrit:coverage}--\ref{packagecrit:usefulness}, \ref{requirementcrit:necessary}--\ref{requirementcrit:correct} and \ref{storycrit:independent}--\ref{storycrit:testable} for every package, and \ref{personacrit:realism}--\ref{personacrit:usefulness} only for the 16 packages of \sysname{} and its variant without grounding, since the other methods have no \glspl{persona} of their own.
-The \glspl{userstory} of Zero-shot and iReDev come from the shared backlog generator.
 Before the rating, every rater rates one practice package, which is not among the 32, and the raters discuss their scores together.
 After the rating, each rater ranks the four packages of the scenario and chooses the one that they would give to a development team.
 Each rater also states their role, their experience, how well they know \gls{iso}/\gls{iec}/\gls{ieee} 29148, the \acrshort{invest} criteria and each domain, and their consent.
@@ -236,14 +232,14 @@ MetaGPT-WritePRD, \gls{mare}, \gls{quare} and the variants of \ref{evq:design-ch
 \label{sec:eval-setup}
 
 All methods run through the evaluation harness of Section~\ref{sec:impl-quality}.
-Every \gls{agent} role of every method uses the same model and temperature, the same input and the same rules of the benchmark, and the harness converts every output to one format of requirements and \gls{backlog} items.
+Every \gls{agent} role of every method uses one inexpensive model of one provider, fixed with its version for all runs, at a temperature of 0.3.
+Every method receives the same input and follows the same rules of the benchmark (Section~\ref{sec:eval-scenarios}), and the harness converts every output to one format of requirements and \gls{backlog} items.
+The three runs of a scenario use three fixed seeds.
 \sysname{} and the five baselines run three times on each of the eight scenarios, which gives 24 runs per method.
 The variants of \ref{evq:design-choices} run three times on four scenarios: one for each level of ambiguity, and one with five \gls{stakeholder} types.
 In these runs, the \glspl{reviewpoint} of \sysname{} are answered automatically with an approval, so that a difference comes from the method and not from a reviewer.
 Each run records its tokens, cost and duration for every \gls{agent} role.
 A run that fails, or that falls back to an output that does not depend on the model, is reported as a failure and is not left out.
-
-Every \gls{agent} role of every method uses one inexpensive model of one provider, fixed with its version for all runs, at a temperature of 0.3, and the three runs of a scenario use three fixed seeds.
 
 The analysis treats the scenario as its unit, so the scores of the runs of a scenario are averaged first, and a run or an item never counts as an independent sample.
 The scores of the items of a package are averaged per package.
@@ -299,10 +295,9 @@ Several factors can limit what the evaluation shows, and the plan addresses each
         An \gls{llm} judge may prefer longer answers or answers of its own model family, so the judge uses another model, the packages are anonymized and people check its scores.
     \item \textbf{Causes within the study.}
         The models do not always produce the same output, so every method runs several times and \ref{evq:stability} measures the variation.
-        \gls{mare}, iReDev and \gls{quare} are reimplementations and MetaGPT-WritePRD is an adaptation of one action, so their results may differ from the original systems; they are reported under these names, and all their raw outputs are kept.
-        The \glspl{backlog} of the baselines come from the shared generator.
+        \gls{mare} and \gls{quare} are reimplementations, MetaGPT-WritePRD is an adaptation of one action, and iReDev runs from its public source code in the harness.
+        The results of the baselines may therefore differ from those reported for the original systems; they are reported under these names, and all their raw outputs are kept.
         Only \sysname{} searches for documents, and the variant without grounding separates the effect of this search.
-        The comparison of methods answers the \glspl{reviewpoint} automatically, so the role of a reviewer is measured only in the study of human involvement.
     \item \textbf{Generalization.}
         The eight scenarios are short descriptions that we wrote, not real projects.
         The documents that the search finds differ between domains and change over time, so the documents of every run are stored with its record.
@@ -310,5 +305,4 @@ Several factors can limit what the evaluation shows, and the plan addresses each
     \item \textbf{Strength of the conclusions.}
         With eight scenarios, the tests can detect only large differences, so every result is reported with its effect size together with the corrected test.
         The study of human involvement has four experts and four scenarios, so its human part is reported descriptively, and its tests rest on the runs of the scripted and the simulated reviewer.
-        An expert may learn from a scenario, so no expert reviews a scenario twice.
 \end{itemize}
