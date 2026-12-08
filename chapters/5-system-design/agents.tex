@@ -5,8 +5,7 @@ This section describes how the workflow is built from steps and agent roles, whi
 Each \gls{agent} receives only the material that its task needs.
 In the terms of Section~\ref{sec:bg-agent-parts}, the instructions of its role are its profile, and this material is its memory.
 A \gls{prompt} starts with the unchanging instructions and ends with the changing material, so that prompt caching can apply (Section~\ref{sec:bg-llm-limitations}).
-The persona generator and the \glspl{personaagent} receive quoted passages in their input.
-This is a form of \gls{rag} (Section~\ref{sec:bg-rag}) in which an \gls{agent}, not a search by similar meaning, selects the passages.
+The persona generator and the \glspl{personaagent} receive quoted passages in their input, selected by an \gls{agent} rather than by a similarity search.
 To limit cost, the interviews run one after another.
 The provider keeps the beginning of a prompt in a cache, and a later call whose prompt starts with the same text pays less for that part.
 A cache entry is available only after the first answer has started, so interviews that start at the same time would each pay the full price~\cite{anthropicpromptcaching}.
