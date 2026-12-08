@@ -5,8 +5,7 @@ This section describes how the workflow is built from steps and agent roles, whi
 Each \gls{agent} receives only the material that its task needs.
 In the terms of Section~\ref{sec:bg-agent-parts}, the instructions of its role are its profile, and this material is its memory.
 A \gls{prompt} starts with the unchanging instructions and ends with the changing material, so that prompt caching can apply (Section~\ref{sec:bg-llm-limitations}).
-The persona generator and the \glspl{personaagent} receive quoted passages in their input.
-This is a form of \gls{rag} (Section~\ref{sec:bg-rag}) in which an \gls{agent}, not a search by similar meaning, selects the passages.
+The persona generator and the \glspl{personaagent} receive quoted passages in their input, selected by an \gls{agent} rather than by a similarity search.
 To limit cost, the interviews run one after another.
 The provider keeps the beginning of a prompt in a cache, and a later call whose prompt starts with the same text pays less for that part.
 A cache entry is available only after the first answer has started, so interviews that start at the same time would each pay the full price~\cite{anthropicpromptcaching}.
@@ -53,7 +52,7 @@ At its creation, a role receives only the interfaces that its task needs, as the
 The cost is that every new need of a role adds an interface and its implementation in the Execution module.
 
 \begingroup\setstretch{1.15}\footnotesize
-\begin{longtable}{|p{0.20\linewidth}|p{0.46\linewidth}|p{0.24\linewidth}|}
+\begin{longtable}{|p{0.20\linewidth}|p{0.52\linewidth}|p{0.18\linewidth}|}
     \caption{Required interfaces of the workflow and the modules that implement them.}
     \label{tab:sd-ports} \\
     \hline
@@ -114,7 +113,7 @@ In the third, the same data is kept outside the build, in a place that can be ch
         \ref{wcrit:one-source} & No: the page and the checks keep a copy of the stages, the choices and the names, which can differ from the code & Yes: they read the definition & Yes \\ \hline
         \ref{wcrit:limits} & No: each limit is a condition inside the control flow & Yes: each move that returns holds its limit & Yes \\ \hline
         \ref{wcrit:old-runs} & Only if the earlier code is kept and can still run & Yes: each version stays as a file & Yes, if the earlier versions are kept \\ \hline
-        Cost & The simplest for one workflow & A step of a new kind needs a new role, and a definition can describe a graph that cannot run & The same, and the build no longer checks the structure \\ \hline
+        Cost & The simplest for one workflow & A step that needs a new role also needs new code, and a definition can describe a graph that cannot run & A step that needs a new role also needs new code, a definition can describe a graph that cannot run, and the build no longer checks the structure \\ \hline
     \end{tabularx}
 \end{table}
 
@@ -136,8 +135,8 @@ The return has a limit and the state counts the returns that it has used, so whe
 
 Table~\ref{tab:sd-material} lists what reaches the roles of Table~\ref{tab:pa-agents} that have a rule on their input.
 
-\begingroup\setstretch{1.15}\footnotesize
-\begin{longtable}{|p{0.17\linewidth}|p{0.43\linewidth}|p{0.29\linewidth}|}
+\begingroup\setstretch{1.15}\small
+\begin{longtable}{|p{0.13\linewidth}|p{0.47\linewidth}|p{0.29\linewidth}|}
     \caption{What reaches the roles that have a rule on their input.}
     \label{tab:sd-material} \\
     \hline
@@ -165,12 +164,12 @@ Table~\ref{tab:sd-judgment} assigns each task to one side.
 
 \begin{table}[tbp]
     \centering
-    \footnotesize
+    \small
     \caption{Division of tasks between the prompts and the code.}
     \label{tab:sd-judgment}
-    \begin{tabularx}{\linewidth}{|p{0.18\linewidth}|X|}
+    \begin{tabularx}{\linewidth}{|p{0.14\linewidth}|X|}
         \hline
-        \textbf{Where} & \textbf{Task} \\
+        \textbf{Component} & \textbf{Task} \\
         \hline
         Prompt of the intent router & Whether a message asks to add, change or delete an entry; the kind of entry; whether an equivalent or a contradicting entry exists \\ \hline
         Prompt of the persona generator & Whether a statement supports or contradicts a requested persona \\ \hline

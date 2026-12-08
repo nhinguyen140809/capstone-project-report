@@ -135,7 +135,7 @@ A relational database stores data in tables that are linked to one another.
 SQLite is a relational database kept in a single file, without a separate server program~\cite{sqliteabout}.
 PostgreSQL, in contrast, is an open-source database server of the object-relational kind, which extends the relational one with further data types~\cite{postgresqlabout}.
 With its extension pgvector, PostgreSQL can also search for similar vectors~\cite{pgvector}.
-Such a search can compare texts by their \glspl{embedding} (Section~\ref{sec:bg-rag}), because texts with a similar meaning have similar vectors.
+Such a search can compare texts by their \glspl{embedding} (Section~\ref{sec:bg-metrics-diversity}), because texts with a similar meaning have similar vectors.
 
 \paragraph{Rationale for Selection.}
 We chose SQLite for development because it keeps the setup to one file.
@@ -174,7 +174,7 @@ The technologies of Table~\ref{tab:bg-supporting} serve single tasks besides tho
     \footnotesize
     \caption{Supporting technologies of the system.}
     \label{tab:bg-supporting}
-    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{0.27\linewidth}|X|X|}
+    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{0.16\linewidth}|X|X|}
         \hline
         \textbf{Technology} & \textbf{Role in the system} & \textbf{Reason for selection} \\
         \hline

@@ -33,22 +33,22 @@ In \term{tool use}, also called function calling, the model decides when to call
 It then returns a structured request, which contains the name of the function and the values for it~\cite{anthropictooluse}.
 The application carries out the call and gives the result back to the model as further input.
 
-\subsection{Retrieval-Augmented Generation}
-\label{sec:bg-rag}
-
-A model has only what it learned in training and what its input contains, so it lacks any other information.
-\Gls{rag}, introduced in Section~\ref{sec:rw-llm-re}, adds to the input passages that are retrieved from a collection of documents~\cite{lewis2020rag}.
-To find passages by their meaning, it can use \term{\glspl{embedding}}, vectors (lists of numbers) that a model computes for texts, such that texts with a similar meaning get similar vectors.
-With \glspl{embedding}, it works in the following steps:
-\begin{enumerate}
-    \item \textbf{Index:} the documents are split into passages, and an \gls{embedding} is computed for each passage.
-    \item \textbf{Retrieve:} an \gls{embedding} is computed for the request, and the passages with the most similar \glspl{embedding} are selected.
-    \item \textbf{Generate:} the model receives the request together with these passages and writes its answer.
-\end{enumerate}
-In the work of Lewis et al., for example, the documents were articles of Wikipedia, split into passages of 100 words~\cite{lewis2020rag}.
-On tasks that generate text, their models produced more factual language than a comparable model without retrieval.
-The retrieved passages can also be inspected, so a person can see what the model was given.
-However, retrieval does not guarantee a correct answer, since the right passage may not be found and the model may not follow it.
+% \subsection{Retrieval-Augmented Generation}
+% \label{sec:bg-rag}
+%
+% A model has only what it learned in training and what its input contains, so it lacks any other information.
+% \Gls{rag}, introduced in Section~\ref{sec:rw-llm-re}, adds to the input passages that are retrieved from a collection of documents~\cite{lewis2020rag}.
+% To find passages by their meaning, it can use \term{\glspl{embedding}}, vectors (lists of numbers) that a model computes for texts, such that texts with a similar meaning get similar vectors.
+% With \glspl{embedding}, it works in the following steps:
+% \begin{enumerate}
+%     \item \textbf{Index:} the documents are split into passages, and an \gls{embedding} is computed for each passage.
+%     \item \textbf{Retrieve:} an \gls{embedding} is computed for the request, and the passages with the most similar \glspl{embedding} are selected.
+%     \item \textbf{Generate:} the model receives the request together with these passages and writes its answer.
+% \end{enumerate}
+% In the work of Lewis et al., for example, the documents were articles of Wikipedia, split into passages of 100 words~\cite{lewis2020rag}.
+% On tasks that generate text, their models produced more factual language than a comparable model without retrieval.
+% The retrieved passages can also be inspected, so a person can see what the model was given.
+% However, retrieval does not guarantee a correct answer, since the right passage may not be found and the model may not follow it.
 
 \subsection{Limitations}
 \label{sec:bg-llm-limitations}
