@@ -1,13 +1,10 @@
 \section{Summary}
 \label{sec:bg-summary}
 
-This chapter presented the concepts and the technologies that \sysname{} builds on.
-From \gls{re}, the project takes the iterative activities, with the negotiation of conflicts and \gls{validation}, three types of requirements with their quality characteristics, \glspl{userstory} and \gls{traceability}.
-A \gls{persona} gives a \gls{stakeholder} concrete content, and in a \gls{groundedpersona} this content is supported by quoted passages of documents.
-\Glspl{llm} can return \gls{structuredoutput}, call functions through tool use and draw on passages through \gls{rag}, but they have limitations such as \gls{hallucination} and \gls{sycophancy}.
+This project uses the iterative activities, requirement types and \gls{traceability} of requirements engineering, and a \gls{groundedpersona} gives a \gls{stakeholder} concrete content supported by quoted passages of documents.
+\Glspl{llm} can return \gls{structuredoutput}, call functions through tool use and use passages retrieved through \gls{rag}, but they have limitations such as \gls{hallucination} and \gls{sycophancy}.
 The \glspl{agent} of a \gls{maframework} can interact in several paradigms and structures.
-Generated requirements can be evaluated for diversity and with a rubric, and the runs by their cost.
-
-The system uses LangGraph for the \gls{workflow}, Python with FastAPI for the server program, and Next.js, React and TypeScript for the web interface.
-Most choices follow from the need to run a long \gls{workflow} that stops for a person and shows its progress, and from the size of our team.
+Generated requirements can be evaluated for diversity and with a rubric, and runs by their cost.
+The system uses LangGraph, Python with FastAPI, and Next.js with React and TypeScript.
+Most of these choices follow from the need to run a long \gls{workflow} that stops for a person and shows its progress, and from the size of our team.
 Chapter~\ref{chap:proposed-approach} will describe the proposed framework.
