@@ -12,10 +12,10 @@ Table~\ref{tab:sd-drivers} groups them into five drivers and states what each de
 
 \begin{table}[tbp]
     \centering
-    \footnotesize
+    \small
     \caption{Drivers of the design.}
     \label{tab:sd-drivers}
-    \begin{tabularx}{\linewidth}{|p{0.30\linewidth}|p{0.22\linewidth}|X|}
+    \begin{tabularx}{\linewidth}{|p{0.32\linewidth}|p{0.22\linewidth}|X|}
         \hline
         \textbf{Driver} & \textbf{Requirements} & \textbf{Demand on the design} \\
         \hline
@@ -34,8 +34,8 @@ A building block is a part of the system with one responsibility.
 Table~\ref{tab:sd-modules} lists the blocks by responsibility.
 Every block serves at least one requirement, and Section~\ref{sec:sd-traceability} shows that every requirement has a block.
 
-\begingroup\setstretch{1.15}\footnotesize
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.15\linewidth}|p{0.55\linewidth}|p{0.22\linewidth}|}
+\begingroup\setstretch{1.15}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.12\linewidth}|p{0.60\linewidth}|p{0.18\linewidth}|}
     \caption{Building blocks of the system and their responsibilities.}
     \label{tab:sd-modules} \\
     \hline
@@ -106,11 +106,11 @@ A structure of \term{microservices} splits it into many small services, each of 
     \caption{Options for the architectural style.
     The judgments are estimates and were not measured.}
     \label{tab:sd-style-options}
-    \begin{tabularx}{\linewidth}{|p{0.09\linewidth}|X|X|X|X|}
+    \begin{tabularx}{\linewidth}{|p{0.09\linewidth}|X|>{\hsize=1.05\hsize}X|>{\hsize=0.95\hsize}X|X|}
         \hline
         \textbf{Criterion} & \textbf{Layered} & \textbf{Modular monolith (chosen)} & \textbf{Service-based} & \textbf{Microservices} \\
         \hline
-        \ref{scrit:simulated} & Possible, but not required: services call the database directly & Yes: the import check keeps the workflow free of the \gls{api} application and the database session & Yes, if the workflow is a service & Yes, as a service \\ \hline
+        \ref{scrit:simulated} & Possible, but not required: services call the database directly & Yes: the import check enforces the allowed dependencies between components & Yes, if the workflow is a service & Yes, as a service \\ \hline
         \ref{scrit:parallel-work} & No: a function touches every layer & Yes: one module per function & Yes inside a service & Yes \\ \hline
         \ref{scrit:own-control} & Yes & Yes & Yes & Partly: every service repeats the access checks \\ \hline
         Constraint & Yes & Yes & No: two or more builds & No: a build and a database per service \\ \hline
