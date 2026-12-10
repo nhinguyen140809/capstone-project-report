@@ -50,6 +50,7 @@ Static analysis is the automated examination of source code without executing it
 A salted hash is a one-way code that is computed from a password and a random value.
 The System Usability Scale is a questionnaire of ten items about the usability of a system~\cite{hyzy2022sus}.
 A score on the scale ranges from 0 to 100.
+On a grading scale that Sauro and Lewis built from 241 industrial usability studies and surveys, a score of 68 is at the center of the average grade~\cite[p.~161]{lewis2018benchmarks}.
 
 The limits on time follow published guidance for the web.
 A response within 1 s is about the limit at which the flow of thought of the user stays uninterrupted~\cite{nielsen1993usability}, and \ref{nfr:response-time} sets this limit for the requests that need no call to a model provider.
@@ -177,16 +178,13 @@ The \term{\gls{wcag}} state how to make web content usable by people with disabi
     % @need usability-scale-source
     % kind: source
     % priority: medium
-    % need: the original source of the System Usability Scale and a read source for the meaning of
-    %   a score of 68
-    % why: the text cites a later study for the description of the scale, and the threshold rests
-    %   on a benchmark that has not been read
-    % ask: Can the team provide the chapter of Brooke (1996) or the book of Sauro and Lewis?
+    % need: the original source of the System Usability Scale
+    % why: the text cites a later study for the description of the scale
+    % ask: Can the team provide the chapter of Brooke (1996)?
     % suggest: J. Brooke, "SUS: A 'Quick and Dirty' Usability Scale", in Usability Evaluation in
     %   Industry, CRC Press, 1996, pp. 207-212, DOI 10.1201/9781498710411-35 (not read)
     % checked: Crossref returns the title and pages of the chapter without an author, and the
-    %   publisher page refuses automated requests; Hyzy et al. (2022), read on Europe PMC, give 68
-    %   as the mean of the studies that Sauro and Lewis analyzed
+    %   publisher page refuses automated requests
     % owner: team
     % @end
     \tablegroup{3}{Interaction capability}
@@ -199,10 +197,11 @@ The \term{\gls{wcag}} state how to make web content usable by people with disabi
     %   than an automated check can test
     % ask: Is Level AA the level that the team wants, and do automated checks of every page together
     %   with a manual check of the main pages suffice?
-    % suggest: Level AA of version 2.2, automated checks on every page in the browser tests and a
-    %   manual check of the conversation page with a keyboard and a screen reader (not confirmed)
-    % checked: the specification defines Level AA as all success criteria of Levels A and AA; no
-    %   accessibility check exists in the prototype or in the requirements
+    % suggest: Level AA of version 2.2, and the automated and manual check of every page that the
+    %   next-phase plan describes (not confirmed)
+    % checked: the specification defines Level AA as all success criteria of Levels A and AA; the
+    %   component tests of the web app run an automated checker without the check of color
+    %   contrast, and no check of whole pages exists
     % owner: team
     % @end
     \defid{nfr}{accessibility} & Every page of the application meets all the success criteria of Levels A and AA of the \gls{wcag} 2.2. & T, I \\ \hline
