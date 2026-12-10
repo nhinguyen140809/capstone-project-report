@@ -1,2 +1,17 @@
 \section*{\Huge Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
+
+\term{Requirements engineering} is the process in which engineers find out, analyze, record and check what a software system must do.
+Finding out what the \term{\glspl{stakeholder}}, the people and groups that a system affects, need is difficult, because they often state their needs in general terms, their needs can conflict, and access to them is hard to arrange.
+Models trained on very large amounts of text, called \term{\acrfullpl{llm}}, can carry out a task that is described to them in natural language.
+An \term{\gls{agent}} is a program in which such a model plays one role.
+In the reviewed frameworks that divide requirements engineering among several \glspl{agent}, the \gls{agent} for a \gls{stakeholder} is defined by its role rather than by evidence about real people, so it is hypothesized that the needs it states come mainly from its model.
+
+This project proposes \sysname{}, a system that bases its simulated \glspl{stakeholder} on documents.
+From a product idea and optional uploaded documents, it searches for public documents, extracts what \glspl{stakeholder} say in them and writes \term{\glspl{persona}}, fictional characters that represent groups of \glspl{stakeholder}, each linked to the quoted passages.
+Its \glspl{agent} interview one \gls{agent} per \gls{persona}, analyze the answers and record the conflicts between them.
+They then write a requirements \term{\gls{specification}}, a document that states the requirements in a standard form, and a prioritized \term{\gls{backlog}}, the ordered list of the features still to be built, which a further \gls{agent} checks.
+A person can review the results at set points, and every \gls{persona} and requirement links back to its sources.
+
+In this phase, we analyzed the requirements of the system, designed it and built a first prototype as a web application, whose development continues.
+The next phase will compare the quality and cost of the results with those of other methods on a set of product scenarios and study at which stages a review by a person is most valuable.
