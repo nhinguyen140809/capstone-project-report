@@ -1,83 +1,65 @@
 \section{Demonstration}
 \label{sec:impl-demo}
 
-To see whether the prototype works outside the automated tests, we ran it once with a real language model and a real web search, on the idea of a career mentoring platform.
-A notebook, a document that mixes program code with its saved output, sent the requests to the \gls{api} on 27 October 2026, and this section reports its saved output.
+To see whether the prototype works outside the automated tests, we ran it once with a real language model, DeepSeek V4.1 Flash, and a real web search, on the idea of a career mentoring platform.
+A script operated the user layout in a browser in place of a person and, at each review point, accepted the choice or the answers that the system proposed.
 % @need demo-version
 % kind: fact
 % priority: high
-% need: the state of the prototype on which the demonstration run was executed
-% why: the saved output reports version 3 of the workflow, which the main version of the source
-%   code never had; the rest of the chapter describes the version with workflow version 2
-% ask: Which state of the prototype executed the run of 27 October 2026, and should the run be
-%   repeated on the version that this chapter describes?
-% checked: the saved output of the demonstration notebook of the prototype
+% need: the commit of the main version that holds the changes the demonstration run used
+% why: the run used the main version of the source code with changes that were not merged yet
+% ask: Have pull requests 151 and 152 of the prototype been merged?
+% checked: the open pull requests of the prototype
 % owner: team
 % @end
-The run used an earlier state of the prototype, with another version of the workflow than the one that this chapter describes.
 
 \paragraph{Input.}
-The idea was a platform that helps university students find career mentors, written as one sentence in Vietnamese.
-One uploaded document held short notes about mentoring at a university, in Vietnamese without diacritics.
-The run asked for 3 documents, 3 \glspl{persona} and at most 6 questions per interview, with its review points switched off and its results in English.
+The idea was a platform that helps university students find career advisers, written as one sentence in Vietnamese.
+One uploaded document held short notes about mentoring at a university, in Vietnamese without diacritics, with wishes of parents, students and advisers.
+The run asked for 5 \glspl{persona}, with all review points switched on and its results in English.
 
 \paragraph{Results.}
-Table~\ref{tab:impl-demo} lists what the run produced in 33 minutes.
+The run went from the idea to a checked backlog in about 8 minutes, for \$0.86 in model use.
+It produced 18 requirements, 5 \glspl{epic} and 18 \glspl{userstory}.
+We read these results to see what was good in them and what was not.
+Table~\ref{tab:impl-demo} follows one need from the uploaded notes to the backlog: each step keeps the meaning of the one before it and adds what a developer needs.
 
 \begin{table}[!tb]
     \centering
     \footnotesize
     \setstretch{1.15}
-    \caption{Output of the demonstration run.}
+    \caption{One need of the demonstration run, from the uploaded notes to the backlog.}
     \label{tab:impl-demo}
     \begin{tabularx}{\linewidth}{|p{0.24\linewidth}|X|}
         \hline
-        \textbf{Result} & \textbf{Output} \\
+        \textbf{Result} & \textbf{Content} \\
         \hline
-        Elicitation plan & Six stakeholder types, from students and mentors to employers, with the topics of the interviews \\
+        Passage of the notes & ``Loc yeu cau truoc khi nhan'', a wish of advisers to filter requests before accepting them \\
         \hline
-        Documents & The uploaded notes and two articles that the search found \\
+        \Gls{persona} & Hoa, a career adviser who filters requests and guards her schedule \\
         \hline
-        Stakeholder statements & Eight, two each from parents, students, mentors and companies, each with a passage quoted from its document \\
+        Interview answer & ``I read it before I say yes, because I need to see whether I am the right fit for that student'' \\
         \hline
-        \Glspl{persona} & Three: a student, an alumnus who mentors and a manager of university relations at a company, each linked to two statements \\
+        Requirement & The system shows each new booking request to the adviser, who can accept or decline it before the meeting is fixed. \\
         \hline
-        Interviews & 22 messages: 10 with the student, 2 with the mentor and 10 with the manager \\
-        \hline
-        Analysis & None: the run failed in its first step of analysis \\
+        User story & Accept or decline a new booking request, with acceptance criteria for what the adviser sees and for a declined request \\
         \hline
     \end{tabularx}
 \end{table}
 
-The stakeholder miner quoted, for example, a line of the uploaded notes about finding a mentor by field and free time as a statement of students.
-The \gls{persona} of the student, Linh, a third-year student of marketing, is linked to this statement and to one about booking a session in a few clicks.
-Her details about work and daily life, such as a part-time job in a coffee shop, were written by the \gls{persona} generator to fit the statements: the prototype does not base such details on documents.
-In her interview, she said that her class group chat answered quickly but with ``mostly sympathy'' rather than advice.
-She also stated that she trusts the profile of a mentor only when it names a specific job title and company, a criterion that the uploaded notes do not contain.
+\paragraph{Strengths.}
+The interviews brought out needs that contradict each other: the \gls{persona} of a student, Linh, wants to book a free time in a few clicks, while Hoa wants to read every request first.
+The analysis recorded the conflict, and the specification settles it by holding the requested time while the adviser decides, a need that neither the notes nor an interview had stated.
+Where the interviews gave no value, such as how long a time is held, the requirement says that the value is an assumption.
+The final check found real gaps, such as that no user story let advisers record their free times, and the revision added that story and two requirements that settle unclear terms.
 
-The notebook also checked the evidence on the data of the run.
-Every quoted passage of a statement was found word for word in its document (8 of 8), every statement named an existing document (8 of 8), no document had an invented web address (3 of 3), and every passage that a \gls{persona} cites was the same as that of its statement (6 of 6).
-
-\paragraph{Screens.}
-Because this run did not stop at a review point, Figure~\ref{fig:impl-review} shows a review point with the sample data of the development mode instead.
-The review states what the user is asked to check and offers its choices, and the field below it sends a message to the agents or a question to the \gls{assistant}.
-% @need screenshot-figure
-% kind: decision
-% priority: medium
-% need: how a screenshot is included, since \diagram applies the scale of diagrams
-% why: the report has no macro for pictures, and CLAUDE.md asks never to set the width of a diagram
-% ask: May the screenshot be included with \includegraphics at the width of the text?
-% checked: styles/preamble/macros and the chapters have no other use of \includegraphics
-% owner: team
-% @end
-\begin{figure}[!tb]
-    \centering
-    \includegraphics[width=\linewidth]{implementation/review-point.png}
-    \caption{The conversation while a run waits at the review point after the analysis, with the sample data of the development mode, not with the data of the demonstration run.}
-    \label{fig:impl-review}
-\end{figure}
+\paragraph{Weaknesses.}
+A need stated in the uploaded notes was lost: the notes report that parents want a searchable list of frequent questions, but no \gls{persona} stood for parents, and no requirement mentions the list.
+The \glspl{persona} report events that no document supports: Linh said that she gave up on a booking page after about a minute, and this became a time limit in a requirement.
+Half of the trace links that cite an interview as evidence, 11 of 22, point at the question of the interviewer instead of the answer of the \gls{persona}.
+The interviewer also stopped early, after 1 to 5 of the 8 questions that it was allowed, so several topics of the plan stayed open.
+Appendix~\ref{app:demo-screens} shows screens of the run.
 
 \paragraph{Limits.}
-The run ended as failed in the analysis, because the answer of the model for the analyst exceeded its length limit and could not be read.
-It therefore produced no requirement and no backlog.
-It is one run on one idea, without review points, and it recorded no cost, so it shows that the first half of the workflow runs on a real model and real documents, but it measures neither the quality of the results nor their cost.
+This is one run on one idea, in which no person judged the results at the review points, and the final check still reported open problems.
+It shows what the workflow can produce and where it fails, but it measures neither the quality of the results nor the value of the review points.
