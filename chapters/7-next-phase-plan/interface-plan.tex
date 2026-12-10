@@ -1,0 +1,47 @@
+% @need interface-check-settings
+% kind: decision
+% priority: medium
+% need: confirmation of the way in which this section measures page speed and accessibility: a
+%   desktop browser with a fixed network setting and 20 loads of each page, the checker axe-core
+%   in both color themes, a manual check of every page, and weeks 13 and 14 for these checks
+% why: the section and the work plan propose these settings, and the team has not agreed on them
+% ask: Are these settings and weeks accepted?
+% checked: no measurement of page loads and no check of whole pages exists
+% owner: team
+% @end
+\section{Accessibility, Page Speed and Usability}
+\label{sec:interface-checks}
+
+A user works with the framework through its web interface, so the interface has to be accessible, load quickly and be easy to use.
+Table~\ref{tab:np-interface-checks} states how the related requirements of Table~\ref{tab:ra-nfr} will be evaluated once the additions of Section~\ref{sec:impl-interface} are built.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Planned evaluation of accessibility, page speed and usability.}
+    \label{tab:np-interface-checks}
+    \begin{tabularx}{\linewidth}{|l|X|X|}
+        \hline
+        \textbf{Requirement} & \textbf{Method} & \textbf{Passes when} \\
+        \hline
+        \ref{nfr:one-page} & Demonstration of a run that stops at each \gls{reviewpoint} & The page of the conversation shows the stage, the waiting \gls{reviewpoint} and the changed results \\
+        \hline
+        \ref{nfr:page-load} & A script loads each page 20 times in a desktop browser with a fixed network setting, performs its main actions and records the three measures & 75\% of the loads of each page stay within the three limits \\
+        \hline
+        \ref{nfr:accessibility} & Automated and manual evaluation of every page & No page fails a success criterion of Level A or AA \\
+        \hline
+        \ref{nfr:usability-study} & The study with users of Section~\ref{sec:impl-interface}, with participants from outside the team & At least 5 participants give a mean score of 68 or higher \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Page loads are measured in one controlled setting, so the results hold for that setting and not for all devices of real users.
+
+For accessibility, we follow the evaluation methodology of the World Wide Web Consortium for the \gls{wcag}~\cite{wcagem2} and evaluate every page, because the application has few pages.
+A program cannot test all success criteria, so two evaluations are combined:
+\begin{itemize}
+    \item \textbf{Automated evaluation.}
+        The browser tests run axe-core, a tool that tests accessibility, on every page in the light and the dark color theme.
+    \item \textbf{Manual evaluation.}
+        A member examines the remaining criteria and completes the main tasks, such as answering a \gls{reviewpoint}, with only the keyboard and with a screen reader, a program that reads a page aloud.
+\end{itemize}
