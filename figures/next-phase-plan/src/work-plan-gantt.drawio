@@ -21,52 +21,52 @@
 
         <!-- Week columns, numbered at the top -->
         <mxCell id="week-01" value="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="216" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="216" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-02" value="2" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="233" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="233" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-03" value="3" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="250" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="250" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-04" value="4" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="267" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="267" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-05" value="5" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="284" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="284" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-06" value="6" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="301" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="301" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-07" value="7" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="318" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="318" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-08" value="8" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="335" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="335" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-09" value="9" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="352" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="352" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-10" value="10" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="369" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="369" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-11" value="11" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="386" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="386" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-12" value="12" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="403" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="403" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-13" value="13" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="420" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="420" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-14" value="14" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="437" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="437" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-15" value="15" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="454" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="454" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
         <mxCell id="week-16" value="16" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=0;spacingTop=3;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="471" y="20" width="17" height="500" as="geometry"/>
+          <mxGeometry x="471" y="20" width="17" height="520" as="geometry"/>
         </mxCell>
 
         <!-- Header and the outline of the three columns -->
@@ -80,13 +80,13 @@
           <mxGeometry x="216" y="0" width="272" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="column-work" value="" style="rounded=0;html=1;fillColor=none;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="0" y="40" width="168" height="480" as="geometry"/>
+          <mxGeometry x="0" y="40" width="168" height="500" as="geometry"/>
         </mxCell>
         <mxCell id="column-owner" value="" style="rounded=0;html=1;fillColor=none;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="168" y="40" width="48" height="480" as="geometry"/>
+          <mxGeometry x="168" y="40" width="48" height="500" as="geometry"/>
         </mxCell>
         <mxCell id="column-week" value="" style="rounded=0;html=1;fillColor=none;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="216" y="20" width="272" height="500" as="geometry"/>
+          <mxGeometry x="216" y="20" width="272" height="520" as="geometry"/>
         </mxCell>
 
         <!-- Stage 1: Preparation, weeks 1 to 3 -->
@@ -267,20 +267,29 @@
         <mxCell id="bar-usability" value="" style="rounded=0;html=1;fillColor=#BFBFBF;strokeColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="437" y="465" width="34" height="10" as="geometry"/>
         </mxCell>
-        <mxCell id="task-thesis" value="Thesis writing" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=4;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="task-quality-checks" value="Accessibility, page speed" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=4;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="0" y="480" width="488" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="owner-thesis" value="All" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="owner-quality-checks" value="Nhi" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="168" y="480" width="48" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="bar-thesis" value="" style="rounded=0;html=1;fillColor=#BFBFBF;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="369" y="485" width="119" height="10" as="geometry"/>
+        <mxCell id="bar-quality-checks" value="" style="rounded=0;html=1;fillColor=#BFBFBF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="420" y="485" width="34" height="10" as="geometry"/>
         </mxCell>
-        <mxCell id="task-submission" value="Thesis submission" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=4;fontStyle=2;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="task-thesis" value="Thesis writing" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=4;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="0" y="500" width="488" height="20" as="geometry"/>
         </mxCell>
+        <mxCell id="owner-thesis" value="All" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="168" y="500" width="48" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="bar-thesis" value="" style="rounded=0;html=1;fillColor=#BFBFBF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="369" y="505" width="119" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="task-submission" value="Thesis submission" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=4;fontStyle=2;fillColor=none;strokeColor=#BFBFBF;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="520" width="488" height="20" as="geometry"/>
+        </mxCell>
         <mxCell id="milestone-submission" value="" style="rhombus;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="474" y="504" width="12" height="12" as="geometry"/>
+          <mxGeometry x="474" y="524" width="12" height="12" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>
