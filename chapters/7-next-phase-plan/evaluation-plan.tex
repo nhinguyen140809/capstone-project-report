@@ -5,7 +5,7 @@ The specialized project built the framework and a prototype, but it did not meas
 The evaluation of the capstone phase will measure it in two studies.
 The first runs \sysname{} and other methods on the same product scenarios and compares their results.
 The second runs \sysname{} with different \glspl{reviewpoint} turned on and measures what a reviewer adds.
-Its design follows the empirical standards of the Special Interest Group on Software Engineering of the \gls{acm} for engineering research, benchmarking and the agreement between raters~\cite{ralph2021empiricalstandards}.
+Its design follows the empirical standards of the Special Interest Group on Software Engineering of the \gls{acm}, checklists of what a study must do, for engineering research, benchmarking and the agreement between raters~\cite{ralph2021empiricalstandards}.
 
 \subsection{Evaluation Questions}
 \label{sec:eval-questions}
@@ -101,7 +101,7 @@ They are therefore compared only in that section and not in the statistics.
 \label{sec:eval-scenarios}
 
 Every method receives the same input for a scenario: a title, the product idea in one sentence, its context, constraints and goals, and the items in and out of its scope.
-The same rules of the benchmark are also given to every method.
+The same rules of the evaluation are also given to every method.
 They state that explicit constraints come before optional features, and that a business policy or a target number that the input does not give becomes an open question or a stated assumption.
 Each scenario also has information that is used only for scoring and never given to a method.
 It holds the expected \gls{stakeholder} types, the ambiguity of the idea, its risks and a checklist of reference needs.
@@ -172,7 +172,7 @@ Each evaluation question is answered with measures computed from the packages an
 
 The \acrshort{mdc} \eqref{eq:bg-mdc}, the \acrshort{chv} \eqref{eq:bg-chv} and the Vendi Score \eqref{eq:bg-vendi} are computed from the \glspl{embedding} of the distinct requirements of a run, as Section~\ref{sec:bg-metrics-diversity} describes.
 Coverage of \gls{stakeholder} types is the proportion of the expected types that at least one requirement addresses.
-For \ref{evq:stability}, the coefficient of variation of a measure is its standard deviation over the runs of a scenario divided by its mean.
+For \ref{evq:stability}, the coefficient of variation of a measure is its standard deviation over the runs of a scenario, which measures how far the values spread, divided by their mean.
 The overlap of two runs is the share of the requirements of one run that have a requirement with a similar meaning in the other run, averaged over all pairs of runs.
 
 Every run uses the same \gls{embedding} model.
@@ -217,7 +217,7 @@ It rates one package in five, chosen at random, a second time, so that its agree
 People rate a part of the results, which answers the questions directly and checks the judge (Section~\ref{sec:eval-setup}).
 They rate four methods on all eight scenarios.
 These are \sysname{}, which is the subject of the evaluation; \sysname{} without grounding, which \ref{evq:grounding} needs; \gls{zeroshot}, the simplest baseline; and iReDev, the closest existing method, because it interviews several simulated \glspl{stakeholder}.
-For each pair of a method and a scenario, one of the runs is chosen at random with a fixed seed, which gives 32 packages.
+For each pair of a method and a scenario, one of the runs is chosen at random in a repeatable way, which gives 32 packages.
 
 The packages are anonymized before the rating.
 Each is written in the same template, its requirements and \glspl{userstory} are numbered again, words that reveal the method are removed, and the package receives a random code.
@@ -242,7 +242,7 @@ MetaGPT-WritePRD, \gls{mare}, \gls{quare} and the variants of \ref{evq:design-ch
 All methods run through the evaluation harness of Section~\ref{sec:impl-quality}.
 Every \gls{agent} role of every method uses one inexpensive model of one provider, fixed with its version for all runs, at a temperature of 0.3.
 The input and the rules are those of Section~\ref{sec:eval-scenarios}, and the harness converts every output to one format of requirements and \gls{backlog} items.
-The three runs of a scenario use three fixed seeds.
+The three runs of a scenario use three fixed seeds, the starting values of the random choices of the model, so that they can be repeated.
 \sysname{} and the five baselines run three times on each of the eight scenarios, which gives 24 runs per method.
 The variants of \ref{evq:design-choices} run three times on four scenarios: one for each level of ambiguity, and one with five \gls{stakeholder} types.
 In these runs, the \glspl{reviewpoint} of \sysname{} are answered automatically with an approval, so that a difference comes from the method and not from a reviewer.
@@ -251,13 +251,13 @@ A run that fails, or that returns a fixed default output instead of an answer of
 
 The analysis treats the scenario as its unit, so the scores of the runs of a scenario are averaged first, and a run or an item never counts as an independent sample.
 The scores of the items of a package are averaged per package.
-The agreement of the two raters of a package is measured for each criterion with Krippendorff's alpha for ordinal scores~\cite{hayes2007krippendorff}.
+The agreement of the two raters of a package is measured for each criterion with Krippendorff's alpha for ordered scores~\cite{hayes2007krippendorff}.
 This coefficient is 1 for perfect agreement and 0 for agreement by chance.
-The scores of the judge are compared with the mean scores of the people for each criterion with Spearman's rank correlation~\cite{spearman1904association}.
+The scores of the judge are compared with the mean scores of the people for each criterion with Spearman's rank correlation, which shows whether two sets of scores put the items in the same order~\cite{spearman1904association}.
 This comparison decides whether the judge can be used for the runs that no person rates: the judge counts as agreeing with the people on a criterion when the correlation is at least 0.6.
 Where it agrees, the scores of the judge are reported for every run; where it does not, only the scores of the people are reported, for the runs that they rated.
 
-\sysname{} is compared with each other method on the eight scenarios in pairs, with the Wilcoxon signed-rank test, a test of paired values that does not assume a normal distribution~\cite{wilcoxon1945ranking}.
+\sysname{} is compared with each other method on the eight scenarios in pairs, with the Wilcoxon signed-rank test, a test of paired values that also suits few and unevenly spread values~\cite{wilcoxon1945ranking}.
 Several methods are compared on the same measure, so the Holm correction adjusts the results of these tests~\cite{holm1979sequential}.
 With it, the chance of a false finding does not grow with the number of comparisons.
 Each difference is also reported with an effect size, the matched-pairs rank-biserial correlation, which states how large the difference is~\cite{kerby2014simple}.

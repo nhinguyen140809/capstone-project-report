@@ -58,7 +58,7 @@ Table~\ref{tab:impl-fr} lists the functional requirements that the prototype doe
 \end{itemize}
 
 \paragraph{Deployment.}
-The system will be deployed in the production layout of Section~\ref{sec:sd-deployment}, with the web server, the \gls{api} application and the worker running as separate programs in containers on one Linux host.
+The system will be deployed in the production layout of Section~\ref{sec:sd-deployment}, with the web server, the \gls{api} application and the worker running as separate programs in containers, which hold a program together with everything it needs to run, on one Linux host.
 The worker will execute the runs, so a restart of the \gls{api} application will not stop a run.
 If a worker stops, the stuck run sweeper, the part that watches whether each running run still sends its regular heartbeat signal, will return the run to the queue after a timeout.
 
@@ -117,7 +117,7 @@ Table~\ref{tab:work-division} divides the work by role rather than by phase, so 
     \hline
     \memberduy{} (backend and architecture) & Connection of \sysname{} to the evaluation harness; the version without grounding; debate rounds between the \glspl{personaagent}; the \gls{api} and storage of the remaining features; production deployment & Runs of every compared method and of the versions of \sysname{}, with their cost; runs with different \glspl{reviewpoint} for the second research question; chapters on the system design, the backend and the deployment \\
     \hline
-    \memberai{} (research and evaluation) & The \gls{llm} judge with the rubric; removal of the expected \gls{stakeholder} types from the input of the methods & Scenarios, raters, calibration and assignment of the human evaluation; computed measures and statistical analysis; design and analysis of the study of the second research question; questionnaire of the usability test; introduction, background, evaluation and conclusion of the thesis \\
+    \memberai{} (research and evaluation) & The \gls{llm} judge with the rubric; removal of the expected \gls{stakeholder} types from the input of the methods & Scenarios, raters, practice rating and assignment of the human evaluation (Section~\ref{sec:eval-human}); computed measures and statistical analysis; design and analysis of the study of the second research question; questionnaire of the usability test; introduction, background, evaluation and conclusion of the thesis \\
     \hline
 \end{longtable}
 \endgroup
