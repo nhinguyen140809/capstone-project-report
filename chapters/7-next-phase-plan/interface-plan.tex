@@ -26,22 +26,29 @@ Table~\ref{tab:np-interface-checks} states how the related requirements of Table
         \hline
         \ref{nfr:one-page} & Demonstration of a run that stops at each \gls{reviewpoint} & The page of the conversation shows the stage, the waiting \gls{reviewpoint} and the changed results \\
         \hline
+        \ref{nfr:response-time}, \ref{nfr:event-delay} & A load test in which 20 simulated users each follow a run of their own & 95\% of the requests within 1 s and 95\% of the events within 2 s \\
+        \hline
         \ref{nfr:page-load} & A script loads each page 20 times in a desktop browser with a fixed network setting, performs its main actions and records the three measures & 75\% of the loads of each page stay within the three limits \\
         \hline
         \ref{nfr:accessibility} & Automated and manual evaluation of every page & No page fails a success criterion of Level A or AA \\
         \hline
-        \ref{nfr:usability-study} & The study with users of Section~\ref{sec:impl-interface}, with participants from outside the team & At least 5 participants give a mean score of 68 or higher \\
+        \ref{nfr:usability-study} & A study with users from outside the team, described below & At least 5 participants give a mean score of 68 or higher \\
         \hline
     \end{tabularx}
 \end{table}
 
-Page loads are measured in one controlled setting, so the results hold for that setting and not for all devices of real users.
+The load test and the page loads are measured in one controlled setting, so the results hold for that setting and not for all devices of real users.
 
 For accessibility, we follow the evaluation methodology of the World Wide Web Consortium for the \gls{wcag}~\cite{wcagem2} and evaluate every page, because the application has few pages.
 A program cannot test all success criteria, so two evaluations are combined:
 \begin{itemize}
     \item \textbf{Automated evaluation.}
         The browser tests run axe-core, a tool that tests accessibility, on every page in the light and the dark color theme.
+        According to its developers, it finds on average 57\% of the problems with the \gls{wcag} automatically~\cite{axecore2026}.
     \item \textbf{Manual evaluation.}
         A member examines the remaining criteria and completes the main tasks, such as answering a \gls{reviewpoint}, with only the keyboard and with a screen reader, a program that reads a page aloud.
 \end{itemize}
+
+For usability, five users from outside the team will complete a few tasks, such as starting a run and answering a \gls{reviewpoint}.
+They then fill in the System Usability Scale, a standard questionnaire of ten statements that gives a usability score from 0 to 100~\cite{lewis2018sus}.
+Their scores and comments show whether the additions of Section~\ref{sec:impl-interface} help them follow a run.

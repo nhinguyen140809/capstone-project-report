@@ -19,7 +19,7 @@ It is divided into six evaluation questions:
     \item[\defid{evq}{quality} (quality)] Are the \gls{specification} and the \gls{backlog} of higher quality with respect to \gls{iso}/\gls{iec}/\gls{ieee} 29148~\cite{iso29148} and the \acrshort{invest} criteria~\cite{wake2003invest}?
     \item[\defid{evq}{cost} (cost)] What does \sysname{} cost in tokens, money and time compared with the other methods, for a whole run and for each \gls{agent} role?
     \item[\defid{evq}{stability} (stability)] How much do the results and the scores of each method vary when it runs several times on the same scenario?
-    \item[\defid{evq}{design-choices} (design choices)] How do the number of \glspl{persona}, from a single perspective to seven, and the revision rounds affect coverage, quality and cost?
+    \item[\defid{evq}{design-choices} (design choices)] How do the number of \glspl{persona}, the revision rounds after the check and rounds of debate between the \glspl{personaagent} affect coverage, quality, cost and the conflicts that are settled?
 \end{description}
 \ref{evq:coverage}, \ref{evq:quality}, \ref{evq:cost} and \ref{evq:stability} compare \sysname{} with other methods.
 \ref{evq:grounding} and \ref{evq:design-choices} compare \sysname{} with versions of itself in which one part is removed or one setting is changed.
@@ -57,9 +57,10 @@ Only \sysname{} has all three, which is the difference that the evaluation has t
         iReDev & Baseline & Yes & Several & No & Shared \\
         \gls{quare} & Baseline & No & 0 & -- & Shared \\
         \hline
-        \sysname{} w/o grounding & Variant & Yes & 3 & No & Own \\
+        \sysname{} without grounding & Variant & Yes & 3 & No & Own \\
         \sysname{} with 1, 3, 5 or 7 \glspl{persona} & Variant & Yes & 1--7 & Yes & Own \\
         \sysname{} with 0, 1 or 2 revision rounds & Variant & Yes & 3 & Yes & Own \\
+        \sysname{} with debate rounds & Variant & Yes & 3 & Yes & Own \\
         \hline
         \sysname{} (default) & Proposed & Yes & 3 & Yes & Own \\
         \hline
@@ -67,9 +68,10 @@ Only \sysname{} has all three, which is the difference that the evaluation has t
 \end{table}
 
 \paragraph{Baselines.}
-\Gls{zeroshot} is the simplest baseline.
+\Gls{zeroshot} is the simplest baseline: one call of an \gls{llm} writes the requirements from the scenario, with no example in the \gls{prompt}.
 MetaGPT-WritePRD is an adaptation of one action of MetaGPT, a framework in which \glspl{agent} play the roles of a software company~\cite{hong2024metagpt}.
-It uses one call of an \gls{llm} that fills the fields of the \gls{prd} that the product manager of MetaGPT writes, and it runs neither the other \glspl{agent} nor the procedures of MetaGPT.
+It uses one call of an \gls{llm} that fills the fields of the \gls{prd} that the product manager of MetaGPT writes.
+It runs neither the other \glspl{agent} nor the procedures of MetaGPT.
 \gls{mare} and \gls{quare} are reimplementations from the artifact of OpenRE-Bench, a benchmark that runs several multi-agent frameworks of requirements engineering behind one interface~\cite{cheng2026openrebench}:
 \begin{itemize}
     \item \textbf{\gls{mare}} has a collector that interviews one \gls{stakeholder} \gls{agent} with a generic profile.
@@ -81,16 +83,19 @@ The requirements of every baseline are therefore passed to one \term{shared back
 The results report such a \gls{backlog} as, for example, ``\gls{mare} + shared backlog'', so that it is not taken as a capability of the baseline.
 
 \paragraph{Variants.}
-\sysname{} w/o grounding removes the collection of documents and the extraction of observations, and its \glspl{persona} are written from the idea and the plan; every other part stays as in the default.
+\sysname{} without grounding removes the collection of documents and the extraction of observations, and its \glspl{persona} are written from the idea and the plan; every other part stays as in the default.
 It answers \ref{evq:grounding}.
 The variants with 1, 3, 5 and 7 \glspl{persona} change only the number of interviewed \glspl{persona}, and the variant with one \gls{persona} elicits from a single perspective.
-The variants with 0, 1 and 2 revision rounds change only the number of rounds in which the results may be revised, and 0 turns the revision off.
-Both answer \ref{evq:design-choices}.
+The variants with 0, 1 and 2 revision rounds change only the number of rounds in which the results are revised after the check of the validator (Section~\ref{sec:pa-rework}), and 0 turns this revision off.
+The variant with debate rounds adds the rounds of debate of Section~\ref{sec:impl-research} and counts the recorded conflicts that they settle.
+These variants answer \ref{evq:design-choices}.
+The default setting of the evaluation uses three \glspl{persona}.
 
 The length of the interviews and the number of documents keep their default values, so that the number of runs stays within the budget.
 
 The specification tools of Section~\ref{sec:rw-applications} are not included.
-They elicit only from the person who uses them, and their models or token counts cannot be fixed or measured, so they are compared only in that section and not in the statistics.
+They elicit only from the person who uses them, and their models and token counts cannot be fixed or measured.
+They are therefore compared only in that section and not in the statistics.
 
 \subsection{Input and Scenarios}
 \label{sec:eval-scenarios}
@@ -98,13 +103,14 @@ They elicit only from the person who uses them, and their models or token counts
 Every method receives the same input for a scenario: a title, the product idea in one sentence, its context, constraints and goals, and the items in and out of its scope.
 The same rules of the benchmark are also given to every method.
 They state that explicit constraints come before optional features, and that a business policy or a target number that the input does not give becomes an open question or a stated assumption.
-Each scenario also has information that is used only for scoring and never given to a method: the expected \gls{stakeholder} types, the ambiguity of the idea, its risks and a checklist of reference needs.
+Each scenario also has information that is used only for scoring and never given to a method.
+It holds the expected \gls{stakeholder} types, the ambiguity of the idea, its risks and a checklist of reference needs.
 If the methods received the expected \gls{stakeholder} types, almost all of them would cover these types, and the ability of \sysname{} to find \glspl{stakeholder} by itself could not be measured.
 \sysname{} is the only method that searches for documents beyond its input.
 This search is how it grounds its \glspl{persona}, and the variant without grounding separates its effect.
 
 The evaluation uses eight scenarios that we wrote (Table~\ref{tab:eval-scenarios}).
-They follow the kind of project-level input used in earlier studies but are not copied from a dataset.
+They are not copied from a dataset.
 They differ in the factors that are expected to affect elicitation: the domain, the number of \gls{stakeholder} types and the ambiguity of the idea.
 
 \begin{table}[H]
@@ -153,7 +159,7 @@ Each evaluation question is answered with measures computed from the packages an
         \hline
         \ref{evq:stability} & Coefficient of variation of every measure over the runs; overlap of the requirements of two runs & Scores of the judge over the runs; agreement of the judge with itself \\
         \hline
-        \ref{evq:design-choices} & The measures of \ref{evq:coverage} and \ref{evq:cost} & The scores of \ref{evq:quality} \\
+        \ref{evq:design-choices} & The measures of \ref{evq:coverage} and \ref{evq:cost}; share of the recorded conflicts that are settled & The scores of \ref{evq:quality} \\
         \hline
         \ref{evq:review-value} & Share of the requirements added, removed or changed by the review; change of the measures of \ref{evq:coverage} & Change of the scores of \ref{evq:quality} \\
         \hline
@@ -171,7 +177,8 @@ The overlap of two runs is the share of the requirements of one run that have a 
 
 Every run uses the same \gls{embedding} model.
 Two requirements count as similar in meaning when the cosine similarity of their \glspl{embedding} is at least 0.85.
-Because the volume of a hull cannot be computed in the many dimensions of an \gls{embedding}, the \acrshort{chv} is computed after principal component analysis reduces the \glspl{embedding} to the three directions in which they differ most.
+The volume of a hull cannot be computed in the many dimensions of an \gls{embedding}.
+The \acrshort{chv} is therefore computed after principal component analysis reduces the \glspl{embedding} to the three directions in which they differ most.
 
 \subsection{Rating Rubric}
 \label{sec:eval-rubric}
@@ -201,31 +208,32 @@ Appendix~\ref{apx:eval-rubric} gives the question of every criterion and describ
     \end{tabularx}
 \end{table}
 
-The \gls{llm} judge of Section~\ref{sec:bg-metrics-judge} rates every criterion on every run, with a model that differs from the model that produced the results.
-The judge is a larger model of another provider than the model of the runs.
+The \gls{llm} judge of Section~\ref{sec:bg-metrics-judge} rates every criterion on every run, with a larger model of another provider than the model of the runs.
 It rates one package in five, chosen at random, a second time, so that its agreement with itself can be measured for \ref{evq:stability}.
 
 \subsection{Human Evaluation}
 \label{sec:eval-human}
 
-People rate a part of the results, both to answer the questions directly and to check whether the scores of the judge can be trusted.
-They rate four methods on all eight scenarios: \sysname{}, which is the subject of the evaluation; \sysname{} w/o grounding, which \ref{evq:grounding} needs; \gls{zeroshot}, the simplest baseline; and iReDev, the closest existing method, because it interviews several simulated \glspl{stakeholder}.
+People rate a part of the results, which answers the questions directly and checks the judge (Section~\ref{sec:eval-setup}).
+They rate four methods on all eight scenarios.
+These are \sysname{}, which is the subject of the evaluation; \sysname{} without grounding, which \ref{evq:grounding} needs; \gls{zeroshot}, the simplest baseline; and iReDev, the closest existing method, because it interviews several simulated \glspl{stakeholder}.
 For each pair of a method and a scenario, one of the runs is chosen at random with a fixed seed, which gives 32 packages.
 
 The packages are anonymized before the rating.
 Each is written in the same template, its requirements and \glspl{userstory} are numbered again, words that reveal the method are removed, and the package receives a random code.
-Only we keep the list that links each code to its method.
+Only our team keeps the list that links each code to its method.
 Four raters with a background in software engineering take part, and each package is rated by two of them.
 A rater receives the four packages of a scenario together, in a shuffled order, and rates four scenarios.
 When a package has more than 10 requirements or 10 \glspl{userstory}, the rater rates a random sample of 10 of each.
-Every rater rates criteria \ref{packagecrit:coverage}--\ref{packagecrit:usefulness}, \ref{requirementcrit:necessary}--\ref{requirementcrit:correct} and \ref{storycrit:independent}--\ref{storycrit:testable} for every package, and \ref{personacrit:realism}--\ref{personacrit:usefulness} only for the 16 packages of \sysname{} and its variant without grounding, since the other methods have no \glspl{persona} of their own.
+Every rater scores criteria \ref{packagecrit:coverage}--\ref{packagecrit:usefulness}, \ref{requirementcrit:necessary}--\ref{requirementcrit:correct} and \ref{storycrit:independent}--\ref{storycrit:testable} for every package, and \ref{personacrit:realism}--\ref{personacrit:usefulness} only for the 16 packages of \sysname{} and its variant without grounding, since the other methods have no \glspl{persona} of their own.
 Before the rating, every rater rates one practice package, which is not among the 32, and the raters discuss their scores together.
 After the rating, each rater ranks the four packages of the scenario and chooses the one that they would give to a development team.
 Each rater also states their role, their experience, how well they know \gls{iso}/\gls{iec}/\gls{ieee} 29148, the \acrshort{invest} criteria and each domain, and their consent.
 
-The ratings are entered in two spreadsheet templates that do not name any method: one per package and rater for the scores and three written answers (missing needs, strongest point, weakest point), and one per rater for the background, the ranking, the time spent and comments on the rubric.
+The ratings are entered in two spreadsheet templates that do not name any method.
+The first, one per package and rater, holds the scores and three written answers: missing needs, strongest point and weakest point.
+The second, one per rater, holds the background, the ranking, the time spent and comments on the rubric.
 The scores of the people answer \ref{evq:coverage} through \ref{packagecrit:coverage}, \ref{packagecrit:stakeholder-coverage} and \ref{packagecrit:insight}, \ref{evq:grounding} through \ref{personacrit:realism}--\ref{personacrit:usefulness}, and \ref{evq:quality} through the other criteria and the ranking.
-Their comparison with the scores of the judge decides whether the judge can be used for the runs that no person rates.
 MetaGPT-WritePRD, \gls{mare}, \gls{quare} and the variants of \ref{evq:design-choices} are rated only by the judge.
 
 \subsection{Runs and Analysis}
@@ -233,23 +241,25 @@ MetaGPT-WritePRD, \gls{mare}, \gls{quare} and the variants of \ref{evq:design-ch
 
 All methods run through the evaluation harness of Section~\ref{sec:impl-quality}.
 Every \gls{agent} role of every method uses one inexpensive model of one provider, fixed with its version for all runs, at a temperature of 0.3.
-Every method receives the same input and follows the same rules of the benchmark (Section~\ref{sec:eval-scenarios}), and the harness converts every output to one format of requirements and \gls{backlog} items.
+The input and the rules are those of Section~\ref{sec:eval-scenarios}, and the harness converts every output to one format of requirements and \gls{backlog} items.
 The three runs of a scenario use three fixed seeds.
 \sysname{} and the five baselines run three times on each of the eight scenarios, which gives 24 runs per method.
 The variants of \ref{evq:design-choices} run three times on four scenarios: one for each level of ambiguity, and one with five \gls{stakeholder} types.
 In these runs, the \glspl{reviewpoint} of \sysname{} are answered automatically with an approval, so that a difference comes from the method and not from a reviewer.
 Each run records its tokens, cost and duration for every \gls{agent} role.
-A run that fails, or that falls back to an output that does not depend on the model, is reported as a failure and is not left out.
+A run that fails, or that returns a fixed default output instead of an answer of the model, is reported as a failure and is not left out.
 
 The analysis treats the scenario as its unit, so the scores of the runs of a scenario are averaged first, and a run or an item never counts as an independent sample.
 The scores of the items of a package are averaged per package.
-The agreement of the two raters of a package is measured for each criterion with Krippendorff's alpha for ordinal scores, a coefficient that is 1 for perfect agreement and 0 for agreement by chance~\cite{hayes2007krippendorff}.
+The agreement of the two raters of a package is measured for each criterion with Krippendorff's alpha for ordinal scores~\cite{hayes2007krippendorff}.
+This coefficient is 1 for perfect agreement and 0 for agreement by chance.
 The scores of the judge are compared with the mean scores of the people for each criterion with Spearman's rank correlation~\cite{spearman1904association}.
-The judge counts as agreeing with the people on a criterion when this correlation is at least 0.6.
+This comparison decides whether the judge can be used for the runs that no person rates: the judge counts as agreeing with the people on a criterion when the correlation is at least 0.6.
 Where it agrees, the scores of the judge are reported for every run; where it does not, only the scores of the people are reported, for the runs that they rated.
 
 \sysname{} is compared with each other method on the eight scenarios in pairs, with the Wilcoxon signed-rank test, a test of paired values that does not assume a normal distribution~\cite{wilcoxon1945ranking}.
-Because several methods are compared on the same measure, the Holm correction adjusts the results of these tests, so that the chance of a false finding does not grow with the number of comparisons~\cite{holm1979sequential}.
+Several methods are compared on the same measure, so the Holm correction adjusts the results of these tests~\cite{holm1979sequential}.
+With it, the chance of a false finding does not grow with the number of comparisons.
 Each difference is also reported with an effect size, the matched-pairs rank-biserial correlation, which states how large the difference is~\cite{kerby2014simple}.
 
 At the start of the capstone phase, the five baselines have been tried in the harness on one scenario.
@@ -260,8 +270,9 @@ The work plan of Section~\ref{sec:work-plan} schedules these steps before the ru
 \subsection{Study of Human Involvement}
 \label{sec:eval-involvement}
 
-The study of \ref{rq:human-involvement} turns the \glspl{reviewpoint} of \sysname{} on in different combinations and compares the results with a run in which every \gls{reviewpoint} is approved automatically.
-It uses the four scenarios of the variants of \ref{evq:design-choices} and five configurations: no review, a review only after the \glspl{persona}, only after the analysis, only after the \gls{specification}, and a review at all three \glspl{reviewpoint}.
+The study of \ref{rq:human-involvement} turns on different combinations of the \glspl{reviewpoint} of \sysname{} and compares the results with a run in which every \gls{reviewpoint} is approved automatically.
+It uses the four scenarios of the variants of \ref{evq:design-choices}.
+The five configurations are no review, a review only after the \glspl{persona}, only after the analysis, only after the \gls{specification}, and a review at all three \glspl{reviewpoint}.
 
 Three kinds of reviewer answer the \glspl{reviewpoint}:
 \begin{itemize}
@@ -276,7 +287,8 @@ Three kinds of reviewer answer the \glspl{reviewpoint}:
 \end{itemize}
 
 The scripted and the simulated reviewer run every configuration three times on the four scenarios, as the variants do.
-Four human experts take part, and each reviews four runs, one on each scenario and each with a different configuration that has a review, so that no expert sees a scenario twice and every such configuration is reviewed once on every scenario.
+Four human experts take part, and each reviews four runs: one on each scenario, each with a different configuration that has a review.
+In this way, no expert sees a scenario twice, and every such configuration is reviewed once on every scenario.
 The interface records the time that an expert spends at each \gls{reviewpoint} and the changes that the expert asks for.
 
 The measures of Table~\ref{tab:eval-measures} compare each configuration with the run without review on the same scenario and seed.
@@ -291,7 +303,8 @@ If they agree, the simulated reviewer can stand in for people in later studies, 
 Several factors can limit what the evaluation shows, and the plan addresses each of them.
 \begin{itemize}
     \item \textbf{What is measured.}
-        A measure of spread shows how varied the requirements are but not whether they are relevant, so it is always read together with the scores of quality and with the links to sources.
+        A measure of spread shows how varied the requirements are but not whether they are relevant.
+        It is therefore always read together with the scores of quality and with the links to sources.
         An \gls{llm} judge may prefer longer answers or answers of its own model family, so the judge uses another model, the packages are anonymized and people check its scores.
     \item \textbf{Causes within the study.}
         The models do not always produce the same output, so every method runs several times and \ref{evq:stability} measures the variation.
