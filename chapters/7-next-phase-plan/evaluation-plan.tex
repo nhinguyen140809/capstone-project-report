@@ -72,10 +72,10 @@ Only \sysname{} has all three, which is the difference that the evaluation has t
 MetaGPT-WritePRD is an adaptation of one action of MetaGPT, a framework in which \glspl{agent} play the roles of a software company~\cite{hong2024metagpt}.
 It uses one call of an \gls{llm} that fills the fields of the \gls{prd} that the product manager of MetaGPT writes.
 It runs neither the other \glspl{agent} nor the procedures of MetaGPT.
-\gls{mare} and \gls{quare} are reimplementations from the artifact of OpenRE-Bench, a benchmark that runs several multi-agent frameworks of requirements engineering behind one interface~\cite{cheng2026openrebench}:
+\gls{mare} and \gls{quare} are taken from the artifact of OpenRE-Bench, a benchmark that runs several multi-agent frameworks of requirements engineering behind one interface; it reimplements \gls{mare} from its paper, while \gls{quare} comes from the authors of the benchmark~\cite{cheng2026openrebench}:
 \begin{itemize}
     \item \textbf{\gls{mare}} has a collector that interviews one \gls{stakeholder} \gls{agent} with a generic profile.
-    \item \textbf{\gls{quare}} interviews no \gls{stakeholder}, and the reimplementation runs one round of negotiation without retrieval.
+    \item \textbf{\gls{quare}} interviews no \gls{stakeholder}, and the version in the artifact runs one round of negotiation without retrieval.
 \end{itemize}
 The iReDev baseline uses the public source code of iReDev~\cite{iredevrepo}.
 No baseline writes a prioritized \gls{backlog} of \glspl{userstory}.
