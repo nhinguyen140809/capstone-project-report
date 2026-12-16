@@ -13,7 +13,7 @@
         </mxCell>
 
         <mxCell id="host" value="&#171;device&#187;&lt;br&gt;&lt;b&gt;Server computer&lt;/b&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;verticalAlign=top;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="0" y="164" width="350" height="304" as="geometry"/>
+          <mxGeometry x="0" y="164" width="360" height="324" as="geometry"/>
         </mxCell>
         <mxCell id="proxy" value="&lt;b&gt;Reverse proxy&lt;/b&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=8;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="115" y="224" width="120" height="40" as="geometry"/>
@@ -74,6 +74,16 @@
         </mxCell>
         <mxCell id="c-tracing" style="endArrow=none;html=1;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="worker" target="tracing">
           <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-worker-files" style="endArrow=none;html=1;strokeColor=#000000;rounded=0;exitX=0.9;exitY=1;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="worker" target="files">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="317" y="391"/>
+              <mxPoint x="340" y="391"/>
+              <mxPoint x="340" y="468"/>
+              <mxPoint x="69" y="468"/>
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="c-provider" value="HTTPS" style="endArrow=none;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.15;entryX=0;entryY=0.5;" edge="1" parent="1" source="worker" target="provider">
           <mxGeometry x="0.3" relative="1" as="geometry"/>
