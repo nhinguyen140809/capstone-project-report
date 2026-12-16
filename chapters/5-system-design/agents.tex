@@ -71,7 +71,7 @@ The cost is that every new need of a role adds an interface and its implementati
     Upload reader & Reading the documents that the user uploaded & Documents \\ \hline
     Message reader & Reading the messages that wait & Conversations \\ \hline
     Comment reader & Reading the comments that a step has to address and the other unresolved ones, within the limit on the reading of comments & Comments \\ \hline
-    Project reader, declared by the Assistant module & Reading the results, comments, runs and remaining budget of the project, without changing anything & Entries, Comments, Runs, the settings \\ \hline
+    Project reader, declared by the Assistant module & Reading the results, comments and runs of the project and the remaining monthly budget of the user, without changing anything & Entries, Comments, Runs, the settings \\ \hline
 \end{longtable}
 \endgroup
 
@@ -195,15 +195,15 @@ Table~\ref{tab:sd-judgment} assigns each task to one side.
 % owner: team
 % @end
 The system can use a \term{decision model}, a separate model that returns a confidence with each answer.
-It is off by default and can help decide when an interview stops, which type and priority a requirement has and whether the check passes, without changing the \gls{workflow} itself.
-A confident answer is applied, a moderately confident one leaves the decision to the \gls{agent}, and an uncertain one is put to the user.
+It is off by default and can help decide when an interview stops, which type and priority a requirement has and whether the check of the validator passes, without changing the \gls{workflow} itself.
+A confident answer is applied, a moderately confident one leaves the decision to the \gls{agent}, and an uncertain one also leaves it to the \gls{agent} but is listed in the report of the run, so that the user can check it.
 
 \subsection{The Assistant}
 \label{sec:sd-assistant}
 
 Not every message concerns the requirements: a user may ask why the last run failed.
 An assistant therefore reads each message first, answers a question about the application with tools that only read data, and passes every other message to the \gls{workflow}.
-A message that asks for a change and also contains a question is applied as a change, and the question is answered.
+When a message asks for a change and also contains a question, the assistant answers the question at once in its own run and passes the change to the \gls{workflow}, which applies it at the next safe point (Section~\ref{sec:sd-steps}).
 It has no tool for searching the web, so a question about the domain of the product is answered only from the artifacts of the project (\ref{fr:domain-questions}).
 
 The assistant is a workflow of its own with one agent, and each answer is a run of that workflow, which ends in one step.
