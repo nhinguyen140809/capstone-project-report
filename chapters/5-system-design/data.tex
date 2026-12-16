@@ -27,9 +27,9 @@ The domain rules check every write, whether it comes from a step or from a reque
 Besides the structure of the kind of the entry, the rules are:
 \begin{itemize}
     \item a link joins two existing entries of one project, of kinds that the workflow definition allows for the type of the link, and never an entry to itself or the same pair twice with the same meaning;
-    \item following parent, derived-from, depends-on or supersedes links never leads back to the entry (\ref{nfr:no-cycles});
-    \item a supersedes link marks its target as superseded in the same transaction, and an agent changes an existing entry only in its lifecycle fields, so that any other change is a new entry that supersedes the old one;
-    \item every name that is stored as text, such as a role, a kind or a link type, exists in the version of the workflow definition that the run uses.
+    \item following derived-from, depends-on or supersedes links never leads back to the entry (\ref{nfr:no-cycles});
+    \item a supersedes link marks its target as superseded in the same transaction, and an agent changes an existing entry only in its status, for example to superseded, and in its priority, which creates a new version of the same entry; any other change is a new entry that supersedes the old one;
+    \item every name that is stored as text, such as a role, a kind or a link type, exists in the version of the workflow definition that the run of the step uses, or, for a request of the user, in the newest version, with which a new run starts.
 \end{itemize}
 The database adds constraints on keys, references and duplicate links as a last barrier, so that a fault of the application cannot leave them broken.
 
@@ -39,21 +39,13 @@ The database adds constraints on keys, references and duplicate links as a last 
 A stored entry is never overwritten: every change creates a new version, and the earlier versions are kept, even after the entry is deleted (\ref{fr:versions}).
 A change carries the number of the version on which it is based, and the system rejects it when a newer version exists (\ref{nfr:stale-change}).
 A version also records the input of the user that caused it.
+The status of an entry is draft when an agent writes it, approved when the user accepts it at a review point, and superseded when a newer entry replaces it.
 Because a step that addresses several comments writes one version, a version refers to a list of inputs, and the page can show the input from a version and the versions from an input (\ref{fr:input-links}, \ref{fr:input-versions}).
 
 A restore, allowed while no step is running in the project, creates a new version with the content of an earlier one (\ref{fr:history}).
-The links that an entry had at a version are restored with it, which is possible because every link records when it was created and when it was removed.
-% @need restore-trace-links
-% kind: fact
-% priority: medium
-% need: how the links of an entry are restored together with an earlier version
-% why: the text states that they are restored and does not say how
-% ask: Does a restore bring back the links that the entry had at that version, and how?
-% cover: what happens to the links created or removed after that version
-% suggest: links carry creation and removal marks, so the links at a version can be recomputed (not confirmed in the code)
-% checked: the issue about the restore after a run ends says that this is to verify
-% owner: team
-% @end
+The links from the entry, which record what it was made from, are restored with it: the restore deletes the links from the entry that were created after that version, and creates again the links that the entry had at that version and that were deleted since.
+This is possible because every link records when it was created and when it was deleted, and every version records when it was created.
+The restored links are checked by the integrity rules like any other write.
 
 Deleting an entry hides it from the lists and keeps its history (\ref{fr:delete-confirm}).
 The agents never delete an entry: they replace it with a new one that supersedes it, or change its priority.
@@ -91,6 +83,8 @@ The trace of an entry follows a chain of about six links, so the cost is that a 
 
 The database is relational.
 Figure~\ref{fig:sd-entries-database} shows the tables of the entries, their versions, links and comments, and Figure~\ref{fig:sd-execution-database} shows the tables of the runs, their steps and events, the messages and the monthly usage; both show only the columns that the text relies on.
+In both diagrams, a bold column is the primary key, the type of a column is in italics, (!) marks a column that cannot be empty, and 1 and * count the rows at each end of a reference.
+In Figure~\ref{fig:sd-entries-database}, an entry keeps its content in one field together with the version of the schema that checks it (Section~\ref{sec:sd-storage}), its status and the time at which it was deleted, a link keeps the quoted words and the times at which it was created and deleted, and a pending comment refers to the run that addresses it (Section~\ref{sec:sd-comments}).
 The total cost of the calls of each user in each calendar month is kept in a table of its own, apart from the runs.
 Further tables hold the accounts, sessions, settings and encrypted keys of providers, the projects with their members and uploaded documents, the exports and notifications, and the keys that make a repeated request take effect once.
 

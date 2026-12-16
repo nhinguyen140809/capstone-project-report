@@ -47,16 +47,16 @@ Every block serves at least one requirement, and Section~\ref{sec:sd-traceabilit
     \hline
     \endhead
     User interface & Shows the pages, follows the events of a run and sends the actions of the user; it holds no rule of the workflow or of the entries & \ref{nfr:one-page}, \ref{nfr:page-load}, \ref{nfr:accessibility}, \ref{nfr:usability-study} \\ \hline
-    \gls{api} application & Receives requests, checks the session and the membership of the project, and answers errors in one format & \ref{nfr:session}, \ref{nfr:member-access}, \ref{nfr:login-rate} \\ \hline
-    Features & One block for each function that the user sees: accounts, projects, conversations and messages, runs with their usage, entries, comments, documents, exports and the assistant & \ref{fr:register}--\ref{fr:role-models}, \ref{fr:comment-add}--\ref{fr:comment-confirm}, \ref{fr:view-results}--\ref{fr:notify} \\ \hline
-    Run execution & Executes the steps of a run, saves its progress after each step, writes its events and applies the step limit, the review points and the cancellation & \ref{fr:start-run}--\ref{fr:single-run}, \ref{fr:review-points}--\ref{fr:unclear-message}, \ref{nfr:restart} \\ \hline
-    Workflow & The versioned definition of the steps and of the moves between them, and the agent roles that carry the steps out & \ref{fr:plan}--\ref{fr:revision}, \ref{nfr:old-runs} \\ \hline
+    \gls{api} application & Receives requests, checks the session and the membership of the project, and answers errors in one format & \ref{fr:sessions}, \ref{fr:viewer-rights}, \ref{nfr:session}, \ref{nfr:member-access}, \ref{nfr:login-rate} \\ \hline
+    Features & One block for each function that the user sees: accounts, projects, conversations and messages, runs with their usage, entries, comments, documents, exports and the assistant & \ref{fr:register}--\ref{fr:single-run}, \ref{fr:record-links}--\ref{fr:input-versions}, \ref{fr:comment-add}--\ref{fr:comment-confirm}, \ref{fr:view-results}--\ref{fr:notify} \\ \hline
+    Run execution & Executes the steps of a run, saves its progress after each step, writes its events and applies the step limit, the review points and the cancellation & \ref{fr:start-run}--\ref{fr:single-run}, \ref{fr:review-points}--\ref{fr:unclear-message}, \ref{fr:comment-request}--\ref{fr:comment-confirm}, \ref{nfr:restart} \\ \hline
+    Workflow & The versioned definition of the steps and of the moves between them, and the agent roles that carry the steps out & \ref{fr:plan}--\ref{fr:revision}, \ref{fr:review-points}, \ref{fr:request-not-evidence}--\ref{fr:request-keep}, \ref{fr:ask}--\ref{fr:domain-questions}, \ref{nfr:old-runs} \\ \hline
     Model access & The one place that calls model providers: it holds the encrypted keys and the model of each role, checks the cost limit and the budget before each call, and returns the usage of each call; a new provider needs one registered adapter & \ref{fr:provider-keys}--\ref{fr:role-models}, \ref{nfr:cost-limit}, \ref{nfr:keys}, \ref{nfr:role-config}, \ref{nfr:call-records} \\ \hline
     Search tools & The functions with which an agent searches the web and academic publications & \ref{fr:collect-documents}, \ref{fr:no-documents} \\ \hline
-    Domain rules & The structure of each kind of entry, the permitted trace links, the integrity rules and the errors, without any dependence on the database or the \gls{api} application & \ref{nfr:entry-structure}, \ref{nfr:no-cycles}, \ref{nfr:stale-change} \\ \hline
+    Domain rules & The structure of each kind of entry, the permitted trace links, the integrity rules and the errors, without any dependence on the database or the \gls{api} application & \ref{fr:record-links}, \ref{fr:versions}, \ref{fr:history}, \ref{fr:request-not-evidence}, \ref{nfr:entry-structure}, \ref{nfr:no-cycles}, \ref{nfr:stale-change} \\ \hline
     Database access & Opens the connections and the transactions of the database; each module holds the tables of its own data & \ref{nfr:replay}, \ref{nfr:restart}, \ref{nfr:comment-concurrency} \\ \hline
-    Security services & Hashing of passwords, encryption of keys and the limit on the rate of requests & \ref{nfr:keys}, \ref{nfr:passwords}, \ref{nfr:login-rate} \\ \hline
-    Settings & Reads the settings of the system once at its start, such as the default model of each role and the monthly budget, and passes them on explicitly & \ref{nfr:role-config}, \ref{nfr:budget-config} \\ \hline
+    Security services & Hashing of passwords, encryption of keys and the limit on the rate of requests & \ref{fr:register}, \ref{fr:provider-keys}, \ref{nfr:keys}, \ref{nfr:passwords}, \ref{nfr:login-rate} \\ \hline
+    Settings & Reads the settings of the system once at its start, such as the default model of each role and the monthly budget, and passes them on explicitly & \ref{fr:role-models}, \ref{nfr:role-config}, \ref{nfr:budget-config} \\ \hline
     \term{Evaluation harness} & Executes the workflow without the \gls{api} application, for the experiments of the next phase and for the automated tests & \ref{nfr:simulated} \\ \hline
 \end{longtable}
 \endgroup
@@ -223,6 +223,7 @@ The infrastructure, which covers the circles of interface adapters and of framew
 \end{figure}
 
 An arrow means that the code at its start may import from the code at its end, and the automatic check rejects any other import.
+This check runs together with the automated tests, the format check, the type check and the static analysis on every proposed change, and a change is merged into the main version only when all of them pass (\ref{nfr:checks}).
 As the dependency rule of Clean Architecture demands, an import inside a module points only inward: the infrastructure imports the application and the domain, the application imports the domain, and an interface that the application declares is implemented in the infrastructure of the same module.
 A module imports another only through the domain of the other and through what its application offers to other modules, which are its operations and the interfaces that others implement.
 It never imports the infrastructure, the tables or the repository interfaces of the other.
@@ -279,7 +280,7 @@ The cost is that every module repeats the three packages, and that data needed b
 
 Figure~\ref{fig:sd-building-blocks} shows the components that run and the two external services on which they depend.
 The \gls{api} application and the worker are two programs that are started from one build, with different entry points.
-The database stores the data of every module (Section~\ref{sec:sd-database}), and the file storage holds the uploaded documents.
+The database stores the data of every module (Section~\ref{sec:sd-database}), and the file storage holds the uploaded documents and the files of the exports.
 The tracing tool records each call to a model provider, with its input, output, model, number of tokens, cost and duration (\ref{nfr:call-records}).
 
 \begin{figure}[!tb]

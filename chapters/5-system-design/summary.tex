@@ -1,5 +1,9 @@
 \section{Summary}
 \label{sec:sd-summary}
 
-In this chapter, we designed \sysname{} as a modular monolith, cut by function into modules, in which the \gls{api} application records the runs and workers execute them, and traced every requirement to its design.
+In this chapter, we designed \sysname{} as a modular monolith, cut by function into modules, in which the \gls{api} application records the runs and workers execute them.
+A run saves the results of each step in one transaction, and the cancel requests, messages and comments of the user take effect at the safe point between two steps.
+The workflow is a versioned definition held as data, and each \gls{agent} receives only the material that its task needs.
+The entries are stored in one shared table with a checked content field, are never overwritten and are joined by trace links, and the integrity rules check every write.
+The web app reaches the system through one interface over \gls{http}, and every requirement was traced to the part of the design that realizes it.
 Chapter~\ref{chap:implementation} presents the implementation.
