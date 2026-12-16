@@ -223,6 +223,7 @@ The infrastructure, which covers the circles of interface adapters and of framew
 \end{figure}
 
 An arrow means that the code at its start may import from the code at its end, and the automatic check rejects any other import.
+This check runs together with the automated tests, the format check, the type check and the static analysis on every proposed change, and a change is merged into the main version only when all of them pass (\ref{nfr:checks}).
 As the dependency rule of Clean Architecture demands, an import inside a module points only inward: the infrastructure imports the application and the domain, the application imports the domain, and an interface that the application declares is implemented in the infrastructure of the same module.
 A module imports another only through the domain of the other and through what its application offers to other modules, which are its operations and the interfaces that others implement.
 It never imports the infrastructure, the tables or the repository interfaces of the other.
@@ -279,7 +280,7 @@ The cost is that every module repeats the three packages, and that data needed b
 
 Figure~\ref{fig:sd-building-blocks} shows the components that run and the two external services on which they depend.
 The \gls{api} application and the worker are two programs that are started from one build, with different entry points.
-The database stores the data of every module (Section~\ref{sec:sd-database}), and the file storage holds the uploaded documents.
+The database stores the data of every module (Section~\ref{sec:sd-database}), and the file storage holds the uploaded documents and the files of the exports.
 The tracing tool records each call to a model provider, with its input, output, model, number of tokens, cost and duration (\ref{nfr:call-records}).
 
 \begin{figure}[!tb]

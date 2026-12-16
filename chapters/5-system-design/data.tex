@@ -28,7 +28,7 @@ Besides the structure of the kind of the entry, the rules are:
 \begin{itemize}
     \item a link joins two existing entries of one project, of kinds that the workflow definition allows for the type of the link, and never an entry to itself or the same pair twice with the same meaning;
     \item following derived-from, depends-on or supersedes links never leads back to the entry (\ref{nfr:no-cycles});
-    \item a supersedes link marks its target as superseded in the same transaction, and an agent changes an existing entry only in its status, such as superseded, and in its priority, so that any other change is a new entry that supersedes the old one;
+    \item a supersedes link marks its target as superseded in the same transaction, and an agent changes an existing entry only in its status, for example to superseded, and in its priority, which creates a new version of the same entry; any other change is a new entry that supersedes the old one;
     \item every name that is stored as text, such as a role, a kind or a link type, exists in the version of the workflow definition that the run of the step uses, or, for a request of the user, in the newest version, with which a new run starts.
 \end{itemize}
 The database adds constraints on keys, references and duplicate links as a last barrier, so that a fault of the application cannot leave them broken.
@@ -39,6 +39,7 @@ The database adds constraints on keys, references and duplicate links as a last 
 A stored entry is never overwritten: every change creates a new version, and the earlier versions are kept, even after the entry is deleted (\ref{fr:versions}).
 A change carries the number of the version on which it is based, and the system rejects it when a newer version exists (\ref{nfr:stale-change}).
 A version also records the input of the user that caused it.
+The status of an entry is draft when an agent writes it, approved when the user accepts it at a review point, and superseded when a newer entry replaces it.
 Because a step that addresses several comments writes one version, a version refers to a list of inputs, and the page can show the input from a version and the versions from an input (\ref{fr:input-links}, \ref{fr:input-versions}).
 
 A restore, allowed while no step is running in the project, creates a new version with the content of an earlier one (\ref{fr:history}).
