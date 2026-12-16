@@ -179,7 +179,7 @@ A claim is identified by the worker and the number of times that the run was put
 The run queue stores the runs in the database and serves the programs that use them: the \gls{api} application submits runs, workers claim them and the stuck run sweeper puts them back, and each program uses only its own operations.
 A worker gives each run to a run execution.
 The run execution leaves the order of the steps to a workflow walker, which calls a step execution to carry out each step in the order that the workflow sets (Section~\ref{sec:sd-workflow}).
-Only the graph walker uses LangGraph, so no other class depends on this library.
+The workflow walker is an interface, and the graph walker implements it with LangGraph; the run execution depends only on the interface, so no other class depends on this library.
 Before each step the step execution asks every step guard, one for a cancel request, one for the step limit and one for the messages that arrived.
 Both executions reach the database only through the run state store, so they do not depend on the program that calls them.
 
@@ -192,12 +192,12 @@ When a step ends, the step execution checks its results with the domain rules an
 The progress of a step is written as events in short transactions of their own, so that the stream can send it before the step ends (\ref{nfr:event-delay}).
 
 \begin{samepage}
-    Tests confirm the decision:
+    The decision is confirmed by tests that:
     \begin{itemize}
-        \item one stops a worker in the middle of a step and checks that another worker completes the run from the saved state (\ref{nfr:restart});
-        \item one stops the heartbeat of a worker that stays alive and checks that its later writes are refused;
-        \item one starts several workers together and checks that no run is claimed twice;
-        \item one restarts the \gls{api} application while a run executes and checks that the run continues (\ref{nfr:disconnect}).
+        \item stop a worker in the middle of a step and check that another worker completes the run from the saved state (\ref{nfr:restart});
+        \item stop the heartbeat of a worker that stays alive and check that its later writes are refused;
+        \item start several workers together and check that no run is claimed twice;
+        \item restart the \gls{api} application while a run executes and check that the run continues (\ref{nfr:restart}).
     \end{itemize}
 \end{samepage}
 
