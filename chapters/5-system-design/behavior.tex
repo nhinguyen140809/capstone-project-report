@@ -48,6 +48,7 @@ The Entries, Comments and Conversations modules each save their part of the outp
 The events that show the progress of the step, such as the text as it is produced, are saved earlier, each in a short transaction of its own; the stream sends only events that are already in the database, so that every event that the page received can be sent again (\ref{nfr:replay}).
 The point between two steps, where everything that the previous step wrote is saved, is a \term{safe point}.
 Cancel requests, messages that arrived and comments that the user asked to address take effect at a safe point, never in the middle of a step.
+Figure~\ref{fig:sd-step-activity} does not show a cancellation, which takes effect at the safe point before the next step (Figure~\ref{fig:sd-run-lifecycle}).
 
 \subsection{Events and the Page}
 \label{sec:sd-events}
@@ -93,12 +94,12 @@ A message that arrives after a run starts a new run at the step that writes the 
 \subsection{Requested Additions}
 \label{sec:sd-additions}
 
-A user may ask for an entry that the workflow did not produce, such as a requirement or a persona, and Figure~\ref{fig:sd-addition-sequence} shows which components handle such a request, while the decisions that the user sees are in Figure~\ref{fig:ra-message-activity}.
+A user may ask for an entry that the workflow did not produce, such as a requirement or a persona, and Figure~\ref{fig:sd-addition-sequence} shows which agents and steps handle such a request, while the decisions that the user sees are in Figure~\ref{fig:ra-message-activity}.
 
 \begin{figure}[!tb]
     \centering
     \diagram{system-design/addition-sequence}
-    \caption{Sequence diagram of the components that handle a request to add an entry.}
+    \caption{Sequence diagram of the agents and steps that handle a request to add an entry.}
     \label{fig:sd-addition-sequence}
 \end{figure}
 
@@ -168,7 +169,7 @@ Every failure ends the run with a code that names the cause, and the run keeps w
     The cost limit, the monthly budget or the number of steps is reached & No further call is made and the run fails; after the user raises the limit or the budget, a retry starts with the new values & \ref{nfr:cost-limit}, \ref{nfr:bounded-run} \\ \hline
     An output breaks a rule of the entries, or another write changed an entry first & The result of the step is rejected, nothing of it is saved and the run fails & \ref{nfr:entry-structure}, \ref{nfr:stale-change} \\ \hline
     The user closes the page or loses the connection & The run continues, and the page shows the missed events when it connects again & \ref{nfr:disconnect}, \ref{nfr:replay} \\ \hline
-    The user cancels the run & The step that executes ends, no further step starts, and the pending comments return to their earlier state & \ref{fr:cancel} \\ \hline
+    The user cancels the run & The step that executes finishes and its results are saved, no further step starts, and the pending comments return to their earlier state & \ref{fr:cancel} \\ \hline
     The user retries a failed run & A new run starts after the last completed step, makes no new call for a completed step and addresses the comments that returned to open & \ref{fr:retry}, \ref{nfr:resume} \\ \hline
     The \gls{api} application restarts & No run changes: the workers keep executing, and the page connects again and receives the events that it missed & \ref{nfr:restart}, \ref{nfr:replay} \\ \hline
     A worker stops while it executes a step & The run is queued again, a worker executes the interrupted step again from the saved state, and a run that stops more often than the limit allows is marked as failed and can be retried & \ref{nfr:restart} \\ \hline

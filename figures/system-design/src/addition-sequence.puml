@@ -12,7 +12,7 @@ opt interviews not skipped
     iv -->> router : answers
 end
 opt support found or confirmed
-    router -> step : add the entry%n()with its links
+    router -> step : add the entry%n()with its links%n()and a link to the request
 end
 deactivate router
 @enduml
