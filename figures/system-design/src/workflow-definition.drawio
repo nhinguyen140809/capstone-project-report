@@ -58,7 +58,7 @@
         <mxCell id="move-condition" value="- condition" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="move">
           <mxGeometry y="24" width="140" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="move-limit" value="- limit" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="move">
+        <mxCell id="move-limit" value="- limit [0..1]" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;fontColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="move">
           <mxGeometry y="44" width="140" height="20" as="geometry"/>
         </mxCell>
 
