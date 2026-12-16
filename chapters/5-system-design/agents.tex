@@ -126,8 +126,8 @@ A workflow engine runs instances of a process definition, the computerized repre
 Business process management systems extend this approach as generic software systems driven by explicit process designs~\cite{vanderaalst2013business}.
 In LangGraph (Section~\ref{sec:bg-langgraph}) the work is divided in the same way: the code declares the nodes and the edges of the graph, and the library runs the nodes in the order that the edges give.
 
-The return of the validator to the requirement engineer (Section~\ref{sec:pa-rework}) is an example of a move that depends on the state.
-When the result of the validator lists a problem, the definition takes the move that returns to the requirement engineer, and otherwise the move onward.
+The return of the validator to an earlier step (Section~\ref{sec:pa-rework}) is an example of a move that depends on the state.
+When the result of the validator lists a problem, the definition takes the move that returns to the requirement engineer if the problem is in the specification, or to the backlog manager if it is in the backlog, and otherwise the move onward.
 The return has a limit and the state counts the returns that it has used, so when the limit is reached the run ends instead of returning, and the remaining problems stay in its report.
 
 \subsection{Material of Each Agent}
