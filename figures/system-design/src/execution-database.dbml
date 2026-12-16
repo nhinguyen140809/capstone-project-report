@@ -1,5 +1,6 @@
 // Messages, runs, steps and events. The columns follow the schema of the prototype at commit 8312356f9,
-// except worker_id, heartbeat_at and restart_count, which the design adds for the execution by workers.
+// except worker_id, heartbeat_at and restart_count, which the design adds for the execution by workers,
+// the table monthly_usage, which the design adds for the budget, and the type jsonb of run_config_json.
 Table runs {
   id uuid [pk]
   thread_id uuid [not null]
@@ -7,7 +8,7 @@ Table runs {
   started_by uuid [not null]
   workflow_name text [not null]
   workflow_version int [not null]
-  run_config jsonb [not null]
+  run_config_json jsonb [not null]
   status text [not null]
   worker_id uuid
   heartbeat_at timestamp
@@ -45,7 +46,7 @@ Table run_events {
 }
 
 Table monthly_usage {
-  user_id uuid [not null]
-  month date [not null]
+  user_id uuid [pk]
+  month date [pk]
   cost_usd numeric [not null]
 }

@@ -1,10 +1,15 @@
 // Entries, trace links, versions and comments. Taken from the schema of the prototype at commit 8312356f9
-// and extended with the comment columns and the inputs of a version.
+// and extended with the comment columns, the inputs of a version and the time at which a link was created;
+// the content is jsonb, the type that the design uses on PostgreSQL, where the prototype stores bytes.
 Table artifact_items {
   id uuid [pk]
   artifact_id uuid [not null]
   kind text [not null]
+  schema_version int [not null]
+  content_json jsonb [not null]
   version int [not null]
+  review_status text [not null]
+  deleted_at timestamp
 }
 
 Table trace_links {
@@ -12,12 +17,16 @@ Table trace_links {
   source_item_id uuid [not null, ref: > artifact_items.id]
   target_item_id uuid [not null, ref: > artifact_items.id]
   link_type text [not null]
+  target_quote text
+  created_at timestamp [not null]
+  deleted_at timestamp
 }
 
 Table item_revisions {
   id uuid [pk]
   item_id uuid [not null, ref: > artifact_items.id]
   version int [not null]
+  created_at timestamp [not null]
   human_decision_id uuid
   message_ids uuid[]
   comment_ids uuid[]
@@ -25,7 +34,9 @@ Table item_revisions {
 
 Table comments {
   id uuid [pk]
+  artifact_id uuid [not null]
   item_id uuid [ref: > artifact_items.id]
+  run_id uuid
   status text [not null]
   outcome text
   exact text
