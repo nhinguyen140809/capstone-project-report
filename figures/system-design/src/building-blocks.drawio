@@ -95,7 +95,7 @@
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="d-files" value="stores&lt;br&gt;uploaded files" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="api" target="files">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry x="-0.15" relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="d-worker-files" value="reads&lt;br&gt;uploaded files" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;rounded=0;exitX=1;exitY=0.8889;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="worker" target="files">
           <mxGeometry x="-0.41" relative="1" as="geometry">
