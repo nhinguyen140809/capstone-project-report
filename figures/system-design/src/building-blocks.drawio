@@ -88,14 +88,23 @@
         <mxCell id="d-tracing" value="sends&lt;br&gt;traces" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="worker" target="tracing">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="d-worker-database" value="takes runs,&lt;br&gt;reads and writes" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="worker" target="database">
+        <mxCell id="d-worker-database" value="takes runs,&lt;br&gt;reads and writes" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=right;spacingRight=6;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="worker" target="database">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="d-api-database" value="reads and writes" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="api" target="database">
+        <mxCell id="d-api-database" value="reads and writes" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=right;spacingRight=6;labelBackgroundColor=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="api" target="database">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="d-files" value="stores&lt;br&gt;uploaded files" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="api" target="files">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry x="-0.15" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-worker-files" value="reads&lt;br&gt;uploaded files" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=12;align=left;spacingLeft=6;labelBackgroundColor=none;rounded=0;exitX=1;exitY=0.8889;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="worker" target="files">
+          <mxGeometry x="-0.41" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="80"/>
+              <mxPoint x="310" y="240"/>
+              <mxPoint x="445" y="240"/>
+            </Array>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
