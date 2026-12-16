@@ -1,7 +1,8 @@
 % References: IEEE style, numbered alphabetically by author, year and title.
 \usepackage[style=ieee,sorting=nyt]{biblatex}
 % The entries are smaller than the 12 pt body text; the minimum for small text is 8 pt.
-\renewcommand*{\bibfont}{\normalfont\footnotesize}
+% They are set ragged right, so that long web addresses do not stretch the spaces of a line.
+\renewcommand*{\bibfont}{\normalfont\footnotesize\raggedright}
 \AtEveryBibitem{%
   \clearfield{issn} % Remove issn
   \clearfield{doi} % Remove doi
