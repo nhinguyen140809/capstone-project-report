@@ -6,8 +6,11 @@
   \clearfield{issn} % Remove issn
   \clearfield{doi} % Remove doi
 
-  \ifentrytype{online}{}{% Remove url except for @online
+  \ifentrytype{online}{}{% Remove url and its visit date except for @online
     \clearfield{url}
+    \clearfield{urlyear}
   }
 }
+% An article number prints as "Art. no.", as IEEE references write it.
+\DeclareFieldFormat{eid}{Art\adddot\ no\adddot\addnbspace#1}
 \addbibresource{refs.bib}
