@@ -1,7 +1,7 @@
 \section{Interfaces}
 \label{sec:sd-interfaces}
 
-This section describes how the user and the web app reach the system: the interface of the \gls{api} application, the rules of access, the conversation screen of the web app and the speed and accessibility of its pages.
+This section describes how the user and the web app reach the system: the interface of the \gls{api} application, the rules of access, the conversation screen of the web app and the speed and accessibility of its pages, and it closes with the smaller design decisions of the whole chapter.
 
 \subsection{Interface of the API Application}
 \label{sec:sd-api}
@@ -28,12 +28,12 @@ Table~\ref{tab:sd-resources} lists the resources.
     Settings and models & Settings of the user, the model of each role, the access keys of providers, usage & \ref{fr:provider-keys}, \ref{fr:role-models}, \ref{fr:usage} \\ \hline
     Projects and members & Create, rename and delete a project, invite and remove a viewer, choose the language & \ref{fr:projects}, \ref{fr:invite}, \ref{fr:remove-member}, \ref{fr:language} \\ \hline
     Conversations and messages & Create and delete a conversation, send a message, read the messages and their delivery status & \ref{fr:conversations}, \ref{fr:messages}, \ref{fr:message-status} \\ \hline
-    Runs & Read a run and its steps, follow its events, answer a review point, cancel and retry & \ref{fr:progress}, \ref{fr:accept-review}, \ref{fr:cancel}, \ref{fr:retry} \\ \hline
-    Artifacts and entries & List and read them, read versions, restore a version, read the trace and the coverage & \ref{fr:view-results}, \ref{fr:history}, \ref{fr:trace-views} \\ \hline
+    Runs & Start a run with the review points that are enabled and its cost limit, read a run and its steps, follow its events, answer a review point, cancel and retry & \ref{fr:start-run}, \ref{fr:progress}, \ref{fr:run-settings}, \ref{fr:accept-review}, \ref{fr:cancel}, \ref{fr:retry} \\ \hline
+    Artifacts and entries & List and read them, delete an entry, read versions, restore a version, ask for a review of a restored entry, read the trace and the coverage & \ref{fr:view-results}--\ref{fr:trace-views} \\ \hline
     Comments & Add, reply to, edit, delete, resolve, reopen and address comments & \ref{fr:comment-add}--\ref{fr:comment-confirm} \\ \hline
     Documents & Upload, list and delete & \ref{fr:upload}, \ref{fr:documents} \\ \hline
     Exports & Create and download an export & \ref{fr:export} \\ \hline
-    Workflow definition & Read the steps, the stages, the choices of the review points and the structure of each kind & \ref{nfr:old-runs} \\ \hline
+    Workflow definition & Read the steps, the stages, the choices of the review points and the structure of each kind & \ref{fr:progress}, \ref{fr:review-points}, \ref{nfr:old-runs} \\ \hline
 \end{longtable}
 \endgroup
 
@@ -41,7 +41,10 @@ Table~\ref{tab:sd-resources} lists the resources.
 \label{sec:sd-access}
 
 Every request except the registration and the login carries a session, which is a cookie that the programs of the page cannot read and that is sent only over encrypted connections, and a request that changes data is accepted only from the origin of the web app (\ref{nfr:session}).
+A request for a project is accepted only from a member of the project, and a request of a viewer only to read or to export (\ref{nfr:member-access}).
+The security services limit the attempts to register or to log in from one network address to 20 per minute, counted together (\ref{nfr:login-rate}).
 Passwords are stored as salted hashes, and the access keys of model providers are encrypted with a master key that the server reads from its environment and are never returned (\ref{nfr:passwords}, \ref{nfr:keys}).
+The master key and every other password or access key that the server needs come from this environment, so the source repository holds none of them (\ref{nfr:no-secrets}).
 
 \subsection{Conversation Screen}
 \label{sec:sd-conversation-screen}
