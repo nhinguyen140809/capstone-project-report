@@ -13,13 +13,14 @@ Models such as \gls{gpt} are autoregressive: they produce an answer one \gls{tok
 The choice also involves chance, and a setting called the \term{temperature} controls how much: a higher value makes the answers more varied, and a lower value more focused and repeatable~\cite{ouyang2025nondeterminism}.
 
 A model cannot take an unlimited number of \glspl{token} into account.
-The \term{\gls{contextwindow}} of a model is the amount of text that it can take into account at one time, counting both its input and the answer that it writes~\cite{anthropiccontextwindows}.
+The \term{\gls{contextwindow}} of a model is the amount of text that it can take into account at one time, counting both its input and the answer that it writes.
+For example, the models of \gls{gpt}-3 have a \gls{contextwindow} of 2048 \glspl{token}~\cite[Sec.~2.1]{brown2020fewshot}.
 
 \subsection{Interaction with Programs}
 \label{sec:bg-structured-tools}
 
 When a program rather than a person reads an answer, the answer has to follow a fixed format.
-With \term{\gls{structuredoutput}}, the answer of a model is constrained to a given \term{schema}, a description of the fields of the answer and the kind of value in each~\cite{anthropicstructuredoutputs}.
+With \term{\gls{structuredoutput}}, the answer of a model is constrained to a given \term{schema}, a description of the fields of the answer and the kind of value in each~\cite{langchainmodels}.
 Such an answer is usually written in \gls{json}, a text format with named fields.
 For example, a functional requirement could be returned as follows:
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize, breaklines=true, columns=fullflexible, frame=single]
@@ -30,7 +31,7 @@ For example, a functional requirement could be returned as follows:
 A schema is also used when a model needs the program to do something that the model cannot do by writing text, such as searching the web.
 For this purpose, the program offers the model functions to call, each with a name, a description and a schema of the values that it takes.
 In \term{tool use}, also called function calling, the model decides when to call such a function.
-It then returns a structured request, which contains the name of the function and the values for it~\cite{anthropictooluse}.
+It then returns a structured request, which contains the name of the function and the values for it~\cite{langchainmodels}.
 The application carries out the call and gives the result back to the model as further input.
 
 % \subsection{Retrieval-Augmented Generation}
@@ -69,6 +70,6 @@ Besides the bias of generated \glspl{persona} and their uneven adherence to a ro
         A measurement of such a system therefore has to be repeated and reported together with the differences between the results.
     \item \textbf{Length and cost.}
         The input has to fit in the \gls{contextwindow}, and providers charge for the \glspl{token} of both input and output.
-        Some charge less for the beginning of a \gls{prompt} that they have processed shortly before, which is called \term{prompt caching}~\cite{anthropicpromptcaching}.
+        Some charge less for the beginning of a \gls{prompt} that they have processed shortly before, which is called \term{prompt caching}~\cite{langchainmodels}.
         For this reason, a \gls{prompt} is best built with its fixed part first and its changing material last.
 \end{itemize}

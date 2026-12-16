@@ -8,7 +8,7 @@ A \gls{prompt} starts with the unchanging instructions and ends with the changin
 The persona generator and the \glspl{personaagent} receive quoted passages in their input, selected by an \gls{agent} rather than by a similarity search.
 To limit cost, the interviews run one after another.
 The provider keeps the beginning of a prompt in a cache, and a later call whose prompt starts with the same text pays less for that part.
-A cache entry is available only after the first answer has started, so interviews that start at the same time would each pay the full price~\cite{anthropicpromptcaching}.
+A cache entry exists only once the provider has processed a prompt, so interviews that start at the same time would each pay the full price~\cite{langchainmodels}.
 
 \subsection{Structure of the Workflow}
 \label{sec:sd-workflow}
@@ -106,7 +106,7 @@ In the third, the same data is kept outside the build, in a place that can be ch
     \caption{Options for holding the structure of the workflow.
     The judgments are estimates and were not measured.}
     \label{tab:sd-definition-options}
-    \begin{tabularx}{\linewidth}{|p{0.09\linewidth}|X|X|X|}
+    \begin{tabularx}{\linewidth}{|p{0.10\linewidth}|X|X|X|}
         \hline
         \textbf{Criterion} & \textbf{Control flow of the program} & \textbf{Data in a file of the build (chosen)} & \textbf{Data outside the build} \\
         \hline
